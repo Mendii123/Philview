@@ -1,0 +1,63 @@
+{
+  "datePHT": "2026-11-03",
+  "mobileSource": "792c3c6",
+  "androidVersion": "1.11.30 (52)",
+  "webSource": "083c942",
+  "webRenderedViews": {
+    "pass": 220,
+    "fail": 4
+  },
+  "webRoleRedirects": {
+    "pass": 246
+  },
+  "livePublicViews": {
+    "pass": 30
+  },
+  "liveUntickedGate": "PASS",
+  "apiGuards": {
+    "pass": 73
+  },
+  "androidCaptures": 76,
+  "androidAuthTests": {
+    "pass": 1,
+    "fail": 1
+  },
+  "androidNativeMapTests": {
+    "pass": 1
+  },
+  "findings": [
+    "SQ-01",
+    "SQ-02",
+    "SQ-03",
+    "SQ-04",
+    "SQ-05",
+    "SQ-06",
+    "SQ-07",
+    "SQ-08"
+  ],
+  "physicalHardware": "BLOCKED by user scope",
+  "nonDemoStaffMessagesSent": 0,
+  "positiveWrites": [
+    "private wishlist (removed)",
+    "one targeted demo notification (deleted)",
+    "one demo appointment (deleted)"
+  ],
+  "philipForcedFailureSample": {
+    "chat": {
+      "pass": 7,
+      "total": 8
+    },
+    "mobile-agent": {
+      "pass": 7,
+      "total": 8
+    }
+  },
+  "philipLiveSample": {
+    "questionsPerRoute": 1,
+    "routes": 2,
+    "pass": 2,
+    "modelCalls": 3,
+    "paidFallback": false
+  },
+  "cleanup": "QA records absent; six own chat messages removed, originals preserved; normal telemetry retained"
+}

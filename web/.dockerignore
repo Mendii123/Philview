@@ -1,0 +1,12 @@
+.git
+.next
+node_modules
+.env*
+*.log
+firebase-debug.log
+coverage
+build
+dist
+out
+**/*.pem
+**/*firebase-adminsdk-*.json

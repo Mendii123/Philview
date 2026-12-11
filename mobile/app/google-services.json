@@ -1,0 +1,47 @@
+{
+  "project_info": {
+    "project_number": "1034801456520",
+    "project_id": "philview-f38b8",
+    "storage_bucket": "philview-f38b8.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1034801456520:android:122b1821b515ea40c6063d",
+        "android_client_info": {
+          "package_name": "com.example.philview_mobile"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "1034801456520-8g3chleao9hvkua0ovoet03cqm8nvqpn.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.example.philview_mobile",
+            "certificate_hash": "aec1fe8bba35aa9133b2860634db9dec28727615"
+          }
+        },
+        {
+          "client_id": "1034801456520-un8h4tlgk8pk1hu6g1jep76a0atjf1pp.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBW1fiK7zNwHwZmdFnMi5rVmzLe63Ii3qw"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "1034801456520-un8h4tlgk8pk1hu6g1jep76a0atjf1pp.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

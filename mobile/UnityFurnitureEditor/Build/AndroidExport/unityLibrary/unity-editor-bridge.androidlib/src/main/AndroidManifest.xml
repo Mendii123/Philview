@@ -1,0 +1,24 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.example.philview_mobile.unitybridge">
+
+    <application>
+        <activity
+            android:name="com.example.philview_mobile.unity.UnityFurniturePlayerActivity"
+            android:exported="false"
+            android:hardwareAccelerated="true"
+            android:launchMode="singleTop"
+            android:process=":unity"
+            android:screenOrientation="fullUser"
+            android:theme="@style/UnityThemeSelector.Translucent"
+            android:resizeableActivity="false"
+            android:configChanges="mcc|mnc|locale|touchscreen|keyboard|keyboardHidden|navigation|orientation|screenLayout|uiMode|screenSize|smallestScreenSize|fontScale|layoutDirection|density">
+            <meta-data
+                android:name="unityplayer.UnityActivity"
+                android:value="true" />
+            <meta-data
+                android:name="notch_support"
+                android:value="true" />
+        </activity>
+    </application>
+
+</manifest>

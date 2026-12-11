@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Unity ignores folders ending in "~", so this never enters the IL2CPP build. It compiles the
+       one Unity-free source file directly and checks it with plain asserts (no NuGet needed). -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../../Assets/Scripts/Runtime/EditorPlacementMath.cs" />
+    <Compile Include="../../Assets/Scripts/Runtime/FurnitureWallFacing.cs" />
+    <Compile Include="../../Assets/Scripts/Runtime/FurnitureMount.cs" />
+  </ItemGroup>
+</Project>

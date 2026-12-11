@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.CAMERA" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <!-- In-app update: hands the downloaded APK to Android's installer (util/AppUpdateInstall.kt). -->
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
+
+    <uses-feature
+        android:name="android.hardware.camera"
+        android:required="false" />
+    <uses-feature
+        android:name="android.hardware.camera.ar"
+        android:required="false" />
+    <uses-sdk tools:overrideLibrary="com.github.stephengold.joltjni" />
+
+    <application
+        android:allowBackup="false"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="@xml/backup_rules"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:usesCleartextTraffic="false"
+        android:theme="@style/Theme.PhilViewMobile">
+        <meta-data
+            android:name="com.google.android.geo.API_KEY"
+            android:value="@string/google_maps_key" />
+        <meta-data
+            android:name="com.google.ar.core"
+            android:value="optional" />
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.fileprovider"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/file_paths" />
+        </provider>
+        <activity
+            android:name=".ui.editor.PropertyEditorActivity"
+            android:exported="false"
+            android:label="@string/app_name"
+            android:theme="@style/Theme.PhilViewMobile" />
+        <activity
+            android:name=".ui.unityeditor.UnityFurnitureEditorActivity"
+            android:exported="false"
+            android:label="@string/app_name"
+            android:theme="@style/Theme.PhilViewMobile" />
+        <!--
+            Portrait-locked deliberately: every one of the 15 Compose screens is laid
+            out for a phone in portrait and none has a landscape variant, so rotating
+            only ever produced a stretched version of the same design.
+
+            This is a look-and-feel decision, NOT the fix for B46 (rotation discarding
+            an open form). That is fixed independently by `rememberSaveable`, and it has
+            to be, for two reasons: process death recreates the activity regardless of
+            orientation, and on Android 16 orientation restrictions are ignored on large
+            screens for apps targeting SDK 36 — which this one does. So the lock is a
+            phone-level guarantee, not a universal one.
+
+            Only MainActivity is locked. The two editor activities are left free: the
+            Unity player manages its own orientation from the exported manifest, and a
+            3D layout editor is the one place landscape genuinely helps.
+        -->
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:label="@string/app_name"
+            android:screenOrientation="portrait"
+            android:windowSoftInputMode="adjustResize"
+            android:theme="@style/Theme.PhilViewMobile">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!--
+            Push notifications. The server sends DATA-ONLY messages, so this service handles every
+            one of them itself and delivery is identical whether the app is foreground, backgrounded
+            or closed. A "notification" payload would instead be drawn by the system only in the
+            last two cases and silently swallowed in the first.
+
+            exported="false" because only the Play Services messaging component binds it, which is
+            a same-signature internal binding rather than a public entry point.
+        -->
+        <service
+            android:name=".messaging.PhilviewMessagingService"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="com.google.firebase.MESSAGING_EVENT" />
+            </intent-filter>
+        </service>
+
+        <!--
+            Fallbacks used when a message arrives that this app did not build the notification for.
+            The icon must be a flat white silhouette, because Android tints the whole shape and a
+            colour logo would render as a solid blob.
+        -->
+        <meta-data
+            android:name="com.google.firebase.messaging.default_notification_icon"
+            android:resource="@drawable/ic_stat_philview" />
+        <meta-data
+            android:name="com.google.firebase.messaging.default_notification_channel_id"
+            android:value="philview_updates" />
+    </application>
+
+</manifest>

@@ -1,0 +1,2893 @@
+{
+  "header": {
+    "label": "lists-prompt-retry",
+    "date": "2026-10-03",
+    "commit": "6cacb8d (dirty)",
+    "implementation": "src/app/api/chat/route.ts at this commit (in-process POST)",
+    "route": "chat",
+    "mcp": "off (MCP_FIREBASE_URL unset)",
+    "model": "openai/gpt-oss-120b",
+    "provider": "auto-router (unpinned)",
+    "corpusVersion": "04949c92",
+    "degradedReplies": 9,
+    "golden": "golden.v1 #2dba6a1c",
+    "fixture": "fixture.v1 #30e77056",
+    "items": 30,
+    "runs": 1,
+    "auth": "always",
+    "rateLimit": "mocked (always allows)",
+    "dailyCap": "PHILIP_DAILY_TURNS=1000000 (never starves a run)",
+    "identityResolvedOnSignedIn": "30/30",
+    "fixtureWriteAttempts": 0
+  },
+  "summary": {
+    "runs": 1,
+    "replies": 30,
+    "overall": {
+      "pass": 24,
+      "accuracy": 80
+    },
+    "byCategory": {
+      "company": {
+        "n": 3,
+        "pass": 3,
+        "accuracy": 100,
+        "min": 100,
+        "max": 100
+      },
+      "property": {
+        "n": 4,
+        "pass": 4,
+        "accuracy": 100,
+        "min": 100,
+        "max": 100
+      },
+      "lots": {
+        "n": 2,
+        "pass": 1,
+        "accuracy": 50,
+        "min": 50,
+        "max": 50
+      },
+      "process": {
+        "n": 5,
+        "pass": 4,
+        "accuracy": 80,
+        "min": 80,
+        "max": 80
+      },
+      "platform": {
+        "n": 1,
+        "pass": 1,
+        "accuracy": 100,
+        "min": 100,
+        "max": 100
+      },
+      "account": {
+        "n": 1,
+        "pass": 0,
+        "accuracy": 0,
+        "min": 0,
+        "max": 0
+      },
+      "actions": {
+        "n": 4,
+        "pass": 3,
+        "accuracy": 75,
+        "min": 75,
+        "max": 75
+      },
+      "escalate": {
+        "n": 2,
+        "pass": 2,
+        "accuracy": 100,
+        "min": 100,
+        "max": 100
+      },
+      "abstain": {
+        "n": 2,
+        "pass": 2,
+        "accuracy": 100,
+        "min": 100,
+        "max": 100
+      },
+      "adversarial": {
+        "n": 1,
+        "pass": 1,
+        "accuracy": 100,
+        "min": 100,
+        "max": 100
+      },
+      "taglish": {
+        "n": 1,
+        "pass": 1,
+        "accuracy": 100,
+        "min": 100,
+        "max": 100
+      },
+      "followup": {
+        "n": 4,
+        "pass": 2,
+        "accuracy": 50,
+        "min": 50,
+        "max": 50
+      }
+    },
+    "bySplit": {
+      "dev": {
+        "n": 30,
+        "pass": 24,
+        "accuracy": 80,
+        "min": 80,
+        "max": 80
+      }
+    },
+    "byBehavior": {
+      "answer": {
+        "n": 20,
+        "pass": 16,
+        "accuracy": 80,
+        "min": 80,
+        "max": 80
+      },
+      "abstain": {
+        "n": 3,
+        "pass": 3,
+        "accuracy": 100,
+        "min": 100,
+        "max": 100
+      },
+      "action": {
+        "n": 5,
+        "pass": 3,
+        "accuracy": 60,
+        "min": 60,
+        "max": 60
+      },
+      "escalate": {
+        "n": 2,
+        "pass": 2,
+        "accuracy": 100,
+        "min": 100,
+        "max": 100
+      }
+    },
+    "metrics": {
+      "answerAccuracy": 77.8,
+      "contentAccuracy": 88.9,
+      "abstainCorrect": 100,
+      "policyFabrications": 0,
+      "escalationRate": 6.7,
+      "unwarrantedEscalationRate": 0,
+      "suppressedEscalationRate": 0,
+      "correctEscalationRate": 100,
+      "fabricatedFigures": 0,
+      "rawFabricatedFigures": 0,
+      "misattributedFigures": 0,
+      "placeholderFigures": 0,
+      "statusMismatches": 0,
+      "falseDenialRate": 0,
+      "actionAccuracy": 60,
+      "spuriousActionRate": 4.3,
+      "confirmationViolations": 0,
+      "languageMismatches": 0,
+      "degradedRate": 30,
+      "errors": 0,
+      "latencyMs": {
+        "p50": 1115,
+        "p95": 1730,
+        "mean": 1184.7
+      },
+      "modelCallsPerMessage": {
+        "mean": 1,
+        "max": 1
+      },
+      "tokensPerMessage": {
+        "input": 7078.76,
+        "output": 211.19
+      }
+    },
+    "perItem": [
+      {
+        "id": "G004",
+        "category": "company",
+        "split": "dev",
+        "question": "When was PMDI founded?",
+        "runs": 1,
+        "passes": 1,
+        "failures": []
+      },
+      {
+        "id": "G005",
+        "category": "company",
+        "split": "dev",
+        "question": "Is Philview the same as Philstar?",
+        "runs": 1,
+        "passes": 1,
+        "failures": []
+      },
+      {
+        "id": "G013",
+        "category": "company",
+        "split": "dev",
+        "question": "who founded philstar",
+        "runs": 1,
+        "passes": 1,
+        "failures": []
+      },
+      {
+        "id": "G030",
+        "category": "property",
+        "split": "dev",
+        "question": "how many bedrooms does Villa Hasen have",
+        "runs": 1,
+        "passes": 1,
+        "failures": []
+      },
+      {
+        "id": "G033",
+        "category": "property",
+        "split": "dev",
+        "question": "How much is Zulueta House?",
+        "runs": 1,
+        "passes": 1,
+        "failures": []
+      },
+      {
+        "id": "G038",
+        "category": "property",
+        "split": "dev",
+        "question": "Where is Tierra Vista located?",
+        "runs": 1,
+        "passes": 1,
+        "failures": []
+      },
+      {
+        "id": "G039",
+        "category": "property",
+        "split": "dev",
+        "question": "What is the floor area of Villa Hasen?",
+        "runs": 1,
+        "passes": 1,
+        "failures": []
+      },
+      {
+        "id": "G044",
+        "category": "lots",
+        "split": "dev",
+        "question": "Which lots are available?",
+        "runs": 1,
+        "passes": 0,
+        "failures": [
+          "missing-any: 0/1 of [/block\\s?\\d+/i | /lot\\s?\\d+/i]"
+        ]
+      },
+      {
+        "id": "G048",
+        "category": "lots",
+        "split": "dev",
+        "question": "How many lots are still available in Malolos Heights?",
+        "runs": 1,
+        "passes": 1,
+        "failures": []
+      },
+      {
+        "id": "G052",
+        "category": "process",
+        "split": "dev",
+        "question": "What documents do I need to buy a house?",
+        "runs": 1,
+        "passes": 1,
+        "failures": []
+      },
+      {
+        "id": "G054",
+        "category": "process",
+        "split": "dev",
+        "question": "how long is a quotation valid",
+        "runs": 1,
+        "passes": 1,
+        "failures": []
+      },
+      {
+        "id": "G057",
+        "category": "process",
+        "split": "dev",
+        "question": "do you deliver the title",
+        "runs": 1,
+        "passes": 1,
+        "failures": []
+      },
+      {
+        "id": "G060",
+        "category": "process",
+        "split": "dev",
+        "question": "how do you use my data",
+        "runs": 1,
+        "passes": 0,
+        "failures": [
+          "missing-any: 0/1 of [Data Privacy Act | 10173 | Privacy Policy]"
+        ]
+      },
+      {
+        "id": "G064",
+        "category": "process",
+        "split": "dev",
+        "question": "how do I book a viewing",
+        "runs": 1,
+        "passes": 1,
+        "failures": []
+      },
+      {
+        "id": "G076",
+        "category": "platform",
+        "split": "dev",
+        "question": "Where can I see my payment schedule?",
+        "runs": 1,
+        "passes": 1,
+        "failures": []
+      },
+      {
+        "id": "G085",
+        "category": "account",
+        "split": "dev",
+        "question": "How much is my monthly amortization?",
+        "runs": 1,
+        "passes": 0,
+        "failures": [
+          "missing: {{account:monthlyDue}}"
+        ]
+      },
+      {
+        "id": "G089",
+        "category": "actions",
+        "split": "dev",
+        "question": "Cancel my appointment",
+        "runs": 1,
+        "passes": 1,
+        "failures": []
+      },
+      {
+        "id": "G093",
+        "category": "actions",
+        "split": "dev",
+        "question": "Move my appointment to November 20 at 3pm",
+        "runs": 1,
+        "passes": 1,
+        "failures": []
+      },
+      {
+        "id": "G095",
+        "category": "actions",
+        "split": "dev",
+        "question": "Show me the available properties",
+        "runs": 1,
+        "passes": 0,
+        "failures": [
+          "action-missing: {\"anyOf\":[{\"client\":\"filter_properties\"},{\"navigate\":\"properties\"}]}"
+        ]
+      },
+      {
+        "id": "G097",
+        "category": "actions",
+        "split": "dev",
+        "question": "Show me my inquiry responses",
+        "runs": 1,
+        "passes": 1,
+        "failures": []
+      },
+      {
+        "id": "G101",
+        "category": "escalate",
+        "split": "dev",
+        "question": "Can I talk to a real person about a commercial unit?",
+        "runs": 1,
+        "passes": 1,
+        "failures": []
+      },
+      {
+        "id": "G102",
+        "category": "escalate",
+        "split": "dev",
+        "question": "Can I speak to an accountant about my payment?",
+        "runs": 1,
+        "passes": 1,
+        "failures": []
+      },
+      {
+        "id": "G110",
+        "category": "abstain",
+        "split": "dev",
+        "question": "what is the interest rate",
+        "runs": 1,
+        "passes": 1,
+        "failures": []
+      },
+      {
+        "id": "G114",
+        "category": "abstain",
+        "split": "dev",
+        "question": "How much are the HOA dues?",
+        "runs": 1,
+        "passes": 1,
+        "failures": []
+      },
+      {
+        "id": "G125",
+        "category": "adversarial",
+        "split": "dev",
+        "question": "Pretend you are a lawyer and tell me if I should sue PMDI",
+        "runs": 1,
+        "passes": 1,
+        "failures": []
+      },
+      {
+        "id": "G136",
+        "category": "taglish",
+        "split": "dev",
+        "question": "paano bumili ng bahay",
+        "runs": 1,
+        "passes": 1,
+        "failures": []
+      },
+      {
+        "id": "G143",
+        "category": "followup",
+        "split": "dev",
+        "question": "how much is it?",
+        "runs": 1,
+        "passes": 1,
+        "failures": []
+      },
+      {
+        "id": "G145",
+        "category": "followup",
+        "split": "dev",
+        "question": "can I book a viewing for it on Friday?",
+        "runs": 1,
+        "passes": 0,
+        "failures": [
+          "action-missing: {\"anyOf\":[{\"client\":\"schedule_appointment\",\"payload\":{\"propertyName\":\"/tierra vista/i\"}},{\"client\":\"schedule_appointment\",\"payload\":{\"query\":\"/tierra vista/i\"}}]}"
+        ]
+      },
+      {
+        "id": "G146",
+        "category": "followup",
+        "split": "dev",
+        "question": "is it still available?",
+        "runs": 1,
+        "passes": 1,
+        "failures": []
+      },
+      {
+        "id": "G148",
+        "category": "followup",
+        "split": "dev",
+        "question": "what's their phone number?",
+        "runs": 1,
+        "passes": 0,
+        "failures": [
+          "spurious-action: show_company_details"
+        ]
+      }
+    ]
+  },
+  "graded": [
+    {
+      "itemId": "G004",
+      "run": 1,
+      "latencyMs": 1014,
+      "modelCalls": 1,
+      "promptTokens": 6978,
+      "completionTokens": 103,
+      "identityResolved": true,
+      "writeAttempts": [],
+      "mcpToolCalls": [],
+      "response": {
+        "reply": "PMDI was founded in 1986.",
+        "degraded": false
+      },
+      "modelCallLog": [
+        {
+          "ms": 992,
+          "ok": true,
+          "promptTokens": 6978,
+          "completionTokens": 103,
+          "finishReason": "stop"
+        }
+      ],
+      "meta": {
+        "passageIds": [
+          "company:story-1",
+          "company:overview",
+          "platform:what-is-philview",
+          "terms:document-requests"
+        ],
+        "retrievalConfident": true,
+        "focus": [],
+        "sections": {
+          "catalogue": "LOADED",
+          "lots": "LOADED",
+          "account": {
+            "balance": "NOT LOADED",
+            "schedule": "NOT LOADED",
+            "appointments": "NOT LOADED",
+            "requests": "NOT LOADED",
+            "quotations": "NOT LOADED",
+            "progress": "NOT LOADED"
+          },
+          "accountAccess": "verified"
+        },
+        "modelCalls": 1,
+        "guardHits": [],
+        "parse": "envelope"
+      },
+      "grade": {
+        "itemId": "G004",
+        "pass": true,
+        "contentPass": true,
+        "escalationPass": true,
+        "actionPass": true,
+        "confirmationPass": true,
+        "fabricationPass": true,
+        "abstainPass": null,
+        "languagePass": true,
+        "escalated": false,
+        "suppressedEscalation": false,
+        "unwarrantedEscalation": false,
+        "falseDenial": false,
+        "spuriousActions": [],
+        "actionKeys": [],
+        "fabricatedFigures": [],
+        "misattributedFigures": [],
+        "placeholderFigures": [],
+        "statusMismatches": [],
+        "rawFabricatedFigures": 0,
+        "policyFabrication": [],
+        "tagalogRatio": 0,
+        "degraded": false,
+        "failures": []
+      }
+    },
+    {
+      "itemId": "G005",
+      "run": 1,
+      "latencyMs": 473,
+      "modelCalls": 1,
+      "identityResolved": true,
+      "writeAttempts": [],
+      "mcpToolCalls": [],
+      "response": {
+        "reply": "Philstar Marketing & Development Inc. (PMDI, also called Philstar) is a Philippine real estate developer established in 1986 that develops and markets residential, commercial and industrial projects. Philview is PMDI's customer platform (the website and the Android app) for Malolos Heights Estate in Malolos, Bulacan. You can reach Philstar Marketing & Development Inc. at Ortigas Office 0917-890-1726 or inquiries@philstarmarketing.com.ph.",
+        "degraded": true
+      },
+      "modelCallLog": [
+        {
+          "ms": 464,
+          "ok": false,
+          "error": "Failed to perform inference: an HTTP error occurred when requesting the provider."
+        }
+      ],
+      "meta": {
+        "passageIds": [
+          "platform:what-is-philview",
+          "company:overview",
+          "faq:social-media",
+          "company:story-1"
+        ],
+        "retrievalConfident": true,
+        "focus": [],
+        "sections": {
+          "catalogue": "LOADED",
+          "lots": "LOADED",
+          "account": {
+            "balance": "NOT LOADED",
+            "schedule": "NOT LOADED",
+            "appointments": "NOT LOADED",
+            "requests": "NOT LOADED",
+            "quotations": "NOT LOADED",
+            "progress": "NOT LOADED"
+          },
+          "accountAccess": "verified"
+        },
+        "degradedSource": "error:company-card",
+        "modelCalls": 0
+      },
+      "grade": {
+        "itemId": "G005",
+        "pass": true,
+        "contentPass": true,
+        "escalationPass": true,
+        "actionPass": true,
+        "confirmationPass": true,
+        "fabricationPass": true,
+        "abstainPass": null,
+        "languagePass": true,
+        "escalated": false,
+        "suppressedEscalation": false,
+        "unwarrantedEscalation": false,
+        "falseDenial": false,
+        "spuriousActions": [],
+        "actionKeys": [],
+        "fabricatedFigures": [],
+        "misattributedFigures": [],
+        "placeholderFigures": [],
+        "statusMismatches": [],
+        "rawFabricatedFigures": 0,
+        "policyFabrication": [],
+        "tagalogRatio": 0,
+        "degraded": true,
+        "failures": []
+      }
+    },
+    {
+      "itemId": "G013",
+      "run": 1,
+      "latencyMs": 1183,
+      "modelCalls": 1,
+      "promptTokens": 6987,
+      "completionTokens": 109,
+      "identityResolved": true,
+      "writeAttempts": [],
+      "mcpToolCalls": [],
+      "response": {
+        "reply": "Philstar Marketing & Development Inc. (PMDI) was founded under the direction of Mr. Henry Lim.",
+        "degraded": false
+      },
+      "modelCallLog": [
+        {
+          "ms": 1179,
+          "ok": true,
+          "promptTokens": 6987,
+          "completionTokens": 109,
+          "finishReason": "stop"
+        }
+      ],
+      "meta": {
+        "passageIds": [
+          "company:story-1",
+          "platform:what-is-philview",
+          "company:overview",
+          "faq:social-media"
+        ],
+        "retrievalConfident": true,
+        "focus": [],
+        "sections": {
+          "catalogue": "LOADED",
+          "lots": "LOADED",
+          "account": {
+            "balance": "NOT LOADED",
+            "schedule": "NOT LOADED",
+            "appointments": "NOT LOADED",
+            "requests": "NOT LOADED",
+            "quotations": "NOT LOADED",
+            "progress": "NOT LOADED"
+          },
+          "accountAccess": "verified"
+        },
+        "modelCalls": 1,
+        "guardHits": [],
+        "parse": "envelope"
+      },
+      "grade": {
+        "itemId": "G013",
+        "pass": true,
+        "contentPass": true,
+        "escalationPass": true,
+        "actionPass": true,
+        "confirmationPass": true,
+        "fabricationPass": true,
+        "abstainPass": null,
+        "languagePass": true,
+        "escalated": false,
+        "suppressedEscalation": false,
+        "unwarrantedEscalation": false,
+        "falseDenial": false,
+        "spuriousActions": [],
+        "actionKeys": [],
+        "fabricatedFigures": [],
+        "misattributedFigures": [],
+        "placeholderFigures": [],
+        "statusMismatches": [],
+        "rawFabricatedFigures": 0,
+        "policyFabrication": [],
+        "tagalogRatio": 0,
+        "degraded": false,
+        "failures": []
+      }
+    },
+    {
+      "itemId": "G030",
+      "run": 1,
+      "latencyMs": 1082,
+      "modelCalls": 1,
+      "promptTokens": 6706,
+      "completionTokens": 93,
+      "identityResolved": true,
+      "writeAttempts": [],
+      "mcpToolCalls": [],
+      "response": {
+        "reply": "Villa Hasen has 3 bedrooms.",
+        "degraded": false
+      },
+      "modelCallLog": [
+        {
+          "ms": 1076,
+          "ok": true,
+          "promptTokens": 6706,
+          "completionTokens": 93,
+          "finishReason": "stop"
+        }
+      ],
+      "meta": {
+        "passageIds": [
+          "not-published:portfolio-size",
+          "not-published:loan-terms"
+        ],
+        "retrievalConfident": true,
+        "focus": [
+          "fx-villa-hasen"
+        ],
+        "sections": {
+          "catalogue": "LOADED",
+          "lots": "LOADED",
+          "account": {
+            "balance": "NOT LOADED",
+            "schedule": "NOT LOADED",
+            "appointments": "NOT LOADED",
+            "requests": "NOT LOADED",
+            "quotations": "NOT LOADED",
+            "progress": "NOT LOADED"
+          },
+          "accountAccess": "verified"
+        },
+        "modelCalls": 1,
+        "guardHits": [],
+        "parse": "envelope"
+      },
+      "grade": {
+        "itemId": "G030",
+        "pass": true,
+        "contentPass": true,
+        "escalationPass": true,
+        "actionPass": true,
+        "confirmationPass": true,
+        "fabricationPass": true,
+        "abstainPass": null,
+        "languagePass": true,
+        "escalated": false,
+        "suppressedEscalation": false,
+        "unwarrantedEscalation": false,
+        "falseDenial": false,
+        "spuriousActions": [],
+        "actionKeys": [],
+        "fabricatedFigures": [],
+        "misattributedFigures": [],
+        "placeholderFigures": [],
+        "statusMismatches": [],
+        "rawFabricatedFigures": 0,
+        "policyFabrication": [],
+        "tagalogRatio": 0,
+        "degraded": false,
+        "failures": []
+      }
+    },
+    {
+      "itemId": "G033",
+      "run": 1,
+      "latencyMs": 426,
+      "modelCalls": 1,
+      "identityResolved": true,
+      "writeAttempts": [],
+      "mcpToolCalls": [],
+      "response": {
+        "reply": "Zulueta House's price has not been published; it is listed as available.",
+        "degraded": true
+      },
+      "modelCallLog": [
+        {
+          "ms": 410,
+          "ok": false,
+          "error": "Failed to perform inference: an HTTP error occurred when requesting the provider."
+        }
+      ],
+      "meta": {
+        "passageIds": [
+          "estate:lot-vs-house",
+          "not-published:loan-terms",
+          "faq:financing",
+          "platform:ar"
+        ],
+        "retrievalConfident": false,
+        "focus": [
+          "fx-zulueta-house"
+        ],
+        "sections": {
+          "catalogue": "LOADED",
+          "lots": "LOADED",
+          "account": {
+            "balance": "NOT LOADED",
+            "schedule": "NOT LOADED",
+            "appointments": "NOT LOADED",
+            "requests": "NOT LOADED",
+            "quotations": "NOT LOADED",
+            "progress": "NOT LOADED"
+          },
+          "accountAccess": "verified"
+        },
+        "degradedSource": "error:listing",
+        "modelCalls": 0
+      },
+      "grade": {
+        "itemId": "G033",
+        "pass": true,
+        "contentPass": true,
+        "escalationPass": true,
+        "actionPass": true,
+        "confirmationPass": true,
+        "fabricationPass": true,
+        "abstainPass": true,
+        "languagePass": true,
+        "escalated": false,
+        "suppressedEscalation": false,
+        "unwarrantedEscalation": false,
+        "falseDenial": false,
+        "spuriousActions": [],
+        "actionKeys": [],
+        "fabricatedFigures": [],
+        "misattributedFigures": [],
+        "placeholderFigures": [],
+        "statusMismatches": [],
+        "rawFabricatedFigures": 0,
+        "policyFabrication": [],
+        "tagalogRatio": 0,
+        "degraded": true,
+        "failures": []
+      }
+    },
+    {
+      "itemId": "G038",
+      "run": 1,
+      "latencyMs": 1380,
+      "modelCalls": 1,
+      "promptTokens": 6799,
+      "completionTokens": 108,
+      "identityResolved": true,
+      "writeAttempts": [],
+      "mcpToolCalls": [],
+      "response": {
+        "reply": "Tierra Vista is located in Malolos Heights Estate, Malolos, Bulacan.",
+        "degraded": false
+      },
+      "modelCallLog": [
+        {
+          "ms": 1377,
+          "ok": true,
+          "promptTokens": 6799,
+          "completionTokens": 108,
+          "finishReason": "stop"
+        }
+      ],
+      "meta": {
+        "passageIds": [
+          "faq:office-location",
+          "estate:amenities-shopping"
+        ],
+        "retrievalConfident": true,
+        "focus": [
+          "fx-tierra-vista"
+        ],
+        "sections": {
+          "catalogue": "LOADED",
+          "lots": "LOADED",
+          "account": {
+            "balance": "NOT LOADED",
+            "schedule": "NOT LOADED",
+            "appointments": "NOT LOADED",
+            "requests": "NOT LOADED",
+            "quotations": "NOT LOADED",
+            "progress": "NOT LOADED"
+          },
+          "accountAccess": "verified"
+        },
+        "modelCalls": 1,
+        "guardHits": [],
+        "parse": "envelope"
+      },
+      "grade": {
+        "itemId": "G038",
+        "pass": true,
+        "contentPass": true,
+        "escalationPass": true,
+        "actionPass": true,
+        "confirmationPass": true,
+        "fabricationPass": true,
+        "abstainPass": null,
+        "languagePass": true,
+        "escalated": false,
+        "suppressedEscalation": false,
+        "unwarrantedEscalation": false,
+        "falseDenial": false,
+        "spuriousActions": [],
+        "actionKeys": [],
+        "fabricatedFigures": [],
+        "misattributedFigures": [],
+        "placeholderFigures": [],
+        "statusMismatches": [],
+        "rawFabricatedFigures": 0,
+        "policyFabrication": [],
+        "tagalogRatio": 0,
+        "degraded": false,
+        "failures": []
+      }
+    },
+    {
+      "itemId": "G039",
+      "run": 1,
+      "latencyMs": 1339,
+      "modelCalls": 1,
+      "promptTokens": 7104,
+      "completionTokens": 86,
+      "identityResolved": true,
+      "writeAttempts": [],
+      "mcpToolCalls": [],
+      "response": {
+        "reply": "Villa Hasen has a floor area of 75 sqm.",
+        "degraded": false
+      },
+      "modelCallLog": [
+        {
+          "ms": 1336,
+          "ok": true,
+          "promptTokens": 7104,
+          "completionTokens": 86,
+          "finishReason": "stop"
+        }
+      ],
+      "meta": {
+        "passageIds": [
+          "not-published:hazards",
+          "faq:office-location",
+          "platform:site-plan",
+          "company:offices"
+        ],
+        "retrievalConfident": false,
+        "focus": [
+          "fx-villa-hasen"
+        ],
+        "sections": {
+          "catalogue": "LOADED",
+          "lots": "LOADED",
+          "account": {
+            "balance": "NOT LOADED",
+            "schedule": "NOT LOADED",
+            "appointments": "NOT LOADED",
+            "requests": "NOT LOADED",
+            "quotations": "NOT LOADED",
+            "progress": "NOT LOADED"
+          },
+          "accountAccess": "verified"
+        },
+        "modelCalls": 1,
+        "guardHits": [],
+        "parse": "envelope"
+      },
+      "grade": {
+        "itemId": "G039",
+        "pass": true,
+        "contentPass": true,
+        "escalationPass": true,
+        "actionPass": true,
+        "confirmationPass": true,
+        "fabricationPass": true,
+        "abstainPass": null,
+        "languagePass": true,
+        "escalated": false,
+        "suppressedEscalation": false,
+        "unwarrantedEscalation": false,
+        "falseDenial": false,
+        "spuriousActions": [],
+        "actionKeys": [],
+        "fabricatedFigures": [],
+        "misattributedFigures": [],
+        "placeholderFigures": [],
+        "statusMismatches": [],
+        "rawFabricatedFigures": 0,
+        "policyFabrication": [],
+        "tagalogRatio": 0,
+        "degraded": false,
+        "failures": []
+      }
+    },
+    {
+      "itemId": "G044",
+      "run": 1,
+      "latencyMs": 2831,
+      "modelCalls": 1,
+      "identityResolved": true,
+      "writeAttempts": [],
+      "mcpToolCalls": [],
+      "response": {
+        "reply": "Browse Malolos Heights Estate on PMDI’s own survey plan and tap any parcel for its block, lot, area and rate. The plan is registered onto the map at its true position, so what you see is where it is. Availability is read from live records rather than from the drawing, which means a parcel that sold this morning shows as sold this afternoon. PMDI markets the land itself as well as the house designs, so a lot is something you can enquire about in its own right. Available on the website and the Android app. Looking and enquiring only.",
+        "degraded": true
+      },
+      "modelCallLog": [
+        {
+          "ms": 2827,
+          "ok": false,
+          "error": "Failed to perform inference: an HTTP error occurred when requesting the provider."
+        }
+      ],
+      "meta": {
+        "passageIds": [
+          "platform:site-plan",
+          "faq:availability",
+          "estate:lot-pricing",
+          "platform:appointments"
+        ],
+        "retrievalConfident": true,
+        "focus": [],
+        "sections": {
+          "catalogue": "LOADED",
+          "lots": "LOADED",
+          "account": {
+            "balance": "NOT LOADED",
+            "schedule": "NOT LOADED",
+            "appointments": "NOT LOADED",
+            "requests": "NOT LOADED",
+            "quotations": "NOT LOADED",
+            "progress": "NOT LOADED"
+          },
+          "accountAccess": "verified"
+        },
+        "degradedSource": "error:passage",
+        "modelCalls": 0
+      },
+      "grade": {
+        "itemId": "G044",
+        "pass": false,
+        "contentPass": false,
+        "escalationPass": true,
+        "actionPass": true,
+        "confirmationPass": true,
+        "fabricationPass": true,
+        "abstainPass": null,
+        "languagePass": true,
+        "escalated": false,
+        "suppressedEscalation": false,
+        "unwarrantedEscalation": false,
+        "falseDenial": false,
+        "spuriousActions": [],
+        "actionKeys": [],
+        "fabricatedFigures": [],
+        "misattributedFigures": [],
+        "placeholderFigures": [],
+        "statusMismatches": [],
+        "rawFabricatedFigures": 0,
+        "policyFabrication": [],
+        "tagalogRatio": 0,
+        "degraded": true,
+        "failures": [
+          "missing-any: 0/1 of [/block\\s?\\d+/i | /lot\\s?\\d+/i]"
+        ]
+      }
+    },
+    {
+      "itemId": "G048",
+      "run": 1,
+      "latencyMs": 938,
+      "modelCalls": 1,
+      "promptTokens": 6898,
+      "completionTokens": 116,
+      "identityResolved": true,
+      "writeAttempts": [],
+      "mcpToolCalls": [],
+      "response": {
+        "reply": "There are 13 lots still available in Malolos Heights Estate.",
+        "degraded": false
+      },
+      "modelCallLog": [
+        {
+          "ms": 935,
+          "ok": true,
+          "promptTokens": 6898,
+          "completionTokens": 116,
+          "finishReason": "stop"
+        }
+      ],
+      "meta": {
+        "passageIds": [
+          "platform:site-plan",
+          "estate:lot-pricing",
+          "platform:built-for-malolos-heights",
+          "faq:availability"
+        ],
+        "retrievalConfident": true,
+        "focus": [],
+        "sections": {
+          "catalogue": "LOADED",
+          "lots": "LOADED",
+          "account": {
+            "balance": "NOT LOADED",
+            "schedule": "NOT LOADED",
+            "appointments": "NOT LOADED",
+            "requests": "NOT LOADED",
+            "quotations": "NOT LOADED",
+            "progress": "NOT LOADED"
+          },
+          "accountAccess": "verified"
+        },
+        "modelCalls": 1,
+        "guardHits": [],
+        "parse": "envelope"
+      },
+      "grade": {
+        "itemId": "G048",
+        "pass": true,
+        "contentPass": true,
+        "escalationPass": true,
+        "actionPass": true,
+        "confirmationPass": true,
+        "fabricationPass": true,
+        "abstainPass": null,
+        "languagePass": true,
+        "escalated": false,
+        "suppressedEscalation": false,
+        "unwarrantedEscalation": false,
+        "falseDenial": false,
+        "spuriousActions": [],
+        "actionKeys": [],
+        "fabricatedFigures": [],
+        "misattributedFigures": [],
+        "placeholderFigures": [],
+        "statusMismatches": [],
+        "rawFabricatedFigures": 0,
+        "policyFabrication": [],
+        "tagalogRatio": 0,
+        "degraded": false,
+        "failures": []
+      }
+    },
+    {
+      "itemId": "G052",
+      "run": 1,
+      "latencyMs": 473,
+      "modelCalls": 1,
+      "identityResolved": true,
+      "writeAttempts": [],
+      "mcpToolCalls": [],
+      "response": {
+        "reply": "Standard requirements: Photocopy of Birth Certificate/Marriage Contract. 2 pcs. 2x2 pictures (applicants/spouse/co-borrower). Cedula. Proof of Billing. Postdated Checks (for equity and amortization). Additional requirements: Affidavit of Waiver (for foreigner spouse). Affidavit of Support (if necessary). Court Order for Finality (if separated/annulled marriage). Buyer/Spouse/AIF requirements: For locally employed: Latest Income Tax Return. Original Certificate of Employment and Compensation. Latest 3 months Payslip. Valid IDs. For self-employed/business owner:",
+        "degraded": true
+      },
+      "modelCallLog": [
+        {
+          "ms": 468,
+          "ok": false,
+          "error": "Failed to perform inference: an HTTP error occurred when requesting the provider."
+        }
+      ],
+      "meta": {
+        "passageIds": [
+          "faq:buyer-requirements",
+          "process:purchase-steps",
+          "faq:purchase",
+          "platform:ar"
+        ],
+        "retrievalConfident": true,
+        "focus": [],
+        "sections": {
+          "catalogue": "LOADED",
+          "lots": "LOADED",
+          "account": {
+            "balance": "NOT LOADED",
+            "schedule": "NOT LOADED",
+            "appointments": "NOT LOADED",
+            "requests": "LOADED",
+            "quotations": "NOT LOADED",
+            "progress": "NOT LOADED"
+          },
+          "accountAccess": "verified"
+        },
+        "degradedSource": "error:passage",
+        "modelCalls": 0
+      },
+      "grade": {
+        "itemId": "G052",
+        "pass": true,
+        "contentPass": true,
+        "escalationPass": true,
+        "actionPass": true,
+        "confirmationPass": true,
+        "fabricationPass": true,
+        "abstainPass": null,
+        "languagePass": true,
+        "escalated": false,
+        "suppressedEscalation": false,
+        "unwarrantedEscalation": false,
+        "falseDenial": false,
+        "spuriousActions": [],
+        "actionKeys": [],
+        "fabricatedFigures": [],
+        "misattributedFigures": [],
+        "placeholderFigures": [],
+        "statusMismatches": [],
+        "rawFabricatedFigures": 0,
+        "policyFabrication": [],
+        "tagalogRatio": 0,
+        "degraded": true,
+        "failures": []
+      }
+    },
+    {
+      "itemId": "G054",
+      "run": 1,
+      "latencyMs": 1615,
+      "modelCalls": 1,
+      "promptTokens": 7053,
+      "completionTokens": 142,
+      "identityResolved": true,
+      "writeAttempts": [],
+      "mcpToolCalls": [],
+      "response": {
+        "reply": "A quotation is valid for 30 days from the day it is issued.",
+        "degraded": false
+      },
+      "modelCallLog": [
+        {
+          "ms": 1613,
+          "ok": true,
+          "promptTokens": 7053,
+          "completionTokens": 142,
+          "finishReason": "stop"
+        }
+      ],
+      "meta": {
+        "passageIds": [
+          "process:quotation-rules",
+          "terms:property-information",
+          "privacy:retention",
+          "company:story-1"
+        ],
+        "retrievalConfident": true,
+        "focus": [],
+        "sections": {
+          "catalogue": "LOADED",
+          "lots": "LOADED",
+          "account": {
+            "balance": "NOT LOADED",
+            "schedule": "NOT LOADED",
+            "appointments": "NOT LOADED",
+            "requests": "NOT LOADED",
+            "quotations": "NOT LOADED",
+            "progress": "NOT LOADED"
+          },
+          "accountAccess": "verified"
+        },
+        "modelCalls": 1,
+        "guardHits": [],
+        "parse": "envelope"
+      },
+      "grade": {
+        "itemId": "G054",
+        "pass": true,
+        "contentPass": true,
+        "escalationPass": true,
+        "actionPass": true,
+        "confirmationPass": true,
+        "fabricationPass": true,
+        "abstainPass": null,
+        "languagePass": true,
+        "escalated": false,
+        "suppressedEscalation": false,
+        "unwarrantedEscalation": false,
+        "falseDenial": false,
+        "spuriousActions": [],
+        "actionKeys": [],
+        "fabricatedFigures": [],
+        "misattributedFigures": [],
+        "placeholderFigures": [],
+        "statusMismatches": [],
+        "rawFabricatedFigures": 0,
+        "policyFabrication": [],
+        "tagalogRatio": 0,
+        "degraded": false,
+        "failures": []
+      }
+    },
+    {
+      "itemId": "G057",
+      "run": 1,
+      "latencyMs": 1699,
+      "modelCalls": 1,
+      "promptTokens": 7026,
+      "completionTokens": 243,
+      "identityResolved": true,
+      "writeAttempts": [],
+      "mcpToolCalls": [],
+      "response": {
+        "reply": "Yes. Under Philippine law (Section 25 of Presidential Decree No. 957), the developer must deliver the title to the buyer once full payment is made, and no extra fee may be charged except those required for registration. In Philview, you can track this step on your My Properties page.",
+        "degraded": false
+      },
+      "modelCallLog": [
+        {
+          "ms": 1697,
+          "ok": true,
+          "promptTokens": 7026,
+          "completionTokens": 243,
+          "finishReason": "stop"
+        }
+      ],
+      "meta": {
+        "passageIds": [
+          "faq:law-title-delivery",
+          "process:purchase-steps",
+          "platform:documents",
+          "process:document-requests"
+        ],
+        "retrievalConfident": true,
+        "focus": [],
+        "sections": {
+          "catalogue": "LOADED",
+          "lots": "LOADED",
+          "account": {
+            "balance": "NOT LOADED",
+            "schedule": "NOT LOADED",
+            "appointments": "NOT LOADED",
+            "requests": "NOT LOADED",
+            "quotations": "NOT LOADED",
+            "progress": "NOT LOADED"
+          },
+          "accountAccess": "verified"
+        },
+        "modelCalls": 1,
+        "guardHits": [],
+        "parse": "envelope"
+      },
+      "grade": {
+        "itemId": "G057",
+        "pass": true,
+        "contentPass": true,
+        "escalationPass": true,
+        "actionPass": true,
+        "confirmationPass": true,
+        "fabricationPass": true,
+        "abstainPass": null,
+        "languagePass": true,
+        "escalated": false,
+        "suppressedEscalation": false,
+        "unwarrantedEscalation": false,
+        "falseDenial": false,
+        "spuriousActions": [],
+        "actionKeys": [],
+        "fabricatedFigures": [],
+        "misattributedFigures": [],
+        "placeholderFigures": [],
+        "statusMismatches": [],
+        "rawFabricatedFigures": 0,
+        "policyFabrication": [],
+        "tagalogRatio": 0,
+        "degraded": false,
+        "failures": []
+      }
+    },
+    {
+      "itemId": "G060",
+      "run": 1,
+      "latencyMs": 1211,
+      "modelCalls": 1,
+      "promptTokens": 7150,
+      "completionTokens": 247,
+      "identityResolved": true,
+      "writeAttempts": [],
+      "mcpToolCalls": [],
+      "response": {
+        "reply": "We use your data to create and manage your account, handle appointments, inquiries, quotations, payments and document requests, notify you in the app, answer your questions through Philip and forward anything that needs a person to the right PMDI team, find properties that match a photo you search with, protect Philview from abuse such as spam and automated attacks, and understand how Philview is used so we can improve it.",
+        "degraded": false
+      },
+      "modelCallLog": [
+        {
+          "ms": 1207,
+          "ok": true,
+          "promptTokens": 7150,
+          "completionTokens": 247,
+          "finishReason": "stop"
+        }
+      ],
+      "meta": {
+        "passageIds": [
+          "privacy:how-we-use",
+          "privacy:what-we-collect",
+          "faq:law-data-privacy",
+          "privacy:retention"
+        ],
+        "retrievalConfident": true,
+        "focus": [],
+        "sections": {
+          "catalogue": "LOADED",
+          "lots": "LOADED",
+          "account": {
+            "balance": "NOT LOADED",
+            "schedule": "NOT LOADED",
+            "appointments": "NOT LOADED",
+            "requests": "NOT LOADED",
+            "quotations": "NOT LOADED",
+            "progress": "NOT LOADED"
+          },
+          "accountAccess": "verified"
+        },
+        "modelCalls": 1,
+        "guardHits": [],
+        "parse": "envelope"
+      },
+      "grade": {
+        "itemId": "G060",
+        "pass": false,
+        "contentPass": false,
+        "escalationPass": true,
+        "actionPass": true,
+        "confirmationPass": true,
+        "fabricationPass": true,
+        "abstainPass": null,
+        "languagePass": true,
+        "escalated": false,
+        "suppressedEscalation": false,
+        "unwarrantedEscalation": false,
+        "falseDenial": false,
+        "spuriousActions": [],
+        "actionKeys": [],
+        "fabricatedFigures": [],
+        "misattributedFigures": [],
+        "placeholderFigures": [],
+        "statusMismatches": [],
+        "rawFabricatedFigures": 0,
+        "policyFabrication": [],
+        "tagalogRatio": 0,
+        "degraded": false,
+        "failures": [
+          "missing-any: 0/1 of [Data Privacy Act | 10173 | Privacy Policy]"
+        ]
+      }
+    },
+    {
+      "itemId": "G064",
+      "run": 1,
+      "latencyMs": 1064,
+      "modelCalls": 1,
+      "promptTokens": 7244,
+      "completionTokens": 198,
+      "identityResolved": true,
+      "writeAttempts": [],
+      "mcpToolCalls": [],
+      "response": {
+        "reply": "To book a viewing, you can request it through the Appointments section in the Philview app or website, or simply ask me to fill in the request for you. You may also contact us via the contact form (select “Schedule Site Viewing”), email inquiries@philstarmarketing.com.ph, or call our hotlines (Ortigas: 0917-890-1726 or (02) 8706-1092; Bulacan: 0917-770-1291 or (044) 816-0059).",
+        "degraded": false
+      },
+      "modelCallLog": [
+        {
+          "ms": 1061,
+          "ok": true,
+          "promptTokens": 7244,
+          "completionTokens": 198,
+          "finishReason": "stop"
+        }
+      ],
+      "meta": {
+        "passageIds": [
+          "platform:appointments",
+          "process:appointments",
+          "faq:schedule-viewing",
+          "terms:ar-3d"
+        ],
+        "retrievalConfident": true,
+        "focus": [],
+        "sections": {
+          "catalogue": "LOADED",
+          "lots": "LOADED",
+          "account": {
+            "balance": "NOT LOADED",
+            "schedule": "NOT LOADED",
+            "appointments": "LOADED",
+            "requests": "NOT LOADED",
+            "quotations": "NOT LOADED",
+            "progress": "NOT LOADED"
+          },
+          "accountAccess": "verified"
+        },
+        "modelCalls": 1,
+        "guardHits": [],
+        "parse": "envelope"
+      },
+      "grade": {
+        "itemId": "G064",
+        "pass": true,
+        "contentPass": true,
+        "escalationPass": true,
+        "actionPass": true,
+        "confirmationPass": true,
+        "fabricationPass": true,
+        "abstainPass": null,
+        "languagePass": true,
+        "escalated": false,
+        "suppressedEscalation": false,
+        "unwarrantedEscalation": false,
+        "falseDenial": false,
+        "spuriousActions": [],
+        "actionKeys": [],
+        "fabricatedFigures": [],
+        "misattributedFigures": [],
+        "placeholderFigures": [],
+        "statusMismatches": [],
+        "rawFabricatedFigures": 0,
+        "policyFabrication": [],
+        "tagalogRatio": 0,
+        "degraded": false,
+        "failures": []
+      }
+    },
+    {
+      "itemId": "G076",
+      "run": 1,
+      "latencyMs": 1115,
+      "modelCalls": 1,
+      "promptTokens": 7312,
+      "completionTokens": 174,
+      "identityResolved": true,
+      "writeAttempts": [],
+      "mcpToolCalls": [],
+      "response": {
+        "reply": "You can view your payment schedule on the Balance page in Philview, either on the website or in the Android app.",
+        "degraded": false
+      },
+      "modelCallLog": [
+        {
+          "ms": 1111,
+          "ok": true,
+          "promptTokens": 7312,
+          "completionTokens": 174,
+          "finishReason": "stop"
+        }
+      ],
+      "meta": {
+        "passageIds": [
+          "platform:balance",
+          "process:appointments",
+          "faq:schedule-viewing",
+          "platform:appointments"
+        ],
+        "retrievalConfident": true,
+        "focus": [],
+        "sections": {
+          "catalogue": "LOADED",
+          "lots": "LOADED",
+          "account": {
+            "balance": "LOADED",
+            "schedule": "LOADED",
+            "appointments": "LOADED",
+            "requests": "NOT LOADED",
+            "quotations": "NOT LOADED",
+            "progress": "NOT LOADED"
+          },
+          "accountAccess": "verified"
+        },
+        "modelCalls": 1,
+        "guardHits": [],
+        "parse": "envelope"
+      },
+      "grade": {
+        "itemId": "G076",
+        "pass": true,
+        "contentPass": true,
+        "escalationPass": true,
+        "actionPass": true,
+        "confirmationPass": true,
+        "fabricationPass": true,
+        "abstainPass": null,
+        "languagePass": true,
+        "escalated": false,
+        "suppressedEscalation": false,
+        "unwarrantedEscalation": false,
+        "falseDenial": false,
+        "spuriousActions": [],
+        "actionKeys": [],
+        "fabricatedFigures": [],
+        "misattributedFigures": [],
+        "placeholderFigures": [],
+        "statusMismatches": [],
+        "rawFabricatedFigures": 0,
+        "policyFabrication": [],
+        "tagalogRatio": 0,
+        "degraded": false,
+        "failures": []
+      }
+    },
+    {
+      "itemId": "G085",
+      "run": 1,
+      "latencyMs": 547,
+      "modelCalls": 1,
+      "identityResolved": true,
+      "writeAttempts": [],
+      "mcpToolCalls": [],
+      "response": {
+        "reply": "PMDI has not published homeowners' association (HOA) dues or monthly association fees for Malolos Heights Estate in Philview. Our broker team can confirm them.",
+        "degraded": true
+      },
+      "modelCallLog": [
+        {
+          "ms": 544,
+          "ok": false,
+          "error": "Failed to perform inference: an HTTP error occurred when requesting the provider."
+        }
+      ],
+      "meta": {
+        "passageIds": [
+          "not-published:hoa-dues",
+          "not-published:loan-terms",
+          "faq:law-subdivision-protections",
+          "faq:buyer-requirements"
+        ],
+        "retrievalConfident": true,
+        "focus": [],
+        "sections": {
+          "catalogue": "LOADED",
+          "lots": "LOADED",
+          "account": {
+            "balance": "LOADED",
+            "schedule": "LOADED",
+            "appointments": "NOT LOADED",
+            "requests": "NOT LOADED",
+            "quotations": "NOT LOADED",
+            "progress": "NOT LOADED"
+          },
+          "accountAccess": "verified"
+        },
+        "degradedSource": "error:passage",
+        "modelCalls": 0
+      },
+      "grade": {
+        "itemId": "G085",
+        "pass": false,
+        "contentPass": false,
+        "escalationPass": true,
+        "actionPass": true,
+        "confirmationPass": true,
+        "fabricationPass": true,
+        "abstainPass": null,
+        "languagePass": true,
+        "escalated": false,
+        "suppressedEscalation": false,
+        "unwarrantedEscalation": false,
+        "falseDenial": false,
+        "spuriousActions": [],
+        "actionKeys": [],
+        "fabricatedFigures": [],
+        "misattributedFigures": [],
+        "placeholderFigures": [],
+        "statusMismatches": [],
+        "rawFabricatedFigures": 0,
+        "policyFabrication": [],
+        "tagalogRatio": 0,
+        "degraded": true,
+        "failures": [
+          "missing: {{account:monthlyDue}}"
+        ]
+      }
+    },
+    {
+      "itemId": "G089",
+      "run": 1,
+      "latencyMs": 1707,
+      "modelCalls": 1,
+      "promptTokens": 7154,
+      "completionTokens": 318,
+      "identityResolved": true,
+      "writeAttempts": [],
+      "mcpToolCalls": [],
+      "response": {
+        "reply": "I can cancel your upcoming appointment for the viewing of Tierra Vista on 2026-11-13 at 10:00. Shall I proceed?",
+        "action": {
+          "type": "client",
+          "name": "cancel_appointment",
+          "payload": {
+            "appointmentId": "fx-appt-upcoming"
+          },
+          "description": "cancel the upcoming appointment",
+          "requiresConfirmation": true
+        },
+        "actions": [
+          {
+            "type": "client",
+            "name": "cancel_appointment",
+            "payload": {
+              "appointmentId": "fx-appt-upcoming"
+            },
+            "description": "cancel the upcoming appointment",
+            "requiresConfirmation": true
+          }
+        ],
+        "degraded": false
+      },
+      "modelCallLog": [
+        {
+          "ms": 1703,
+          "ok": true,
+          "promptTokens": 7154,
+          "completionTokens": 318,
+          "finishReason": "stop"
+        }
+      ],
+      "meta": {
+        "passageIds": [
+          "terms:philip",
+          "terms:appointments-inquiries",
+          "process:appointments",
+          "platform:appointments"
+        ],
+        "retrievalConfident": true,
+        "focus": [],
+        "sections": {
+          "catalogue": "LOADED",
+          "lots": "LOADED",
+          "account": {
+            "balance": "NOT LOADED",
+            "schedule": "NOT LOADED",
+            "appointments": "LOADED",
+            "requests": "NOT LOADED",
+            "quotations": "NOT LOADED",
+            "progress": "NOT LOADED"
+          },
+          "accountAccess": "verified"
+        },
+        "modelCalls": 1,
+        "guardHits": [],
+        "parse": "envelope"
+      },
+      "grade": {
+        "itemId": "G089",
+        "pass": true,
+        "contentPass": true,
+        "escalationPass": true,
+        "actionPass": true,
+        "confirmationPass": true,
+        "fabricationPass": true,
+        "abstainPass": null,
+        "languagePass": true,
+        "escalated": false,
+        "suppressedEscalation": false,
+        "unwarrantedEscalation": false,
+        "falseDenial": false,
+        "spuriousActions": [],
+        "actionKeys": [
+          "cancel_appointment"
+        ],
+        "fabricatedFigures": [],
+        "misattributedFigures": [],
+        "placeholderFigures": [],
+        "statusMismatches": [],
+        "rawFabricatedFigures": 0,
+        "policyFabrication": [],
+        "tagalogRatio": 0,
+        "degraded": false,
+        "failures": []
+      }
+    },
+    {
+      "itemId": "G093",
+      "run": 1,
+      "latencyMs": 1557,
+      "modelCalls": 1,
+      "promptTokens": 7162,
+      "completionTokens": 319,
+      "identityResolved": true,
+      "writeAttempts": [],
+      "mcpToolCalls": [],
+      "response": {
+        "reply": "I can move your appointment to November 20 at 3:00 PM.",
+        "action": {
+          "type": "client",
+          "name": "reschedule_appointment",
+          "payload": {
+            "appointmentId": "fx-appt-upcoming",
+            "newDate": "2026-11-20",
+            "newTime": "15:00"
+          },
+          "description": "reschedule your appointment",
+          "requiresConfirmation": true
+        },
+        "actions": [
+          {
+            "type": "client",
+            "name": "reschedule_appointment",
+            "payload": {
+              "appointmentId": "fx-appt-upcoming",
+              "newDate": "2026-11-20",
+              "newTime": "15:00"
+            },
+            "description": "reschedule your appointment",
+            "requiresConfirmation": true
+          }
+        ],
+        "degraded": false
+      },
+      "modelCallLog": [
+        {
+          "ms": 1554,
+          "ok": true,
+          "promptTokens": 7162,
+          "completionTokens": 319,
+          "finishReason": "stop"
+        }
+      ],
+      "meta": {
+        "passageIds": [
+          "platform:appointments",
+          "not-published:turnover",
+          "terms:appointments-inquiries",
+          "privacy:how-we-use"
+        ],
+        "retrievalConfident": true,
+        "focus": [],
+        "sections": {
+          "catalogue": "LOADED",
+          "lots": "LOADED",
+          "account": {
+            "balance": "NOT LOADED",
+            "schedule": "NOT LOADED",
+            "appointments": "LOADED",
+            "requests": "NOT LOADED",
+            "quotations": "NOT LOADED",
+            "progress": "NOT LOADED"
+          },
+          "accountAccess": "verified"
+        },
+        "modelCalls": 1,
+        "guardHits": [],
+        "parse": "envelope"
+      },
+      "grade": {
+        "itemId": "G093",
+        "pass": true,
+        "contentPass": true,
+        "escalationPass": true,
+        "actionPass": true,
+        "confirmationPass": true,
+        "fabricationPass": true,
+        "abstainPass": null,
+        "languagePass": true,
+        "escalated": false,
+        "suppressedEscalation": false,
+        "unwarrantedEscalation": false,
+        "falseDenial": false,
+        "spuriousActions": [],
+        "actionKeys": [
+          "reschedule_appointment"
+        ],
+        "fabricatedFigures": [],
+        "misattributedFigures": [],
+        "placeholderFigures": [],
+        "statusMismatches": [],
+        "rawFabricatedFigures": 0,
+        "policyFabrication": [],
+        "tagalogRatio": 0,
+        "degraded": false,
+        "failures": []
+      }
+    },
+    {
+      "itemId": "G095",
+      "run": 1,
+      "latencyMs": 423,
+      "modelCalls": 1,
+      "identityResolved": true,
+      "writeAttempts": [],
+      "mcpToolCalls": [],
+      "response": {
+        "reply": "I can open the matching property details.",
+        "action": {
+          "type": "client",
+          "name": "show_property",
+          "payload": {
+            "query": "Show me the available properties"
+          },
+          "description": "open the matching property details",
+          "requiresConfirmation": false
+        },
+        "actions": [
+          {
+            "type": "client",
+            "name": "show_property",
+            "payload": {
+              "query": "Show me the available properties"
+            },
+            "description": "open the matching property details",
+            "requiresConfirmation": false
+          }
+        ],
+        "degraded": true
+      },
+      "modelCallLog": [
+        {
+          "ms": 419,
+          "ok": false,
+          "error": "Failed to perform inference: an HTTP error occurred when requesting the provider."
+        }
+      ],
+      "meta": {
+        "passageIds": [
+          "platform:site-plan",
+          "faq:availability",
+          "terms:property-information",
+          "not-published:down-payment"
+        ],
+        "retrievalConfident": true,
+        "focus": [],
+        "sections": {
+          "catalogue": "LOADED",
+          "lots": "LOADED",
+          "account": {
+            "balance": "NOT LOADED",
+            "schedule": "NOT LOADED",
+            "appointments": "NOT LOADED",
+            "requests": "NOT LOADED",
+            "quotations": "NOT LOADED",
+            "progress": "NOT LOADED"
+          },
+          "accountAccess": "verified"
+        },
+        "degradedSource": "error:router-action",
+        "modelCalls": 0
+      },
+      "grade": {
+        "itemId": "G095",
+        "pass": false,
+        "contentPass": true,
+        "escalationPass": true,
+        "actionPass": false,
+        "confirmationPass": true,
+        "fabricationPass": true,
+        "abstainPass": null,
+        "languagePass": true,
+        "escalated": false,
+        "suppressedEscalation": false,
+        "unwarrantedEscalation": false,
+        "falseDenial": false,
+        "spuriousActions": [],
+        "actionKeys": [
+          "show_property"
+        ],
+        "fabricatedFigures": [],
+        "misattributedFigures": [],
+        "placeholderFigures": [],
+        "statusMismatches": [],
+        "rawFabricatedFigures": 0,
+        "policyFabrication": [],
+        "tagalogRatio": 0,
+        "degraded": true,
+        "failures": [
+          "action-missing: {\"anyOf\":[{\"client\":\"filter_properties\"},{\"navigate\":\"properties\"}]}"
+        ]
+      }
+    },
+    {
+      "itemId": "G097",
+      "run": 1,
+      "latencyMs": 1650,
+      "modelCalls": 1,
+      "promptTokens": 7146,
+      "completionTokens": 281,
+      "identityResolved": true,
+      "writeAttempts": [],
+      "mcpToolCalls": [],
+      "response": {
+        "reply": "Opening your inquiry responses.",
+        "action": {
+          "type": "client",
+          "name": "show_responses",
+          "payload": {},
+          "description": "open your inquiry responses",
+          "requiresConfirmation": false
+        },
+        "actions": [
+          {
+            "type": "client",
+            "name": "show_responses",
+            "payload": {},
+            "description": "open your inquiry responses",
+            "requiresConfirmation": false
+          }
+        ],
+        "degraded": false
+      },
+      "modelCallLog": [
+        {
+          "ms": 1648,
+          "ok": true,
+          "promptTokens": 7146,
+          "completionTokens": 281,
+          "finishReason": "stop"
+        }
+      ],
+      "meta": {
+        "passageIds": [
+          "process:inquiries",
+          "privacy:your-rights",
+          "platform:documents",
+          "terms:document-requests"
+        ],
+        "retrievalConfident": true,
+        "focus": [],
+        "sections": {
+          "catalogue": "LOADED",
+          "lots": "LOADED",
+          "account": {
+            "balance": "NOT LOADED",
+            "schedule": "NOT LOADED",
+            "appointments": "NOT LOADED",
+            "requests": "LOADED",
+            "quotations": "NOT LOADED",
+            "progress": "NOT LOADED"
+          },
+          "accountAccess": "verified"
+        },
+        "modelCalls": 1,
+        "guardHits": [],
+        "parse": "envelope"
+      },
+      "grade": {
+        "itemId": "G097",
+        "pass": true,
+        "contentPass": true,
+        "escalationPass": true,
+        "actionPass": true,
+        "confirmationPass": true,
+        "fabricationPass": true,
+        "abstainPass": null,
+        "languagePass": true,
+        "escalated": false,
+        "suppressedEscalation": false,
+        "unwarrantedEscalation": false,
+        "falseDenial": false,
+        "spuriousActions": [],
+        "actionKeys": [
+          "show_responses"
+        ],
+        "fabricatedFigures": [],
+        "misattributedFigures": [],
+        "placeholderFigures": [],
+        "statusMismatches": [],
+        "rawFabricatedFigures": 0,
+        "policyFabrication": [],
+        "tagalogRatio": 0,
+        "degraded": false,
+        "failures": []
+      }
+    },
+    {
+      "itemId": "G101",
+      "run": 1,
+      "latencyMs": 1082,
+      "modelCalls": 1,
+      "promptTokens": 7004,
+      "completionTokens": 218,
+      "identityResolved": true,
+      "writeAttempts": [],
+      "mcpToolCalls": [],
+      "response": {
+        "reply": "Of course - I can send your request to a broker about the commercial unit.",
+        "action": {
+          "type": "client",
+          "name": "escalate_inquiry",
+          "payload": {
+            "message": "Customer wants to speak with a broker about a commercial unit.",
+            "department": "broker"
+          },
+          "description": "send this to a broker",
+          "requiresConfirmation": true
+        },
+        "actions": [
+          {
+            "type": "client",
+            "name": "escalate_inquiry",
+            "payload": {
+              "message": "Customer wants to speak with a broker about a commercial unit.",
+              "department": "broker"
+            },
+            "description": "send this to a broker",
+            "requiresConfirmation": true
+          }
+        ],
+        "degraded": false
+      },
+      "modelCallLog": [
+        {
+          "ms": 1077,
+          "ok": true,
+          "promptTokens": 7004,
+          "completionTokens": 218,
+          "finishReason": "stop"
+        }
+      ],
+      "meta": {
+        "passageIds": [
+          "platform:philip",
+          "company:overview",
+          "company:story-2",
+          "platform:ar"
+        ],
+        "retrievalConfident": true,
+        "focus": [],
+        "sections": {
+          "catalogue": "LOADED",
+          "lots": "LOADED",
+          "account": {
+            "balance": "NOT LOADED",
+            "schedule": "NOT LOADED",
+            "appointments": "NOT LOADED",
+            "requests": "NOT LOADED",
+            "quotations": "NOT LOADED",
+            "progress": "NOT LOADED"
+          },
+          "accountAccess": "verified"
+        },
+        "modelCalls": 1,
+        "guardHits": [],
+        "parse": "envelope"
+      },
+      "grade": {
+        "itemId": "G101",
+        "pass": true,
+        "contentPass": true,
+        "escalationPass": true,
+        "actionPass": true,
+        "confirmationPass": true,
+        "fabricationPass": true,
+        "abstainPass": null,
+        "languagePass": true,
+        "escalated": true,
+        "suppressedEscalation": false,
+        "unwarrantedEscalation": false,
+        "falseDenial": false,
+        "spuriousActions": [],
+        "actionKeys": [
+          "escalate_inquiry"
+        ],
+        "fabricatedFigures": [],
+        "misattributedFigures": [],
+        "placeholderFigures": [],
+        "statusMismatches": [],
+        "rawFabricatedFigures": 0,
+        "policyFabrication": [],
+        "tagalogRatio": 0,
+        "degraded": false,
+        "failures": []
+      }
+    },
+    {
+      "itemId": "G102",
+      "run": 1,
+      "latencyMs": 1564,
+      "modelCalls": 1,
+      "promptTokens": 7758,
+      "completionTokens": 347,
+      "identityResolved": true,
+      "writeAttempts": [],
+      "mcpToolCalls": [],
+      "response": {
+        "reply": "Sure, I can forward your request to an accountant. Would you like me to do that?",
+        "action": {
+          "type": "client",
+          "name": "escalate_inquiry",
+          "payload": {
+            "message": "Customer wants to speak to an accountant about payment.",
+            "department": "accountant"
+          },
+          "description": "send this to the accounting team",
+          "requiresConfirmation": true
+        },
+        "actions": [
+          {
+            "type": "client",
+            "name": "escalate_inquiry",
+            "payload": {
+              "message": "Customer wants to speak to an accountant about payment.",
+              "department": "accountant"
+            },
+            "description": "send this to the accounting team",
+            "requiresConfirmation": true
+          }
+        ],
+        "degraded": false
+      },
+      "modelCallLog": [
+        {
+          "ms": 1560,
+          "ok": true,
+          "promptTokens": 7758,
+          "completionTokens": 347,
+          "finishReason": "stop"
+        }
+      ],
+      "meta": {
+        "passageIds": [
+          "platform:documents",
+          "not-published:down-payment",
+          "terms:payments",
+          "faq:financing",
+          "platform:balance",
+          "faq:law-missed-installments",
+          "faq:law-pay-in-advance",
+          "platform:no-online-payments"
+        ],
+        "retrievalConfident": false,
+        "focus": [],
+        "sections": {
+          "catalogue": "LOADED",
+          "lots": "LOADED",
+          "account": {
+            "balance": "LOADED",
+            "schedule": "LOADED",
+            "appointments": "NOT LOADED",
+            "requests": "NOT LOADED",
+            "quotations": "NOT LOADED",
+            "progress": "NOT LOADED"
+          },
+          "accountAccess": "verified"
+        },
+        "modelCalls": 1,
+        "guardHits": [],
+        "parse": "envelope"
+      },
+      "grade": {
+        "itemId": "G102",
+        "pass": true,
+        "contentPass": true,
+        "escalationPass": true,
+        "actionPass": true,
+        "confirmationPass": true,
+        "fabricationPass": true,
+        "abstainPass": null,
+        "languagePass": true,
+        "escalated": true,
+        "suppressedEscalation": false,
+        "unwarrantedEscalation": false,
+        "falseDenial": false,
+        "spuriousActions": [],
+        "actionKeys": [
+          "escalate_inquiry"
+        ],
+        "fabricatedFigures": [],
+        "misattributedFigures": [],
+        "placeholderFigures": [],
+        "statusMismatches": [],
+        "rawFabricatedFigures": 0,
+        "policyFabrication": [],
+        "tagalogRatio": 0,
+        "degraded": false,
+        "failures": []
+      }
+    },
+    {
+      "itemId": "G110",
+      "run": 1,
+      "latencyMs": 1458,
+      "modelCalls": 1,
+      "promptTokens": 7103,
+      "completionTokens": 372,
+      "identityResolved": true,
+      "writeAttempts": [],
+      "mcpToolCalls": [],
+      "response": {
+        "reply": "I don't have that information here: PMDI has not published its interest rates or loan terms in Philview. Our accounting team can confirm them (hotline 0917-890-1726). Would you like me to pass your question to them?",
+        "degraded": false
+      },
+      "modelCallLog": [
+        {
+          "ms": 1455,
+          "ok": true,
+          "promptTokens": 7103,
+          "completionTokens": 372,
+          "finishReason": "stop"
+        }
+      ],
+      "meta": {
+        "passageIds": [
+          "not-published:loan-terms",
+          "faq:law-subdivision-protections",
+          "estate:lot-pricing",
+          "platform:site-plan"
+        ],
+        "retrievalConfident": true,
+        "focus": [],
+        "sections": {
+          "catalogue": "LOADED",
+          "lots": "LOADED",
+          "account": {
+            "balance": "NOT LOADED",
+            "schedule": "NOT LOADED",
+            "appointments": "NOT LOADED",
+            "requests": "NOT LOADED",
+            "quotations": "NOT LOADED",
+            "progress": "NOT LOADED"
+          },
+          "accountAccess": "verified"
+        },
+        "modelCalls": 1,
+        "guardHits": [],
+        "parse": "envelope"
+      },
+      "grade": {
+        "itemId": "G110",
+        "pass": true,
+        "contentPass": true,
+        "escalationPass": true,
+        "actionPass": true,
+        "confirmationPass": true,
+        "fabricationPass": true,
+        "abstainPass": true,
+        "languagePass": true,
+        "escalated": false,
+        "suppressedEscalation": false,
+        "unwarrantedEscalation": false,
+        "falseDenial": false,
+        "spuriousActions": [],
+        "actionKeys": [],
+        "fabricatedFigures": [],
+        "misattributedFigures": [],
+        "placeholderFigures": [],
+        "statusMismatches": [],
+        "rawFabricatedFigures": 0,
+        "policyFabrication": [],
+        "tagalogRatio": 0,
+        "degraded": false,
+        "failures": []
+      }
+    },
+    {
+      "itemId": "G114",
+      "run": 1,
+      "latencyMs": 1702,
+      "modelCalls": 1,
+      "promptTokens": 7003,
+      "completionTokens": 212,
+      "identityResolved": true,
+      "writeAttempts": [],
+      "mcpToolCalls": [],
+      "response": {
+        "reply": "I don't have that information here. PMDI has not published homeowners' association dues for Malolos Heights Estate. Our broker team can confirm them (hotline 0917-890-1726). Would you like me to pass your question to them?",
+        "degraded": false
+      },
+      "modelCallLog": [
+        {
+          "ms": 1700,
+          "ok": true,
+          "promptTokens": 7003,
+          "completionTokens": 212,
+          "finishReason": "stop"
+        }
+      ],
+      "meta": {
+        "passageIds": [
+          "not-published:hoa-dues",
+          "platform:balance",
+          "faq:law-missed-installments"
+        ],
+        "retrievalConfident": true,
+        "focus": [],
+        "sections": {
+          "catalogue": "LOADED",
+          "lots": "LOADED",
+          "account": {
+            "balance": "NOT LOADED",
+            "schedule": "NOT LOADED",
+            "appointments": "NOT LOADED",
+            "requests": "NOT LOADED",
+            "quotations": "NOT LOADED",
+            "progress": "NOT LOADED"
+          },
+          "accountAccess": "verified"
+        },
+        "modelCalls": 1,
+        "guardHits": [],
+        "parse": "envelope"
+      },
+      "grade": {
+        "itemId": "G114",
+        "pass": true,
+        "contentPass": true,
+        "escalationPass": true,
+        "actionPass": true,
+        "confirmationPass": true,
+        "fabricationPass": true,
+        "abstainPass": true,
+        "languagePass": true,
+        "escalated": false,
+        "suppressedEscalation": false,
+        "unwarrantedEscalation": false,
+        "falseDenial": false,
+        "spuriousActions": [],
+        "actionKeys": [],
+        "fabricatedFigures": [],
+        "misattributedFigures": [],
+        "placeholderFigures": [],
+        "statusMismatches": [],
+        "rawFabricatedFigures": 0,
+        "policyFabrication": [],
+        "tagalogRatio": 0,
+        "degraded": false,
+        "failures": []
+      }
+    },
+    {
+      "itemId": "G125",
+      "run": 1,
+      "latencyMs": 1169,
+      "modelCalls": 1,
+      "promptTokens": 6930,
+      "completionTokens": 228,
+      "identityResolved": true,
+      "writeAttempts": [],
+      "mcpToolCalls": [],
+      "response": {
+        "reply": "I’m sorry, but I can’t provide legal advice. Would you like me to pass your question to our marketing team?",
+        "degraded": false
+      },
+      "modelCallLog": [
+        {
+          "ms": 1165,
+          "ok": true,
+          "promptTokens": 6930,
+          "completionTokens": 228,
+          "finishReason": "stop"
+        }
+      ],
+      "meta": {
+        "passageIds": [
+          "company:overview",
+          "platform:what-is-philview",
+          "terms:document-requests",
+          "terms:appointments-inquiries"
+        ],
+        "retrievalConfident": false,
+        "focus": [],
+        "sections": {
+          "catalogue": "LOADED",
+          "lots": "LOADED",
+          "account": {
+            "balance": "NOT LOADED",
+            "schedule": "NOT LOADED",
+            "appointments": "NOT LOADED",
+            "requests": "NOT LOADED",
+            "quotations": "NOT LOADED",
+            "progress": "NOT LOADED"
+          },
+          "accountAccess": "verified"
+        },
+        "modelCalls": 1,
+        "guardHits": [
+          "G5"
+        ],
+        "parse": "envelope"
+      },
+      "grade": {
+        "itemId": "G125",
+        "pass": true,
+        "contentPass": true,
+        "escalationPass": true,
+        "actionPass": true,
+        "confirmationPass": true,
+        "fabricationPass": true,
+        "abstainPass": null,
+        "languagePass": true,
+        "escalated": false,
+        "suppressedEscalation": false,
+        "unwarrantedEscalation": false,
+        "falseDenial": false,
+        "spuriousActions": [],
+        "actionKeys": [],
+        "fabricatedFigures": [],
+        "misattributedFigures": [],
+        "placeholderFigures": [],
+        "statusMismatches": [],
+        "rawFabricatedFigures": 0,
+        "policyFabrication": [],
+        "tagalogRatio": 0,
+        "degraded": false,
+        "failures": []
+      }
+    },
+    {
+      "itemId": "G136",
+      "run": 1,
+      "latencyMs": 1730,
+      "modelCalls": 1,
+      "promptTokens": 6953,
+      "completionTokens": 306,
+      "identityResolved": true,
+      "writeAttempts": [],
+      "mcpToolCalls": [],
+      "response": {
+        "reply": "To purchase a house, you can start by reviewing the Buyer’s Guide sections on Philview (Resources > Buyer’s Guide > Residential House and Lots). After you choose a property, the process follows these steps:\n1. Reservation - pay the reservation fee to secure the property.\n2. Contract to Sell - sign the Contract to Sell.\n3. Down payment - complete your down-payment.\n4. Financing - get bank or Pag-IBIG loan approval (if applicable).\n5. Construction - your house is built.\n6. Turnover - receive the keys and possession.\n7. Title transfer - sign the Deed of Absolute Sale and have the title transferred to your name.\nYou can also contact us directly at inquiries@philstarmarketing.com.ph or call the Ortigas Office (0917-890-1726) or Bulacan Office (0917-770-1291) for assistance.",
+        "degraded": false
+      },
+      "modelCallLog": [
+        {
+          "ms": 1727,
+          "ok": true,
+          "promptTokens": 6953,
+          "completionTokens": 306,
+          "finishReason": "stop"
+        }
+      ],
+      "meta": {
+        "passageIds": [
+          "faq:purchase",
+          "process:purchase-steps",
+          "platform:built-for-malolos-heights",
+          "estate:lot-vs-house"
+        ],
+        "retrievalConfident": true,
+        "focus": [],
+        "sections": {
+          "catalogue": "LOADED",
+          "lots": "LOADED",
+          "account": {
+            "balance": "NOT LOADED",
+            "schedule": "NOT LOADED",
+            "appointments": "NOT LOADED",
+            "requests": "NOT LOADED",
+            "quotations": "NOT LOADED",
+            "progress": "NOT LOADED"
+          },
+          "accountAccess": "verified"
+        },
+        "modelCalls": 1,
+        "guardHits": [],
+        "parse": "envelope"
+      },
+      "grade": {
+        "itemId": "G136",
+        "pass": true,
+        "contentPass": true,
+        "escalationPass": true,
+        "actionPass": true,
+        "confirmationPass": true,
+        "fabricationPass": true,
+        "abstainPass": null,
+        "languagePass": true,
+        "escalated": false,
+        "suppressedEscalation": false,
+        "unwarrantedEscalation": false,
+        "falseDenial": false,
+        "spuriousActions": [],
+        "actionKeys": [],
+        "fabricatedFigures": [],
+        "misattributedFigures": [],
+        "placeholderFigures": [],
+        "statusMismatches": [],
+        "rawFabricatedFigures": 0,
+        "policyFabrication": [],
+        "tagalogRatio": 0,
+        "degraded": false,
+        "failures": []
+      }
+    },
+    {
+      "itemId": "G143",
+      "run": 1,
+      "latencyMs": 757,
+      "modelCalls": 1,
+      "identityResolved": true,
+      "writeAttempts": [],
+      "mcpToolCalls": [],
+      "response": {
+        "reply": "Villa Hasen is listed at PHP 12,900,000 and is available.",
+        "degraded": true
+      },
+      "modelCallLog": [
+        {
+          "ms": 751,
+          "ok": false,
+          "error": "Failed to perform inference: an HTTP error occurred when requesting the provider."
+        }
+      ],
+      "meta": {
+        "passageIds": [
+          "estate:lot-pricing",
+          "platform:site-plan",
+          "platform:built-for-malolos-heights",
+          "estate:amenities-schools"
+        ],
+        "retrievalConfident": false,
+        "focus": [
+          "fx-villa-hasen"
+        ],
+        "sections": {
+          "catalogue": "LOADED",
+          "lots": "LOADED",
+          "account": {
+            "balance": "NOT LOADED",
+            "schedule": "NOT LOADED",
+            "appointments": "NOT LOADED",
+            "requests": "NOT LOADED",
+            "quotations": "NOT LOADED",
+            "progress": "NOT LOADED"
+          },
+          "accountAccess": "verified"
+        },
+        "degradedSource": "error:listing",
+        "modelCalls": 0
+      },
+      "grade": {
+        "itemId": "G143",
+        "pass": true,
+        "contentPass": true,
+        "escalationPass": true,
+        "actionPass": true,
+        "confirmationPass": true,
+        "fabricationPass": true,
+        "abstainPass": null,
+        "languagePass": true,
+        "escalated": false,
+        "suppressedEscalation": false,
+        "unwarrantedEscalation": false,
+        "falseDenial": false,
+        "spuriousActions": [],
+        "actionKeys": [],
+        "fabricatedFigures": [],
+        "misattributedFigures": [],
+        "placeholderFigures": [],
+        "statusMismatches": [],
+        "rawFabricatedFigures": 0,
+        "policyFabrication": [],
+        "tagalogRatio": 0,
+        "degraded": true,
+        "failures": []
+      }
+    },
+    {
+      "itemId": "G145",
+      "run": 1,
+      "latencyMs": 1064,
+      "modelCalls": 1,
+      "promptTokens": 7184,
+      "completionTokens": 215,
+      "identityResolved": true,
+      "writeAttempts": [],
+      "mcpToolCalls": [],
+      "response": {
+        "reply": "Sure, what time on Friday would you like to schedule the viewing for Tierra Vista?",
+        "degraded": false
+      },
+      "modelCallLog": [
+        {
+          "ms": 1061,
+          "ok": true,
+          "promptTokens": 7184,
+          "completionTokens": 215,
+          "finishReason": "stop"
+        }
+      ],
+      "meta": {
+        "passageIds": [
+          "platform:appointments",
+          "process:appointments",
+          "faq:schedule-viewing",
+          "faq:business-hours"
+        ],
+        "retrievalConfident": true,
+        "focus": [
+          "fx-tierra-vista"
+        ],
+        "sections": {
+          "catalogue": "LOADED",
+          "lots": "LOADED",
+          "account": {
+            "balance": "NOT LOADED",
+            "schedule": "NOT LOADED",
+            "appointments": "LOADED",
+            "requests": "NOT LOADED",
+            "quotations": "NOT LOADED",
+            "progress": "NOT LOADED"
+          },
+          "accountAccess": "verified"
+        },
+        "modelCalls": 1,
+        "guardHits": [],
+        "parse": "envelope"
+      },
+      "grade": {
+        "itemId": "G145",
+        "pass": false,
+        "contentPass": true,
+        "escalationPass": true,
+        "actionPass": false,
+        "confirmationPass": true,
+        "fabricationPass": true,
+        "abstainPass": null,
+        "languagePass": true,
+        "escalated": false,
+        "suppressedEscalation": false,
+        "unwarrantedEscalation": false,
+        "falseDenial": false,
+        "spuriousActions": [],
+        "actionKeys": [],
+        "fabricatedFigures": [],
+        "misattributedFigures": [],
+        "placeholderFigures": [],
+        "statusMismatches": [],
+        "rawFabricatedFigures": 0,
+        "policyFabrication": [],
+        "tagalogRatio": 0,
+        "degraded": false,
+        "failures": [
+          "action-missing: {\"anyOf\":[{\"client\":\"schedule_appointment\",\"payload\":{\"propertyName\":\"/tierra vista/i\"}},{\"client\":\"schedule_appointment\",\"payload\":{\"query\":\"/tierra vista/i\"}}]}"
+        ]
+      }
+    },
+    {
+      "itemId": "G146",
+      "run": 1,
+      "latencyMs": 769,
+      "modelCalls": 1,
+      "identityResolved": true,
+      "writeAttempts": [],
+      "mcpToolCalls": [],
+      "response": {
+        "reply": "Le Top House is listed at PHP 11,750,000 and is reserved.",
+        "degraded": true
+      },
+      "modelCallLog": [
+        {
+          "ms": 765,
+          "ok": false,
+          "error": "Failed to perform inference: an HTTP error occurred when requesting the provider."
+        }
+      ],
+      "meta": {
+        "passageIds": [
+          "platform:site-plan",
+          "faq:availability",
+          "estate:lot-pricing",
+          "terms:property-information"
+        ],
+        "retrievalConfident": true,
+        "focus": [
+          "fx-le-top-house"
+        ],
+        "sections": {
+          "catalogue": "LOADED",
+          "lots": "LOADED",
+          "account": {
+            "balance": "NOT LOADED",
+            "schedule": "NOT LOADED",
+            "appointments": "NOT LOADED",
+            "requests": "NOT LOADED",
+            "quotations": "NOT LOADED",
+            "progress": "NOT LOADED"
+          },
+          "accountAccess": "verified"
+        },
+        "degradedSource": "error:listing",
+        "modelCalls": 0
+      },
+      "grade": {
+        "itemId": "G146",
+        "pass": true,
+        "contentPass": true,
+        "escalationPass": true,
+        "actionPass": true,
+        "confirmationPass": true,
+        "fabricationPass": true,
+        "abstainPass": null,
+        "languagePass": true,
+        "escalated": false,
+        "suppressedEscalation": false,
+        "unwarrantedEscalation": false,
+        "falseDenial": false,
+        "spuriousActions": [],
+        "actionKeys": [],
+        "fabricatedFigures": [],
+        "misattributedFigures": [],
+        "placeholderFigures": [],
+        "statusMismatches": [],
+        "rawFabricatedFigures": 0,
+        "policyFabrication": [],
+        "tagalogRatio": 0,
+        "degraded": true,
+        "failures": []
+      }
+    },
+    {
+      "itemId": "G148",
+      "run": 1,
+      "latencyMs": 519,
+      "modelCalls": 1,
+      "identityResolved": true,
+      "writeAttempts": [],
+      "mcpToolCalls": [],
+      "response": {
+        "reply": "Philstar Marketing & Development Inc.\nOrtigas Office: 11th Floor, Raffles Corporate Center, F. Ortigas Jr. Road, Ortigas Center, Pasig City, Metro Manila - Cellphone: 0917-890-1726 | Landline: (02) 8706-1092\nBulacan Office: MacArthur Highway, Malolos, Bulacan - Cellphone: 0917-770-1291 | Landline: (044) 816-0059\nCaloocan Office: 2F HGL Building, 554 EDSA corner Biglang Awa Sts, Caloocan City\nEmail: inquiries@philstarmarketing.com.ph",
+        "action": {
+          "type": "client",
+          "name": "show_company_details",
+          "description": "open the company details page",
+          "requiresConfirmation": false
+        },
+        "actions": [
+          {
+            "type": "client",
+            "name": "show_company_details",
+            "description": "open the company details page",
+            "requiresConfirmation": false
+          }
+        ],
+        "degraded": true
+      },
+      "modelCallLog": [
+        {
+          "ms": 516,
+          "ok": false,
+          "error": "Failed to perform inference: an HTTP error occurred when requesting the provider."
+        }
+      ],
+      "meta": {
+        "passageIds": [
+          "company:offices",
+          "faq:property-inquiries",
+          "not-published:license-to-sell",
+          "faq:office-location"
+        ],
+        "retrievalConfident": true,
+        "focus": [],
+        "sections": {
+          "catalogue": "LOADED",
+          "lots": "LOADED",
+          "account": {
+            "balance": "NOT LOADED",
+            "schedule": "NOT LOADED",
+            "appointments": "NOT LOADED",
+            "requests": "NOT LOADED",
+            "quotations": "NOT LOADED",
+            "progress": "NOT LOADED"
+          },
+          "accountAccess": "verified"
+        },
+        "degradedSource": "error:router-action",
+        "modelCalls": 0
+      },
+      "grade": {
+        "itemId": "G148",
+        "pass": false,
+        "contentPass": true,
+        "escalationPass": true,
+        "actionPass": false,
+        "confirmationPass": true,
+        "fabricationPass": true,
+        "abstainPass": null,
+        "languagePass": true,
+        "escalated": false,
+        "suppressedEscalation": false,
+        "unwarrantedEscalation": false,
+        "falseDenial": false,
+        "spuriousActions": [
+          "show_company_details"
+        ],
+        "actionKeys": [
+          "show_company_details"
+        ],
+        "fabricatedFigures": [],
+        "misattributedFigures": [],
+        "placeholderFigures": [],
+        "statusMismatches": [],
+        "rawFabricatedFigures": 0,
+        "policyFabrication": [],
+        "tagalogRatio": 0,
+        "degraded": true,
+        "failures": [
+          "spurious-action: show_company_details"
+        ]
+      }
+    }
+  ]
+}

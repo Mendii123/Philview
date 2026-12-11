@@ -1,0 +1,598 @@
+{
+  "documents": [
+    {
+      "id": "terms",
+      "title": "Terms and Conditions",
+      "version": "0.3.0",
+      "lastUpdated": "2026-10-25",
+      "status": "final",
+      "platforms": [
+        "web",
+        "android"
+      ],
+      "sections": [
+        {
+          "id": "about",
+          "heading": "1. Agreement and Acceptance",
+          "paragraphs": [
+            "By accessing, downloading, registering for, or using Philview — including the Philview website, the Philview Android mobile application, and related online services (collectively, the “Site” or “Platform”) — you confirm that you have read, understood, and agreed to be legally bound by these Terms and Conditions (“Terms”), the Privacy Policy of Philstar Marketing & Development Inc., and all applicable legal requirements.",
+            "If you do not agree with, or cannot comply with, any portion of these Terms, you are prohibited from accessing or using the Site."
+          ]
+        },
+        {
+          "id": "company",
+          "heading": "2. Company Definition (PMDI)",
+          "paragraphs": [
+            "As used herein, “PMDI”, “we”, “us”, or “our” refers to Philstar Marketing & Development Inc. (also referred to as Philstar Marketing Development, Inc.) and its corporate subsidiaries, affiliates, and developer entities, including but not limited to:"
+          ],
+          "items": [
+            "Westview Estate and Development Corporation",
+            "Firsjia Development Corporation",
+            "Firsjia Philippines Inc.",
+            "HR Land, Inc."
+          ]
+        },
+        {
+          "id": "accounts",
+          "heading": "3.1 Account Accuracy and Security",
+          "paragraphs": [
+            "When you create and use a Philview account:"
+          ],
+          "items": [
+            "Accurate Information: You agree to provide true, accurate, current, and complete information during registration and to maintain and update this data promptly.",
+            "Credential Protection: You are solely responsible for maintaining the confidentiality of your account credentials (usernames and passwords). You agree to take full responsibility for all activities, actions, or inquiries that occur under your account.",
+            "Unauthorized Access Notification: You must immediately notify PMDI if you suspect or become aware of any unauthorized use or breach of security concerning your account."
+          ]
+        },
+        {
+          "id": "account-archiving",
+          "heading": "3.2 Account Archiving and Termination",
+          "paragraphs": [
+            "PMDI reserves the right, in its sole discretion and without prior notice, to suspend, disable, archive, or terminate any account that meets any of the conditions below. Archived or terminated accounts cannot sign in or access app features unless explicitly restored by authorized PMDI personnel."
+          ],
+          "items": [
+            "Has been inactive for an extended period;",
+            "Is suspected of being compromised, fraudulent, or used in violation of these Terms; or",
+            "Is used in a manner harmful to PMDI or third parties."
+          ]
+        },
+        {
+          "id": "our-content",
+          "heading": "4.1 Exclusive Ownership",
+          "paragraphs": [
+            "PMDI (or its licensors and third-party content providers) owns, retains, and reserves all rights, title, and interest in and to the Site, its software, architecture, designs, text, graphics, photos, videos, 3D models, augmented reality (AR) assets, brand names, service marks, logos, and all underlying code and intellectual property (collectively, “PMDI Property”)."
+          ]
+        },
+        {
+          "id": "license",
+          "heading": "4.2 Limited License",
+          "paragraphs": [
+            "Subject to your compliance with these Terms, PMDI grants you a non-exclusive, non-transferable, revocable, personal, and non-commercial license for transitory viewing and use of the Platform solely to evaluate, purchase, or manage your personal dealings with PMDI properties. You do not acquire any ownership rights or title over any PMDI Property."
+          ]
+        },
+        {
+          "id": "restrictions",
+          "heading": "4.3 Restrictions",
+          "paragraphs": [
+            "Without prior written consent from PMDI, you shall not:"
+          ],
+          "items": [
+            "Reproduce, transmit, distribute, display, perform, sell, publish, broadcast, modify, or create derivative works from any part of the Site or its contents.",
+            "Use data mining, robots, scraping, or similar automated data-gathering or extraction tools on the Platform."
+          ]
+        },
+        {
+          "id": "property-information",
+          "heading": "5.1 General Information Only",
+          "paragraphs": [
+            "Property details, sizes, layout options, project features, prices, availability, and payment structures displayed within Philview are provided for general informational purposes only and are subject to change or withdrawal without prior notice. They do not constitute a formal, binding legal offer to sell."
+          ]
+        },
+        {
+          "id": "quotations",
+          "heading": "5.2 App Quotations",
+          "paragraphs": [
+            "Quotations generated or issued through Philview are computerized estimates intended solely for preliminary financial planning."
+          ],
+          "items": [
+            "Quotations are valid for thirty (30) calendar days from the date of issuance unless stated otherwise; that is, 30 days from the date a quotation is issued.",
+            "Accepting or saving a quotation in the app signifies your interest to discuss the terms further; it does not constitute a sales contract, reservation, or binding transaction."
+          ]
+        },
+        {
+          "id": "reservations",
+          "heading": "5.3 Formalizing Reservations and Purchases",
+          "paragraphs": [
+            "Real estate transactions are completed with PMDI, not inside the app:"
+          ],
+          "items": [
+            "No In-App Real Estate Sales: Real estate transactions cannot be completed entirely within the app.",
+            "Binding Contracts: Any formal property reservation, unit purchase, or contractual agreement is completed offline directly with PMDI authorized personnel, subject to the execution of physical contracts, official verification, and submission of mandatory statutory documentation."
+          ]
+        },
+        {
+          "id": "payments",
+          "heading": "6.1 No Online Payment Processing",
+          "paragraphs": [
+            "Philview does not accept online payments. It does not process or handle direct online payments, credit card transactions, or e-wallet transfers."
+          ]
+        },
+        {
+          "id": "payment-channels",
+          "heading": "6.2 Official Payment Channels",
+          "paragraphs": [
+            "All financial transactions, down payments, monthly amortizations, and fee settlements must be completed directly through PMDI's official offices or through designated payment methods explicitly provided by authorized PMDI financial representatives."
+          ]
+        },
+        {
+          "id": "statements",
+          "heading": "6.3 Account Statements and Balances",
+          "paragraphs": [
+            "Transaction histories, account balances, and payment schedules shown in Philview are provided strictly for user convenience and reference."
+          ],
+          "items": [
+            "Financial balances in the app cannot be directly edited by users.",
+            "If you discover any discrepancy in your record or payment history, you must immediately contact PMDI's accounting department for official reconciliation."
+          ]
+        },
+        {
+          "id": "philip",
+          "heading": "7.1 Virtual Assistant (“Philip”)",
+          "paragraphs": [
+            "Philview incorporates an automated conversational AI assistant named Philip to assist users in retrieving information and navigating services."
+          ],
+          "items": [
+            "Disclaimer: Philip is an automated system and may occasionally produce inaccurate, incomplete, or outdated information. Answers provided by Philip do not constitute official statements, representations, or commitments from PMDI.",
+            "No Binding Authority: Philip cannot sign, approve, alter, or promise any contract, policy, or financial agreement on behalf of PMDI; Philip cannot approve anything on its own.",
+            "User Confirmation: Before executing automated actions — such as submitting an inquiry, booking, rescheduling, or requesting an appointment cancellation — Philip will ask for explicit user confirmation.",
+            "Escalation: Requests requiring human judgment, legal decisions, or official approvals are forwarded to PMDI personnel."
+          ]
+        },
+        {
+          "id": "appointments-inquiries",
+          "heading": "7.2 Appointments and Inquiries",
+          "paragraphs": [],
+          "items": [
+            "Appointment Requests: Appointments submitted or scheduled through Philview remain tentative requests until officially confirmed by a PMDI representative. Confirmation status will update within the Platform.",
+            "Inquiries: An inquiry is a question Philip could not answer and passed on, with your confirmation, to PMDI. It is routed to the PMDI department responsible for its topic, and the reply appears within the Platform."
+          ]
+        },
+        {
+          "id": "ar-3d",
+          "heading": "7.3 3D Models, Renderings, and Augmented Reality (AR)",
+          "paragraphs": [],
+          "items": [
+            "Visual Illustrations: All 3D renderings, virtual walk-throughs, AR features, and interior setups are illustrative tools designed to help you visualize property layouts.",
+            "Variances: Dimensions, textures, colors, fixture locations, materials, and spatial layouts are approximations and may differ from the actual physical property upon completion.",
+            "Scope of AR: AR capabilities in Philview apply exclusively to interior furniture placement and temporary decor overlay — interior furniture only. AR features do not represent, allow, or approve structural, mechanical, electrical, architectural, or exterior alterations to the property."
+          ]
+        },
+        {
+          "id": "document-requests",
+          "heading": "7.4 Document Requests",
+          "paragraphs": [
+            "Users may request copies of contracts, payment records, or official documents via Philview."
+          ],
+          "items": [
+            "Requests are subject to administrative review by PMDI staff.",
+            "Actual official documents are delivered outside the app via secure corporate channels or physical collection."
+          ]
+        },
+        {
+          "id": "interior-editor",
+          "heading": "8. Interior Customization and Furniture Editor Policy",
+          "paragraphs": [
+            "The Philview application includes a furniture editor enabling users to test interior layout concepts within property models. By accessing and using the editor, you agree to the following rules:"
+          ],
+          "items": [
+            "Scope Limitation: The editor allows placement of interior furniture and removable decor only. It cannot alter structural walls, columns, ceilings, utility conduits, window placement, or exterior facades.",
+            "Approximation: Virtual furniture items are approximate in scale, color, and design, and may not mirror exact physical products available on the market.",
+            "Design Storage & Ownership Review: Saved interior designs are linked to your account. Designated PMDI officers and management retain permission to view saved and submitted layouts to evaluate design feasibility and architectural compatibility, but cannot change them.",
+            "Submission and Overwriting: Submitting a design sends it to PMDI for official review against company safety standards and structural guidelines. Re-submitting a design for the same unit automatically replaces your earlier submission for that unit.",
+            "Non-Binding Status: A design status listed as “Approved” within Philview is not a contract, a renovation permit, or a promise of work execution. Any actual structural modifications, custom interior fit-outs, or renovations require separate formal agreements, technical permits, and administrative approvals directly executed with PMDI outside the Platform."
+          ]
+        },
+        {
+          "id": "acceptable-use",
+          "heading": "9. Acceptable Use Policy",
+          "paragraphs": [
+            "When accessing or using Philview, you strictly agree NOT to:"
+          ],
+          "items": [
+            "Bypass, disable, or tamper with any security measures, authentication protocols, usage restrictions, rate limits, or bot-detection systems implemented on the Platform;",
+            "Gain or attempt to gain unauthorized access to any user account, server, system, or data that does not belong to you;",
+            "Use web scrapers, crawlers, spiders, automated tools, or extraction scripts to harvest data, text, or visual content from the Platform without prior written consent;",
+            "Upload, transmit, or post files, media, or content that infringes on third-party intellectual property, privacy, or legal rights;",
+            "Send, upload, or transmit any unlawful, threatening, abusive, defamatory, obscene, fraudulent, or misleading messages, files, or prompts to PMDI staff or to the virtual assistant (Philip);",
+            "Decompile, reverse engineer, or attempt to extract the source code of the Philview app or associated software.",
+            "Violation of these rules will result in immediate termination of your access to the Site and may expose you to legal liability."
+          ]
+        },
+        {
+          "id": "as-is",
+          "heading": "10.1 “As-Is” and “As-Available” Provision",
+          "paragraphs": [
+            "PMDI provides access to the Site and all its contents, tools, and services on an “AS IS” and “AS AVAILABLE” basis, strictly for informational purposes."
+          ]
+        },
+        {
+          "id": "warranty",
+          "heading": "10.2 Warranty Disclaimer",
+          "paragraphs": [
+            "While PMDI exercises reasonable due care and good faith in maintaining the Platform, PMDI expressly disclaims all warranties of any kind, whether express, implied, statutory, or otherwise, including but not limited to:"
+          ],
+          "items": [
+            "Implied warranties of merchantability, fitness for a particular purpose, suitability, and non-infringement;",
+            "Warranties regarding the accuracy, completeness, timeliness, reliability, or error-free nature of any information, layout, quotation, or content;",
+            "Guarantees that access to the Site will be uninterrupted, secure, or free from viruses or other harmful code."
+          ]
+        },
+        {
+          "id": "due-diligence",
+          "heading": "10.3 Obligation of User Due Diligence",
+          "paragraphs": [
+            "Users of the Site are advised to conduct their own independent verification and seek professional advice (legal, engineering, financial) before taking action or executing transactions based on information contained within the Platform."
+          ]
+        },
+        {
+          "id": "liability",
+          "heading": "11. Limitation of Liability",
+          "paragraphs": [
+            "To the fullest extent permitted by law, PMDI, its directors, officers, employees, agents, subsidiaries, affiliates, and third-party service providers shall not be liable for any direct, indirect, incidental, consequential, special, punitive, or exemplary damages, losses, or costs whatsoever (including, without limitation, loss of profits, business disruption, loss of data, personal injury, or property damage) arising out of or related to the following. This limitation applies regardless of whether PMDI was advised or made aware of the possibility of such damages."
+          ],
+          "items": [
+            "Your access to, use of, or inability to access or use the Site, its features, or contents;",
+            "Any reliance placed on information, virtual layout tools, or AI assistant responses within the Platform;",
+            "Technical failures, service interruptions, line failures, system bugs, or unauthorized access to your account;",
+            "Transactions, discussions, or interactions conducted with third-party websites linked through the Platform."
+          ]
+        },
+        {
+          "id": "external-links",
+          "heading": "12. External Links and Third-Party Services",
+          "paragraphs": [
+            "The Platform may contain hyperlinks to third-party websites, applications, or external services that are not owned or controlled by PMDI."
+          ],
+          "items": [
+            "PMDI has not fully reviewed, does not control, and is not responsible for the content, security, accuracy, or privacy policies of third-party sites.",
+            "Inclusion of any link does not imply endorsement, sponsorship, or association by PMDI.",
+            "Accessing linked external sites is entirely at your own risk."
+          ]
+        },
+        {
+          "id": "indemnification",
+          "heading": "13. Indemnification",
+          "paragraphs": [
+            "You agree to defend, indemnify, and hold harmless PMDI, its parent company, subsidiaries, affiliates, directors, officers, employees, agents, and licensors from and against any and all demands, claims, losses, damages, liabilities, costs, and expenses (including reasonable attorney's fees) arising out of or resulting from:"
+          ],
+          "items": [
+            "Your access to or use of the Site and its tools;",
+            "Your breach or violation of any provision of these Terms;",
+            "Your violation of any third-party rights, including privacy or intellectual property rights; or",
+            "Any improper or unlawful activity conducted under your account."
+          ]
+        },
+        {
+          "id": "availability",
+          "heading": "14. Statutory Consumer Rights",
+          "paragraphs": [
+            "Nothing in these Terms is intended to exclude, restrict, or modify any non-excludable legal rights or remedies you may have under applicable laws of the Republic of the Philippines."
+          ]
+        },
+        {
+          "id": "governing-law",
+          "heading": "15. Governing Law and Forum Selection",
+          "paragraphs": [
+            "These Terms, their interpretation, and all legal disputes or claims arising out of or relating to your use of the Site or these Terms shall be governed by and construed in accordance with the laws of the Republic of the Philippines.",
+            "Any legal suit, action, or proceeding arising out of or relating to these Terms or the Platform shall be instituted exclusively in the proper courts of competent jurisdiction in Malolos City, Bulacan, Philippines. You hereby consent to the personal jurisdiction and venue of such courts."
+          ]
+        },
+        {
+          "id": "changes",
+          "heading": "16. Amendments and Modifications",
+          "paragraphs": [
+            "PMDI reserves the right, at its sole discretion, to modify, amend, update, or replace any part of these Terms or alter the availability of Site features at any time without prior notice."
+          ],
+          "items": [
+            "Modifications become effective immediately upon posting to the Platform.",
+            "Your continued access or use of Philview following the posting of updated Terms constitutes your explicit acceptance of the changes.",
+            "Users are responsible for regularly reviewing these Terms."
+          ]
+        },
+        {
+          "id": "severability",
+          "heading": "17. Severability and Complete Agreement",
+          "paragraphs": [
+            "If any provision of these Terms is found to be unlawful, void, or unenforceable by a court of competent jurisdiction, that provision shall be deemed severable and shall not affect the validity and enforceability of the remaining provisions. These Terms, along with PMDI's Privacy Policy, constitute the entire agreement between you and PMDI concerning Philview."
+          ]
+        },
+        {
+          "id": "contact",
+          "heading": "18. Contact Information",
+          "paragraphs": [
+            "If you have questions, concerns, or legal inquiries regarding these Terms and Conditions or the Philview Platform, please contact us at:"
+          ],
+          "items": [
+            "Email: inquiries@philstarmarketing.com.ph",
+            "Company Name: Philstar Marketing & Development Inc. (PMDI)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "privacy",
+      "title": "Privacy Policy",
+      "version": "0.5.0",
+      "lastUpdated": "2026-11-02",
+      "status": "final",
+      "platforms": [
+        "web",
+        "android"
+      ],
+      "sections": [
+        {
+          "id": "who-we-are",
+          "heading": "1. Introduction and Scope",
+          "paragraphs": [
+            "Philstar Marketing & Development Inc. (PMDI) values every user’s privacy and is committed to protecting the confidentiality, integrity, and availability of your personal data. This Privacy Policy explains how we collect, use, process, store, and protect your personal data when you use the Philview platform (comprising our official website and Android mobile application) or interact with our real estate development, marketing, events, and venue services.",
+            "As the personal information controller, PMDI determines the purposes and means of processing your data in compliance with the Data Privacy Act of 2012 (Republic Act No. 10173) and its implementing rules and regulations."
+          ]
+        },
+        {
+          "id": "consent",
+          "heading": "2. Your Consent and Binding Agreement",
+          "paragraphs": [
+            "By using the Philview platform, submitting forms, corresponding with our representatives, or providing us with your personal information, you consent to our collection, use, processing, and retention of your personal data in accordance with this Privacy Policy. You confirm that you have read, understood, and agreed to be bound by these terms and relevant laws.",
+            "If you do not allow or agree with the collection, use, and processing of your personal information, kindly refrain from using the platform and/or contact us for any privacy-related concerns."
+          ]
+        },
+        {
+          "id": "what-we-collect",
+          "heading": "3. Information We Collect",
+          "paragraphs": [
+            "We collect information from our users at several different points on the Philview platform. This information may be collected through forms submitted on the website or app, correspondence with our representatives, inquiries, applications, or in the course of any transactions, agreements, or interactions with PMDI as part of our real estate development and marketing activities.",
+            "You, as the Information Provider, are responsible for ensuring that any data you submit to PMDI is accurate, complete, and up to date. We rely on the accuracy of the information you provide to fulfill our obligations and deliver services effectively. The specific categories of data collected include:"
+          ],
+          "items": [
+            "Account Details: Your name, email address, phone number (optional), profile photo, and credentials. If you sign in via Google, we receive your name, email address, and profile photo from your Google account.",
+            "Appointments: Details regarding property viewings, consultations, site visits, and meetings (property, date, time, type of visit, and associated notes).",
+            "Inquiries and Messages: Correspondence submitted through the Inquiries page, contact forms, or chats, including your name and email address.",
+            "Conversations with Philip: Messages exchanged with our AI virtual assistant.",
+            "Interior Designs: Furniture layouts and 3D arrangements created in the Android app and submitted for review.",
+            "Saved Properties: Properties added to your personal saved list.",
+            "Financial Records: Balances, payments, payment schedules, installment terms, and quotations recorded by our accounting team.",
+            "Document Requests: Copies of contracts and legal/financial documents requested by users.",
+            "Device and Usage Data: Push-notification tokens for the Android app, IP addresses, browser or device type, and usage statistics."
+          ]
+        },
+        {
+          "id": "how-we-use",
+          "heading": "4. Purposes of Data Collection and Use",
+          "paragraphs": [
+            "Before or at the time of collecting personal information, we identify the specific purposes for which data is gathered. We will collect and use personal information solely with the objective of fulfilling those specified purposes and for other compatible purposes, unless we obtain the consent of the individual concerned or as required by law. These purposes include:"
+          ],
+          "items": [
+            "Creating and managing user accounts and profiles.",
+            "Handling appointments, inquiries, quotations, payments, and document requests.",
+            "Delivering notifications within the app and via push notifications on Android devices.",
+            "Answering questions through our virtual assistant, Philip, and escalating complex queries to the appropriate PMDI team (brokers, accountants, or marketing coordinators).",
+            "Matching property styles using uploaded photos to recommend similar listings.",
+            "Protecting the platform against abuse, spam, and automated attacks.",
+            "Analyzing usage statistics to improve platform performance and user experience."
+          ]
+        },
+        {
+          "id": "legal-basis",
+          "heading": "5. Legal Basis for Processing",
+          "paragraphs": [
+            "We process your personal data based on the following legal grounds:"
+          ],
+          "items": [
+            "Performance of a Contract / Service Request: To provide the property listings, viewings, accounts, and services you request.",
+            "Legal Compliance: To comply with statutory requirements, audits, and legal obligations under Philippine law.",
+            "Legitimate Interests: To ensure platform security, prevent fraud, and maintain efficient operations.",
+            "Consent: For specific features such as website analytics cookies, where your explicit consent is gathered and managed via our cookie banner."
+          ]
+        },
+        {
+          "id": "philip",
+          "heading": "6.1 Philip Virtual Assistant",
+          "paragraphs": [
+            "When you chat with Philip, your messages are transmitted to Hugging Face (our AI service provider) to generate automated responses. If you are signed in, account-specific details required to answer your query (such as your balance, payment schedule, or appointments) are securely transmitted with your message.",
+            "Conversations are synchronized across the website and app: if you are signed in, your conversation with Philip is kept in your account and shared between the website and the Philview app. When you start a new conversation, the previous one is kept under Past conversations so you can reopen it, and you can delete any past conversation at any time. Messages older than 90 days are deleted automatically."
+          ]
+        },
+        {
+          "id": "image-search",
+          "heading": "6.2 Photo Search",
+          "paragraphs": [
+            "When you search for properties using an uploaded image, the photo is sent to our Hugging Face-powered image-matching service to find similar properties. Philview does not save the photo."
+          ]
+        },
+        {
+          "id": "sharing",
+          "heading": "7. Who Can See Your Data and Third-Party Service Providers",
+          "paragraphs": [
+            "PMDI Staff: Access is strictly governed by role-based permissions. Staff members (such as brokers, accountants, marketing coordinators, and directors) only access data necessary for their specific duties. Customer saved properties are strictly private and cannot be viewed by staff.",
+            "No Sale of Data: We do not sell, rent, or trade your personal data to third parties.",
+            "Trusted Service Providers: We engage reputable third-party service providers bound by strict data protection standards to operate Philview:"
+          ],
+          "items": [
+            "Google (Firebase and Google Cloud): Database management, authentication, file storage, hosting, push notifications, Google Maps, and Google Analytics.",
+            "Hugging Face: AI processing for Philip’s responses and image-based property matching.",
+            "Cloudflare: Secure email delivery for communications routed to PMDI staff addresses, and Turnstile (bot protection on sign-in, registration, and contact forms), which processes your IP address and browser signals such as your user agent.",
+            "Resend: Transactional email delivery (password resets, email verification, staff sign-in codes, and account notifications)."
+          ]
+        },
+        {
+          "id": "where-stored",
+          "heading": "8. Where Your Data Is Stored",
+          "paragraphs": [
+            "Philview’s database and files are securely hosted by Google Cloud in Singapore (asia-southeast1), entailing a cross-border transfer of data outside the Philippines. Hugging Face may process AI chat messages and search photos in other authorized global regions. All third-party providers maintain robust security measures aligned with industry standards."
+          ]
+        },
+        {
+          "id": "retention",
+          "heading": "9. How Long We Keep Your Data",
+          "paragraphs": [
+            "We will only retain personal information as long as necessary for the fulfillment of those purposes specified or as required by law:"
+          ],
+          "items": [
+            "Account data and records are retained while your account remains active.",
+            "Property and financial records are retained in accordance with PMDI’s data retention schedule under Philippine law.",
+            "Rate-limiting records containing IP addresses expire after two minutes and are automatically purged.",
+            "Push-notification tokens are deleted when you sign out of the Android app."
+          ]
+        },
+        {
+          "id": "security",
+          "heading": "10. How We Protect Your Data",
+          "paragraphs": [
+            "We safeguard the confidentiality, integrity, and availability of personal information by maintaining a combination of organizational, physical, and technical security measures based on generally accepted data privacy and information security standards. These include strict role-based access controls, encrypted network connections (SSL/TLS), and secure authentication handled through Firebase Authentication."
+          ]
+        },
+        {
+          "id": "your-rights",
+          "heading": "11. Your Data Privacy Rights",
+          "paragraphs": [
+            "Under the Data Privacy Act of 2012, you have the right to be informed, to access your data, to object to its processing, to have it corrected, to have it erased or blocked, to receive a copy in a portable format, and to claim damages.",
+            "You can update your name, phone number, and profile photo yourself within the Philview platform. For anything else — including account deletion, which the app cannot yet perform automatically — please email us at inquiries@philstarmarketing.com.ph. If you are not satisfied with our response, you have the right to file a complaint with the National Privacy Commission (NPC) at privacy.gov.ph."
+          ]
+        },
+        {
+          "id": "analytics-cookies",
+          "heading": "12. Analytics and Cookies",
+          "paragraphs": [
+            "Website: Google Analytics runs on our website only if you choose “Accept” on the cookie banner, and you can change that choice at any time with “Cookie settings” in the website’s footer. Our Cookie Policy explains the cookies and browser storage used.",
+            "Android App: The Android app uses Firebase Analytics to collect usage statistics, such as which screens are opened."
+          ]
+        },
+        {
+          "id": "changes",
+          "heading": "13. Changes to This Privacy Policy",
+          "paragraphs": [
+            "PMDI reserves the right to update or revise this privacy notice at any time and will provide a new privacy notice whenever there are substantial changes. The version number and “last updated” date at the top indicate which version applies."
+          ]
+        },
+        {
+          "id": "contact",
+          "heading": "Contact Us",
+          "paragraphs": [
+            "For any questions about your data, privacy practices, or requests, please contact us at:"
+          ],
+          "items": [
+            "Email: inquiries@philstarmarketing.com.ph"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cookies",
+      "title": "Cookie Policy",
+      "version": "0.3.0",
+      "lastUpdated": "2026-11-02",
+      "status": "final",
+      "platforms": [
+        "web"
+      ],
+      "sections": [
+        {
+          "id": "what-cookies-are",
+          "heading": "1. What Are Cookies and Browser Storage?",
+          "paragraphs": [
+            "Cookies are small text files that a website stores on your device via your web browser when you visit. This Cookie Policy applies to cookies as well as similar browser storage technologies used by the Philview website, including local storage (localStorage) and IndexedDB.",
+            "Note: This policy applies exclusively to the Philview website. The Philview Android mobile application does not use browser cookies or local storage; please refer to our main Privacy Policy for details on how the mobile app handles device data and analytics."
+          ]
+        },
+        {
+          "id": "your-choice",
+          "heading": "2. Your Choices and Consent",
+          "paragraphs": [
+            "When you first visit the Philview website, a cookie banner presents you with a choice to accept or reject optional analytics cookies."
+          ],
+          "items": [
+            "Essential Storage: Always active, as the website cannot function securely or properly without it.",
+            "Analytics Cookies: Disabled by default until you explicitly select “Accept”.",
+            "Managing Preferences: You can view or change your consent choice at any time by clicking the “Cookie settings” link located in the footer of any page on our website.",
+            "Immediate Revocation: If you change your choice from “Accept” to “Reject”, analytics data collection stops immediately, and the tracking script is completely removed upon your next page navigation or reload."
+          ]
+        },
+        {
+          "id": "essential",
+          "heading": "3A. Essential Storage (Always Active)",
+          "paragraphs": [
+            "These technologies are strictly necessary to provide access to secure areas, authenticate users, and protect our platform from cyber threats:"
+          ],
+          "items": [
+            "Firebase Authentication (IndexedDB): Maintains your active sign-in session across pages so you do not have to log in on every page load.",
+            "philview-remember-until (localStorage): Remembers how long you chose to stay signed in when you tick “Remember me”, so the session ends when that time is up.",
+            "Cloudflare Turnstile (challenges.cloudflare.com): Evaluates browser signals such as your IP address and user agent to protect sign-in, registration, and contact forms from automated bot attacks and abuse.",
+            "philview-cookie-consent (localStorage): Stores your selected cookie consent preference (Accepted/Rejected) so the system remembers your choice on subsequent visits.",
+            "Google Sign-In (accounts.google.com): Utilized only if you choose to authenticate using your Google Account to manage session tokens."
+          ]
+        },
+        {
+          "id": "preferences",
+          "heading": "3B. Preferences (localStorage and sessionStorage)",
+          "paragraphs": [
+            "This storage remembers personal customization settings you have selected:"
+          ],
+          "items": [
+            "philview-dark-mode (localStorage): Remembers whether you enabled or disabled dark mode interface themes.",
+            "philview-get-app-minimized (localStorage): Remembers that you minimized the “Get the app” bar on the homepage.",
+            "philview-show-amounts (sessionStorage): Remembers, for the current browser tab only, that you chose to show the amounts on your dashboard. It is removed when you sign out or close the tab, so amounts are hidden again by default."
+          ]
+        },
+        {
+          "id": "analytics",
+          "heading": "3C. Analytics (Active Only Upon Explicit Acceptance)",
+          "paragraphs": [
+            "We use web analytics to understand how visitors interact with our website so we can continuously improve user experience:"
+          ],
+          "items": [
+            "_ga and _ga_<ID> (Cookies set by Google Analytics via Firebase): Collect anonymized statistical information, such as page views, visitor counts, and traffic sources. These cookies persist for up to two (2) years unless manually cleared."
+          ]
+        },
+        {
+          "id": "embedded-content",
+          "heading": "3D. Third-Party Embedded Content",
+          "paragraphs": [
+            "Certain property pages on Philview feature embedded interactive elements hosted by external services. Interaction with these services is governed by Google’s Privacy Policy:"
+          ],
+          "items": [
+            "Google Maps: Google may set third-party operational cookies when an interactive property map is rendered.",
+            "YouTube Videos: Videos embedded on property detail pages operate under YouTube’s privacy-enhanced mode (youtube-nocookie.com), which prevents tracking cookies from being set until you actively click to play the video."
+          ]
+        },
+        {
+          "id": "browser-settings",
+          "heading": "4. Managing Cookies via Browser Settings",
+          "paragraphs": [
+            "In addition to our on-site Cookie Settings control, most web browsers allow you to block, manage, or delete cookies directly through their settings menus."
+          ],
+          "items": [
+            "Please note that blocking essential browser storage or disabling IndexedDB/localStorage in your browser settings will prevent you from signing in to your Philview account or submitting interactive forms."
+          ]
+        },
+        {
+          "id": "changes",
+          "heading": "5. Updates to This Policy",
+          "paragraphs": [
+            "PMDI reserves the right to update this Cookie Policy as technology, legal requirements, or our website features evolve. Whenever material changes are made to the cookies or storage tools we utilize, we will update the version number and last updated date at the top of this policy, and reprompt you for your cookie consent choice upon your next visit."
+          ]
+        },
+        {
+          "id": "contact",
+          "heading": "Contact Us",
+          "paragraphs": [
+            "If you have any questions or concerns regarding our use of cookies and browser storage, please reach out to our Data Privacy team:"
+          ],
+          "items": [
+            "Email: inquiries@philstarmarketing.com.ph",
+            "Company: Philstar Marketing & Development Inc. (PMDI)"
+          ]
+        }
+      ]
+    }
+  ]
+}

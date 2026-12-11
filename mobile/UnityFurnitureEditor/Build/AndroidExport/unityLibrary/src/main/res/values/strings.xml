@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="unity_editor_activity_name">Philview Mobile</string>
+    <string name="game_view_content_description">3D editor view</string>
+</resources>

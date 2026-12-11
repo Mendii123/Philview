@@ -1,0 +1,26 @@
+name: philview-vision
+channels:
+  - pytorch
+  - nvidia
+  - conda-forge
+  - defaults
+dependencies:
+  - python=3.10
+  - pip
+  - pytorch
+  - torchvision
+  - torchaudio
+  - pytorch-cuda=12.1
+  - fastai
+  - jupyterlab
+  - scikit-learn
+  - pandas
+  - numpy
+  - matplotlib
+  - faiss-cpu
+  - pip:
+      - timm
+      - datasets
+      - kaggle
+      - firebase-admin
+      - requests

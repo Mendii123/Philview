@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="philview_blue">#FF2E5D9F</color>
+    <color name="philview_navy">#FF1B2C48</color>
+    <color name="philview_yellow">#FFF4C542</color>
+    <color name="philview_orange">#FFE67E22</color>
+    <color name="philview_green">#FF3BAE4A</color>
+    <color name="philview_gray">#FFD9D9D9</color>
+    <color name="philview_white">#FFFFFFFF</color>
+</resources>

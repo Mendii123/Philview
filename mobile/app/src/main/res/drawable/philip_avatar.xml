@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Philip, the assistant (2026-10-03): the vector twin of web's public/philip-avatar.svg, same
+     64x64 geometry. A square white backplate so it reads on the navy chat button and app bar. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="64dp"
+    android:height="64dp"
+    android:viewportWidth="64"
+    android:viewportHeight="64">
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M0,0 H64 V64 H0 Z" />
+    <group>
+        <clip-path android:pathData="M1,1 H63 V63 H1 Z" />
+        <path
+            android:fillColor="#24508F"
+            android:pathData="M11,66 C11,49 20,42 32,42 C44,42 53,49 53,66 Z" />
+    </group>
+    <path
+        android:fillColor="#24508F"
+        android:pathData="M19.5,28 a12.5,12.5 0 1,0 25,0 a12.5,12.5 0 1,0 -25,0 Z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M25.3,27 a1.9,1.9 0 1,0 3.8,0 a1.9,1.9 0 1,0 -3.8,0 Z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M34.9,27 a1.9,1.9 0 1,0 3.8,0 a1.9,1.9 0 1,0 -3.8,0 Z" />
+    <path
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="2"
+        android:strokeLineCap="round"
+        android:pathData="M27,32.4 Q32,36.6 37,32.4" />
+    <path
+        android:fillColor="#8DC63F"
+        android:pathData="M18,42.5 Q32,49.5 47,40 Q33,54.5 18,42.5 Z" />
+    <path
+        android:strokeColor="#24508F"
+        android:strokeWidth="1.5"
+        android:pathData="M1.25,1.25 H62.75 V62.75 H1.25 Z" />
+    <path
+        android:fillColor="#F5A623"
+        android:pathData="M32,5.5 L33.23,8.3 L36.76,8.45 L34,10.65 L34.94,14.05 L32,12.1 L29.06,14.05 L30,10.65 L27.24,8.45 L30.77,8.3 Z" />
+</vector>

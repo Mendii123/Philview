@@ -1,0 +1,25 @@
+# Project journal
+
+## 4 November 2026 — Property photos and signed-in comparison
+
+Accountant property editing displayed gallery photos but offered no removal controls. An empty gallery was omitted from the update payload, and the editor closed before the database acknowledged a save. Gallery and cover removal now edit a local draft; Save always writes the resulting image array, including an empty one, and updates a cover that referred to the removed photo. Cancel preserves the saved record. Validate all selected files before uploads; keep the save guard through uploads and the database write; retain the draft and report a failure. Pending gallery/cover selections can also be removed before upload, with the file summary reflecting the remaining batch. Removal unlinks listing references; it does not purge potentially reused Storage objects.
+
+The signed-in customer's Browse Properties grid now uses the existing public comparison controls and table, with the same three-property limit and restricted-listing policy. A repeat-comparison regression also corrects the shared dialog's stale open state after removing/clearing selections. Property loading no longer supplies editable or comparable mock listings on initial, empty or failed reads. Saved-property cleanup is offered only after a successful catalog load, so a read failure cannot delete valid saved references.
+
+Other-platform impact: authoring and comparison wiring are web-only. Android already supports comparison and consumes the existing image/images fields after staff save; no schema, rules, native source, Unity export or new APK is needed for this follow-up. The verified Android1.11.37(59) release remains current. Original logos, manual-compatible theme, Philip word reveal, floating layout and map behavior are preserved. Local red controls and subsequent validation are recorded in docs/qa/2026-11-04-gallery-and-customer-comparison.md and the project notes; final CI/rollout are separate release gates.
+
+### Comparison clearance before publication
+
+Visual review of the normal unfiltered narrow screen found the shared sticky comparison bar covering the floating Philip launcher. A real two-control hit test failed, despite the earlier Compare-only check passing. Keep the original launcher position and raise the comparison bar above it on narrow/medium screens with safe-area clearance; wide desktops keep the prior position. The committed regression now checks both controls and repeats ordinary/filtered comparison at360/390/1280. No theme or logo change. Other platform: web-only responsive clearance, native59unchanged.
+
+### Touch targets and live-data regression fixtures
+
+The full browser run caught comparison checkboxes without an explicitly associated, adequately sized label. Give their existing square control a unique input/label association and a 44px label target. The strengthened comparison test measures that actual target while retaining the repeated comparison and two-control layering checks. No theme redesign.
+
+Four other browser failures came from changed production data: the first parcel is now sold and must hide its quote, and the previously named Lot 8 Block 9 listing no longer exists. The quote test selects an available parcel, the no-payment test respects the selected parcel's status, and the layering tests use a current enabled row at the bottom of the catalog. Assertions remain active; no business data was recreated. Other platform: web tests/tap target only; native59 and the existing shared contract remain unchanged.
+
+### 5 November 2026 — Companion map-performance APK
+
+The estate now contains218parcels. Native status-filter updates reproduced long app/UI frame stalls on that larger dataset; Android PR166/main9014b44 retains polygon geometry, paces paint changes and lets unchanged parcel layers skip selection work. Final debug/emulator p95 values were11/10/34/40ms for pan/zoom/filter/selection; the original filter sample was296–481ms. Both final native PR/main CI have827tests/102classes, and two real-map plus seven Philip presentation cases pass. These measurements do not certify Maps GL rendering or real-phone smoothness. The printed-manual design, original logos, word reveal, geometry/data/rules and Unity export stay unchanged.
+
+Verified signed Android1.11.38(60) is published on GitHub and R2:129448342bytes, SHA2564706d0b3b27c93801e945d9ae77e0f89dace9fbe76915e6477a9db1ecdfd0383. Repoint the website's paired download constants and regenerated QR to that actual artifact; retain minimum40 after the website rollout, with no notification blast. A separate live web map check of12status toggles/218parcels recorded max browser frame gaps16.8ms and no long tasks/errors, so no web map rendering change was made. Web source10be7be CI passed2588units and110direct/2retry browser passes112total; final download-companion source requires its own CI, exact-tree deployment and merged-main/live verification. Other-platform impact: native rendering repair plus web distribution; gallery/photo fields and comparison contracts remain shared unchanged.

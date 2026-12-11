@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Security check</title>
+  <style>html, body { margin: 0; background: transparent; }</style>
+</head>
+<body>
+  <!-- Turnstile cannot run natively, so the Android sign-in screen shows this page in a WebView and
+       sends the token on to /api/verify-captcha, as AuthPage does. -->
+  <div id="widget"></div>
+  <script>
+    function send(token) {
+      if (window.PhilviewTurnstile) window.PhilviewTurnstile.onToken(token);
+    }
+    // An installed APK before v1.11.29 has no onStatus.
+    function report(value) {
+      if (window.PhilviewTurnstile && window.PhilviewTurnstile.onStatus) window.PhilviewTurnstile.onStatus(value);
+    }
+    window.onTurnstileReady = function () {
+      var action = new URLSearchParams(location.search).get('action');
+      window.turnstile.render('#widget', {
+        sitekey: '0x4AAAAAAFvUJ8yUkV_uo-WB',
+        action: action === 'signup' ? 'signup' : 'signin',
+        size: 'flexible',
+        callback: function (token) { send(token); report('ready'); },
+        'expired-callback': function () { send(''); },
+        'error-callback': function () { send(''); report('failed'); },
+      });
+      report('ready');
+    };
+  </script>
+  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=onTurnstileReady" onerror="report('failed')" async defer></script>
+</body>
+</html>

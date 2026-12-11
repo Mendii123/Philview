@@ -1,0 +1,133 @@
+runConfig:
+  minInstances: 0
+
+env:
+  - variable: HUGGINGFACE_API_KEY
+    secret: HUGGINGFACE_API_KEY
+    availability:
+      - RUNTIME
+  - variable: HF_SPACE_WEB_KEY
+    secret: HF_SPACE_WEB_KEY
+    availability:
+      - RUNTIME
+  # Philip's model on the private ZeroGPU Space Eatsuki14/philview-philip (src/lib/philip/zeroGpu.ts);
+  # when set it is used instead of HUGGINGFACE_API_KEY. The secret must exist before a deploy.
+  - variable: HF_ZEROGPU_TOKEN
+    secret: HF_ZEROGPU_TOKEN
+    availability:
+      - RUNTIME
+  # When the ZeroGPU Space fails a turn, try HUGGINGFACE_API_KEY before basic mode (withPaidBackup()).
+  # Remove this to stop any paid spend; turns are capped by philip-site-daily.
+  - variable: PHILIP_PAID_BACKUP
+    value: "true"
+    availability:
+      - RUNTIME
+  - variable: HF_CHAT_MODEL
+    value: "openai/gpt-oss-120b"
+    availability:
+      - RUNTIME
+  - variable: NEXT_PUBLIC_FIREBASE_API_KEY
+    value: "AIzaSyByvh2GD91KJhR-6d0GjPwBgsTTCvnKndc"
+    availability:
+      - BUILD
+      - RUNTIME
+  - variable: NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN
+    value: "philview-f38b8.firebaseapp.com"
+    availability:
+      - BUILD
+      - RUNTIME
+  - variable: NEXT_PUBLIC_FIREBASE_PROJECT_ID
+    value: "philview-f38b8"
+    availability:
+      - BUILD
+      - RUNTIME
+  - variable: NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET
+    value: "philview-f38b8.firebasestorage.app"
+    availability:
+      - BUILD
+      - RUNTIME
+  - variable: NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID
+    value: "1034801456520"
+    availability:
+      - BUILD
+      - RUNTIME
+  - variable: NEXT_PUBLIC_FIREBASE_APP_ID
+    value: "1:1034801456520:web:1db10aacc3af4cb9c6063d"
+    availability:
+      - BUILD
+      - RUNTIME
+  - variable: NEXT_PUBLIC_FIREBASE_MEASUREMENT_ID
+    value: "G-SLLDLHD6Z1"
+    availability:
+      - BUILD
+      - RUNTIME
+  - variable: NEXT_PUBLIC_GOOGLE_MAPS_API_KEY
+    value: "AIzaSyDiqoaEZcIKNajrD-qn_FqlOuknkkbgq20"
+    availability:
+      - BUILD
+      - RUNTIME
+  # Real Cloud Console Map ID (Bench, 2026-09-30) -- replaces the DEMO_MAP_ID fallback in
+  # src/lib/googleMapsLoader.ts. NEXT_PUBLIC_*: inlined at BUILD time, so BUILD is required.
+  - variable: NEXT_PUBLIC_GOOGLE_MAPS_MAP_ID
+    value: "bf7d2abbc479a3148d1ec079"
+    availability:
+      - BUILD
+      - RUNTIME
+  - variable: MCP_FIREBASE_URL
+    value: "https://philview-mcp-1034801456520.asia-southeast1.run.app/mcp"
+    availability:
+      - RUNTIME
+  - variable: NEXT_PUBLIC_RECAPTCHA_SITE_KEY
+    value: "6Lf3zyUtAAAAAOx3efSzIb9rR_eSmwtLP4u272qG"
+    availability:
+      - BUILD
+      - RUNTIME
+  - variable: RECAPTCHA_SECRET_KEY
+    secret: RECAPTCHA_SECRET_KEY
+    availability:
+      - RUNTIME
+  # Cloudflare Turnstile replaces reCAPTCHA while these three are set, and only all three together:
+  # a site key alone sends Turnstile tokens to the reCAPTCHA check and sign-in fails. To go back to
+  # reCAPTCHA, remove all three in one deploy. The hostname list must never hold localhost here.
+  - variable: NEXT_PUBLIC_TURNSTILE_SITE_KEY
+    value: "0x4AAAAAAFvUJ8yUkV_uo-WB"
+    availability:
+      - BUILD
+      - RUNTIME
+  - variable: TURNSTILE_SECRET
+    secret: TURNSTILE_SECRET
+    availability:
+      - RUNTIME
+  - variable: TURNSTILE_HOSTNAMES
+    value: "philview.org,philview-web--philview-f38b8.asia-southeast1.hosted.app"
+    availability:
+      - RUNTIME
+  # Shared secret Cloud Scheduler sends to /api/cron/reminders (x-cron-secret). The route fails
+  # closed without it. Create + grant BEFORE deploying, or the build aborts on a missing secret.
+  - variable: CRON_SECRET
+    secret: CRON_SECRET
+    availability:
+      - RUNTIME
+  # Staff mail forwarding (src/lib/cloudflareEmailRouting.ts): philview.org's Cloudflare account and
+  # zone. Not secrets. The API token is the CLOUDFLARE_EMAIL_ROUTING_TOKEN secret below (created and
+  # granted 2026-10-01). Delete that entry if the secret is ever removed: a missing secret aborts the
+  # build. Without the token, forwarding reports "not connected yet" and account creation still works.
+  - variable: CLOUDFLARE_ACCOUNT_ID
+    value: adf0eada92c8eb29b78f3dfc4ef54a54
+    availability:
+      - RUNTIME
+  - variable: CLOUDFLARE_ZONE_ID
+    value: a89265ce5d16aec9ce6ea14a6d700796
+    availability:
+      - RUNTIME
+  - variable: CLOUDFLARE_EMAIL_ROUTING_TOKEN
+    secret: CLOUDFLARE_EMAIL_ROUTING_TOKEN
+    availability:
+      - RUNTIME
+  # Sending mail FROM philview.org (Resend, domain verified 2026-10-01): staff sign-in codes
+  # (/api/staff-2fa/send) and the new-staff welcome mail (/api/approve-pending). Receiving is a
+  # separate setup -- Cloudflare Email Routing above. Sending access only, scoped to philview.org.
+  - variable: RESEND_API_KEY
+    secret: RESEND_API_KEY
+    availability:
+      - RUNTIME

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Philip, the Philview assistant">
+  <!-- Philip (2026-10-03): a minimal, friendly figure in the logo's colours: navy body, lime scarf
+       swoosh, the logo's gold star above the head. Self-contained on a square white backplate so it reads on the
+       navy chat button and header alike. Android mirror: res/drawable/philip_avatar.xml. -->
+  <defs>
+    <clipPath id="philip-frame"><rect x="1" y="1" width="62" height="62"/></clipPath>
+  </defs>
+  <rect width="64" height="64" fill="#FFFFFF"/>
+  <!-- shoulders, running out to the rim -->
+  <path clip-path="url(#philip-frame)" d="M11 66 C11 49 20 42 32 42 C44 42 53 49 53 66 Z" fill="#24508F"/>
+  <!-- head -->
+  <circle cx="32" cy="28" r="12.5" fill="#24508F"/>
+  <!-- eyes and smile -->
+  <circle cx="27.2" cy="27" r="1.9" fill="#FFFFFF"/>
+  <circle cx="36.8" cy="27" r="1.9" fill="#FFFFFF"/>
+  <path d="M27 32.4 Q32 36.6 37 32.4" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
+  <!-- scarf: the logo's lime swoosh -->
+  <path d="M18 42.5 Q32 49.5 47 40 Q33 54.5 18 42.5 Z" fill="#8DC63F"/>
+  <rect x="1.25" y="1.25" width="61.5" height="61.5" fill="none" stroke="#24508F" stroke-width="1.5"/>
+  <!-- the logo's gold star -->
+  <polygon points="32,5.5 33.23,8.3 36.76,8.45 34,10.65 34.94,14.05 32,12.1 29.06,14.05 30,10.65 27.24,8.45 30.77,8.3" fill="#F5A623"/>
+</svg>

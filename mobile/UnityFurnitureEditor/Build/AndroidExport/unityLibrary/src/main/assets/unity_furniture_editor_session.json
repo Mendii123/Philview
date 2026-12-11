@@ -1,0 +1,95 @@
+{
+  "property": {
+    "propertyId": "sample_property",
+    "propertyName": "Unity Furniture Editor Sample",
+    "propertyRoot": {
+      "position": { "x": 0.0, "y": 0.0, "z": 0.0 },
+      "rotationEulerDeg": { "x": 0.0, "y": 0.0, "z": 0.0 },
+      "scale": { "x": 1.0, "y": 1.0, "z": 1.0 }
+    },
+    "assetVersion": 1,
+    "wholePreviewModelUri": "",
+    "floors": [
+      {
+        "floorId": "ground",
+        "floorName": "Ground Floor",
+        "levelIndex": 0,
+        "elevationMeters": 0.0,
+        "editorModelUri": "",
+        "contextModelUri": "",
+        "renderBounds": {
+          "min": { "x": -4.0, "y": 0.0, "z": -4.0 },
+          "max": { "x": 4.0, "y": 3.0, "z": 4.0 }
+        },
+        "editableArea": {
+          "points": [
+            { "x": -3.5, "z": -3.5 },
+            { "x": 3.5, "z": -3.5 },
+            { "x": 3.5, "z": 3.5 },
+            { "x": -3.5, "z": 3.5 }
+          ]
+        },
+        "blockedAreas": [
+          {
+            "points": [
+              { "x": -0.5, "z": -0.5 },
+              { "x": 0.8, "z": -0.5 },
+              { "x": 0.8, "z": 0.8 },
+              { "x": -0.5, "z": 0.8 }
+            ]
+          }
+        ],
+        "rooms": [],
+        "isInitiallyVisible": true
+      }
+    ]
+  },
+  "furnitureCatalog": [
+    {
+      "furnitureId": "chair_demo",
+      "name": "Chair",
+      "category": "living",
+      "modelUri": "",
+      "thumbnailUri": "",
+      "footprintWidthMeters": 0.8,
+      "footprintDepthMeters": 0.8,
+      "heightMeters": 1.0,
+      "floorContactOffsetY": 0.0,
+      "scaleRange": { "min": 1.0, "max": 1.0, "default": 1.0 },
+      "allowRotation": true,
+      "allowScaling": false
+    },
+    {
+      "furnitureId": "table_demo",
+      "name": "Table",
+      "category": "dining",
+      "modelUri": "",
+      "thumbnailUri": "",
+      "footprintWidthMeters": 1.6,
+      "footprintDepthMeters": 0.9,
+      "heightMeters": 0.8,
+      "floorContactOffsetY": 0.0,
+      "scaleRange": { "min": 1.0, "max": 1.0, "default": 1.0 },
+      "allowRotation": true,
+      "allowScaling": false
+    }
+  ],
+  "layout": {
+    "schemaVersion": 1,
+    "layoutId": "sample::sample_property",
+    "propertyId": "sample_property",
+    "propertyAssetVersion": 1,
+    "lastActiveFloorId": "ground",
+    "createdAtEpochMs": 1773200000000,
+    "updatedAtEpochMs": 1773200000000,
+    "floors": [
+      {
+        "floorId": "ground",
+        "updatedAtEpochMs": 1773200000000,
+        "placements": []
+      }
+    ],
+    "orphanedPlacements": []
+  },
+  "entrySource": "editor_test"
+}

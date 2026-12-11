@@ -1,0 +1,133 @@
+# Android CI (Q36)
+#
+# The mobile repo had no CI at all until 2026-08-17, so ~10,100 lines of Compose screens --
+# which have zero automated coverage by design, the no-ViewModel architecture having no seam
+# to test against -- were gated entirely on someone remembering to run three Gradle commands
+# by hand. This job is that gate, made automatic.
+#
+# WHAT THIS DELIBERATELY DOES NOT DO: `assembleDebug`.
+# ----------------------------------------------------
+# It cannot run on a Linux runner, and that is a property of the repo rather than a gap in
+# this workflow. `:app` depends on `:unityLibrary`, and packaging pulls in Unity's native
+# path -- `assembleDebug` schedules `:unityLibrary:BuildIl2CppTask` and
+# `:app:stripDebugDebugSymbols`, neither of which appears in the compile/test graph (verified
+# by `--dry-run`: 48 tasks for compile+test with zero Unity-native tasks, versus 70 for
+# assemble). Those tasks need two things a runner does not have:
+#   * `unityLibrary/build.gradle` hardcodes
+#     `ndkPath "C:/Program Files/Unity/Hub/Editor/2022.3.62f3/.../AndroidPlayer/NDK"` --
+#     a Windows Unity install.
+#   * its `getSdkDir()` reads `local.properties`, which is gitignored and so absent on CI.
+# Making assemble work would mean editing the generated Unity export, which this project
+# forbids on its own (a re-export silently reverts it) -- the real fix would have to go into
+# `UnityFurnitureEditor/Assets/Editor/UnityAndroidExport.cs` as well. That is a genuine
+# cross-stack change and is out of scope here. **Run `assembleDebug` locally on Windows
+# before shipping anything**; this job does not cover it.
+
+name: Android CI
+
+on:
+  push:
+    branches: [main]
+    paths: ['mobile/**', '.github/workflows/android-ci.yml']
+  pull_request:
+    paths: ['mobile/**', '.github/workflows/android-ci.yml']
+
+# A PR-run green does not prove the `main` run -- web PR #1 was merged here on 2026-08-16
+# while its own run was already failing and nobody looked. Both triggers are listed above so
+# `main` is covered in its own right, not by inference from a PR.
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+# The Android app lives in mobile/ of this repository.
+defaults:
+  run:
+    working-directory: mobile
+
+jobs:
+  build:
+    name: Compile and unit tests
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # The committed Unity export (IL2CPP tree, prebuilt .so files) makes this repo's
+          # history large -- ~255 MB of .git. Nothing here needs history.
+          fetch-depth: 1
+
+      # JDK 17 is the minimum AGP 8.13.2 will run on, and Gradle 8.13 supports it. Kotlin and
+      # Java *targets* are 11 (see app/build.gradle.kts), which is a separate thing from the
+      # JDK that runs the build -- do not "align" them.
+      #
+      # KEEP THIS PINNED AND IN STEP WITH THE AGP VERSION. The sibling web repo turned red on
+      # its very first real CI run because `setup-java` was pinned to 17 while firebase-tools
+      # required 21 -- the step was not adding a JDK, it was *downgrading* the runner below a
+      # dependency's minimum. Different constraint here, same trap.
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      # `packages: ''` is load-bearing, not tidiness. The action's DEFAULT is
+      # `tools platform-tools`, and `tools` is an obsolete SDK package Google has
+      # withdrawn from the repository -- so the default now fails with
+      # "Failed to find package 'tools'" and sdkmanager exits 1, killing the job
+      # BEFORE a single Gradle task runs. Nothing here needs those packages: the
+      # Gradle build resolves the platform and build-tools it wants on its own.
+      #
+      # This broke `main` too (run on 5a82886), so mobile CI had been red for an
+      # infrastructure reason with no code change behind it. Found 2026-09-15 when
+      # a green local run (354 tests, compileDebugKotlin, assembleDebug) sat next to
+      # a red PR whose log never reached a compiler.
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+        with:
+          packages: ''
+
+      # Tracked mode on `gradlew` is 100644, not 100755 -- this repo is developed on Windows,
+      # where the exec bit is not preserved. Without this, `./gradlew` fails with "Permission
+      # denied" before a single task runs.
+      - name: Make gradlew executable
+        run: chmod +x ./gradlew
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      # `-Pkotlin.incremental=false` matches the commands in DEVELOPER_GUIDE.md. Incremental compilation
+      # is worthless on a fresh runner and has produced misleading local results before.
+      - name: Compile
+        run: ./gradlew :app:compileDebugKotlin -Pkotlin.incremental=false
+
+      # Deleting the results directory first is what makes the verification step meaningful.
+      # `testDebugUnitTest` prints no test count when it is UP-TO-DATE or FROM-CACHE, which
+      # reads exactly like a pass; with the directory cleared, a no-op leaves nothing behind
+      # and the check below fails instead of going green on a run that never happened.
+      - name: Clear stale test results
+        run: rm -rf app/build/test-results/testDebugUnitTest
+
+      # No `continue-on-error` here or anywhere in this file, deliberately. One sat on the web
+      # repo's unit-test step from 2026-06-16 and made 343 tests advisory for two months --
+      # they ran, they printed, and CI went green regardless (Q31). Do not add it back.
+      - name: Unit tests
+        run: ./gradlew :app:testDebugUnitTest -Pkotlin.incremental=false
+
+      # The Gradle summary is not the evidence -- the JUnit XML is. See the script's docstring.
+      - name: Verify test results
+        run: python3 .github/scripts/check_test_results.py
+
+      - name: Upload test results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: unit-test-results
+          path: |
+            mobile/app/build/test-results/testDebugUnitTest/**/*.xml
+            mobile/app/build/reports/tests/testDebugUnitTest/**
+          if-no-files-found: warn
+          retention-days: 14

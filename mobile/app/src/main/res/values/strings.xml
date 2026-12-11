@@ -1,0 +1,7 @@
+<resources>
+    <string name="app_name">Philview Mobile</string>
+    <string name="philview_web_base_url">https://philview-web--philview-f38b8.asia-southeast1.hosted.app</string>
+    <string name="google_maps_key">AIzaSyC6OM6-q2y11jikIRiUErc3w-kNf67-aKE</string>
+    <string name="philview_notification_channel_name">Philview updates</string>
+    <string name="philview_notification_channel_description">Appointment confirmations, payment reminders and replies from the Philview team.</string>
+</resources>

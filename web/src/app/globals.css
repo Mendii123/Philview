@@ -1,0 +1,848 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --font-size: 16px;
+  --background: #ffffff;
+  --foreground: #1B2C48;
+  --card: #ffffff;
+  --card-foreground: #1B2C48;
+  --popover: #ffffff;
+  --popover-foreground: #1B2C48;
+  --primary: #2E5D9F;
+  --primary-foreground: #ffffff;
+  /* Brand blue as TEXT (prices, links, icons). Same value as --primary here; it is a separate
+     token because dark needs a different one -- see .dark. Use text-primary-ink, never
+     the bare primary text class. Pinned by textContrast.test.ts (Q87 H5). */
+  --primary-ink: #2E5D9F;
+  --secondary: #F4C542;
+  --secondary-foreground: #1B2C48;
+  --muted: #D9D9D9;
+  --muted-foreground: #1B2C48;
+  /* The survey direction's sixth increment (2026-09-14): gold is annotation, never a fill.
+     -------------------------------------------------------------------------------------
+     `--accent` WAS `#F4C542`, the brand gold, and that was a misreading of the token rather
+     than a design choice. In shadcn `--accent` is the **interaction surface** — what a menu
+     item, dropdown row, select option, tab, calendar day or command result paints behind
+     itself on hover, focus, open or selected — and it is a subtle neutral by default. Set to
+     gold, roughly **53 of the app's ~104 accent sites turned gold on interaction**, which is
+     the loudest possible way to break the one sentence the direction is most explicit about.
+     `skeleton.tsx` is the tell: every loading placeholder in the app was a pulsing gold slab.
+
+     It is now a very light navy-tinted surface, in the same family as `--border` (`#C1C8D6`)
+     but lifted well clear of it — a rule and a hover surface must never be mistaken for each
+     other. `--accent-foreground` stays navy, which reads correctly on it.
+
+     **The gold did not go away; it got a name.** See `--annotation` below. The dozen genuinely
+     deliberate sites — the uppercase tracked eyebrow labels and the 3px×10 rule under a
+     heading — were already annotation-shaped, and now say so. */
+  --accent: #EDF0F5;
+  --accent-foreground: #1B2C48;
+
+  /* Gold, as a mark on the one thing that needs attention — never as a surface.
+     Named separately from `--accent` (shadcn's interaction state) and `--secondary` (shadcn's
+     secondary *button*) because it is neither: it is ink, not a control. If you find yourself
+     wanting `bg-annotation` across a whole panel, that is the direction telling you no. */
+  --annotation: #F4C542;
+  --annotation-foreground: #1B2C48;
+  /* Gold as TEXT. #F4C542 is a MARK colour (~1.6:1 on white); eyebrows and step labels need AA,
+     so they take this darker ink -- 5.54:1 on white, 5.13:1 on the cream marketing surface.
+     The rule, the swatch and every bg-annotation keep the bright gold. Pinned by textContrast.test.ts. */
+  --annotation-ink: #8a6100;
+  /* A logo's ground: white in both themes -- the brand artwork is navy ink and is not re-inked. */
+  --logo-plate: #ffffff;
+
+  /* 5.18:1 with white, up from 2.85:1. This is a text fix far more than a button fix: the pair is
+     symmetric, so every `text-destructive` site -- FieldLabel's required-field mark, alert.tsx,
+     five dashboards -- was also rendering at 2.85:1 on white. Pinned by textContrast.test.ts. */
+  --destructive: #C2410C;
+  --destructive-foreground: #ffffff;
+  /* The survey direction's fifth increment (2026-09-14): the rules go navy.
+     ----------------------------------------------------------------------
+     These two were `#D9D9D9`, a pure neutral grey, while the whole identity is line work off a
+     subdivision plan. Rules ARE the design here -- squaring the corners and turning every shadow
+     into a hairline both route through this token -- so leaving it neutral meant the most
+     characteristic element of the direction was drawn in the one colour that carries none of it.
+
+     THE VALUES ARE NOT INVENTED. They are Android's, read out of `ui/theme/Color.kt`:
+     `Neutral80 = #C1C8D6` is mobile's light-scheme `outlineVariant`, and `Neutral60 = #75808F`
+     its `outline`. Mobile's neutral ramp has been navy-tinted since its own design rebuild --
+     **web was the outlier, not the platform needing a new colour.** Converging on the value that
+     already exists is the same move Q54 made for status colours, and for the same reason: a third
+     hand-picked hex would have been a third convention to reconcile later.
+
+     THE SPLIT IS MOBILE'S TOO, AND IT IS ALSO AN ACCESSIBILITY FIX. `--border` (cards, dividers,
+     every `shadow-*` hairline) gets the lighter divider weight; `--input` (form-control edges)
+     gets the stronger one, matching Material's own `outlineVariant`/`outline` distinction. At
+     `#D9D9D9` an input's boundary sat near 1.5:1 against white, under the 3:1 WCAG asks for a UI
+     component boundary; `#75808F` is about 3.8:1. Both were the same grey before, so a text field
+     was as faint as a divider.
+
+     DARK MODE IS UNCHANGED AND WAS ALREADY RIGHT: `--border`/`--input` are `#2e4a72` there,
+     derived from the navy background. This increment is light-mode-only in effect, which is why
+     it is small -- half the work had already been done in the theme nobody was looking at.
+
+     Nothing else needs touching: the seven shadow steps read `var(--border)` rather than a
+     literal, exactly so this could be a one-token change. */
+  --border: #C1C8D6;
+  --input: #75808F;
+  --input-background: #ffffff;
+  --switch-background: #D9D9D9;
+  --font-weight-medium: 500;
+  --font-weight-normal: 400;
+  --ring: #2E5D9F;
+  --chart-1: #2E5D9F;
+  --chart-2: #F4C542;
+  --chart-3: #E67E22;
+  --chart-4: #3BAE4A;
+  --chart-5: #1B2C48;
+  /* Survey-drawing direction (2026-09-14): square. A subdivision plan has edges, not cards, and
+     14px/24px pills were the loudest remaining default-component tell on every surface in the app.
+     Changing the two TOKENS squares ~93 `rounded-surface` sites and every shadcn control at once,
+     without editing a single component -- which is the whole reason the tokens exist.
+
+     Controls, avatars and badges follow the square direction (Bench, 2026-11-03).
+     Map markers and loading/illustration glyphs retain their semantic shapes. */
+  --radius-control: 0px;
+  --radius-surface: 0px;
+  --radius-pill: 9999px;
+  --radius: var(--radius-control);
+
+  /* Survey-drawing direction, eighth increment (2026-09-15): the rules' WIDTH, and the answer is
+     that 1.5px is not deliverable on the web at all. Kept as a token because the question is
+     otherwise guaranteed to be reopened -- it was Q61 in the Gap Register, an open decision.
+
+     THE CANVAS SPECIFIES 1.5px NAVY RULES. Increments 4 and 5 shipped the no-blur rule and the
+     navy; the width was deliberately held back because Tailwind v4 has NO border-width theme
+     namespace (`border` emits a literal `border-width: 1px` with no key behind it), so honouring
+     it means overriding the utility, which is a real change rather than a token edit.
+
+     IT WAS IMPLEMENTED AT 1.5px, MEASURED IN A REAL BROWSER, AND REVERTED ON THE EVIDENCE.
+     Chrome resolves a used border-width by FLOORING it to whole device pixels, with a 1px
+     minimum. Measured at devicePixelRatio 1, every specified width from 0.5px to 1.9px inclusive
+     computes to exactly `1px`; 2px gives 2px, 2.5px gives 2px, 3px gives 3px. So on any standard
+     display `border: 1.5px` is byte-identical to `border: 1px` -- the whole increment renders
+     nothing.
+
+     AND THE HALF THAT DOES NOT FLOOR MAKES IT ACTIVELY WORSE. `box-shadow` spread is NOT snapped
+     the same way; it rasterises with antialiasing. Pixel-counted from a device-scale screenshot
+     of four probe boxes on one row: `border: 1.5px` painted a 1px edge at full ink, while
+     `box-shadow: 0 0 0 1.5px` painted a 2px edge -- one half-strength pixel (ink 31/255) plus one
+     full pixel (ink 62/255). Since all seven shadow steps are rings and 32 of the 51 shadow sites
+     also carry a real border, raising both together produced a 3px soft edge whose outer pixel is
+     a half-tone. That half-tone is blur, which is exactly what increment 4 ("rules, not blur")
+     existed to remove. Shipping 1.5px would have regressed an already-approved decision in order
+     to deliver a change that is invisible on the borders it was aimed at.
+
+     WHAT ACTUALLY WORKS, and is what this now ships: 2px, the nearest value that floors cleanly
+     at 1x AND stays exact at 2x. Bench took that decision on 2026-09-15 -- it is a design choice
+     about weight, NOT the completion of the 1.5px increment, which closed with a negative answer.
+
+     So the override below is no longer a no-op: it is carrying a real doubling. Two consequences
+     to know before touching either half. (1) A bordered element that also has a shadow ring now
+     reads as a 4px frame rather than 2px, because both halves doubled -- that is the SAME
+     hierarchy as before (bordered+shadowed = heavy, either alone = light), scaled, and it is not
+     a render fault. (2) 2px is exact at both 1x and 2x, so unlike 1.5px there is nothing here
+     that looks right on a retina display and vanishes on a normal one.
+
+     The lever itself is unchanged: one number, both borders and rings, nothing else to touch. `--rule-width` is a real custom property and
+     NOT a `@theme inline` entry on purpose -- the hand-written rules below need a variable that
+     exists unconditionally, and an `@theme inline` entry is only emitted as a side effect of
+     being referenced. The font aliases show how quietly that goes wrong (B93, and the
+     `@utility figure` note further down). */
+  --rule-width: 2px;
+  --sidebar: #ffffff;
+  --sidebar-foreground: #1B2C48;
+  --sidebar-primary: #2E5D9F;
+  --sidebar-primary-foreground: #ffffff;
+  /* Tracks `--accent`: the sidebar's hover/selected row is the same interaction surface,
+     and it went gold for the same reason. */
+  --sidebar-accent: #EDF0F5;
+  --sidebar-accent-foreground: #1B2C48;
+  /* Tracks `--border`; it is the same divider weight on a different surface. */
+  --sidebar-border: #C1C8D6;
+  --sidebar-ring: #2E5D9F;
+  
+  /* Philstar Brand Colors */
+  --philstar-blue: #2E5D9F;
+  --philstar-navy: #1B2C48;
+  --philstar-yellow: #F4C542;
+  --philstar-orange: #E67E22;
+  --philstar-green: #3BAE4A;
+  --philstar-gray: #D9D9D9;
+  --philstar-white: #ffffff;
+
+  /* Public marketing-page surface (Landing/About/Contact/etc.) — distinct from
+     --background so the designed cream tone survives in light mode, but still
+     flips in dark mode instead of staying hardcoded white. */
+  --surface-marketing: #f8f6f2;
+  /* The deep navy under the hero, the utility bar and the footer -- one token for what were three
+     hand-typed hexes. Deliberately dark in BOTH themes (it is a brand band, not a page ground). */
+  --surface-deep: #0f2038;
+}
+
+.dark {
+  --background: #1B2C48;
+  --foreground: #ffffff;
+  --card: #243a5e;
+  --card-foreground: #ffffff;
+  --popover: #243a5e;
+  --popover-foreground: #ffffff;
+  /* 4.63:1 with white, up from 4.12:1 -- the primary action button's own label missed AA in dark.
+     This value is the ONLY one that also keeps 3:1 against the page (3.02:1); darker clears the
+     text by more and drops the button below 3:1 against `--background`. Do not nudge it further. */
+  --primary: #4076BC;
+  --primary-foreground: #ffffff;
+  /* --primary above is locked as a button surface (white label 4.63:1), which makes it 2.46:1
+     as text on the card (every dark-mode price failed AA, Q87 H5). One value cannot do both, so
+     text takes this lighter blue: 6.22:1 on --card, 7.63:1 on --background, 5.80:1 on --muted. */
+  --primary-ink: #9CC2F5;
+  --secondary: #F4C542;
+  --secondary-foreground: #1B2C48;
+  --muted: #2a3f5f;
+  --muted-foreground: #a8bcda;
+  /* Dark's interaction surface is a lifted navy, matching `--border`. The foreground HAS to
+     flip to white here: it was `#1B2C48` navy, which was legible only because the surface
+     behind it was gold. Leaving it would have been navy-on-navy. */
+  --accent: #2e4a72;
+  --accent-foreground: #ffffff;
+  --annotation: #F4C542;
+  --annotation-foreground: #1B2C48;
+  --annotation-ink: #F4C542; /* bright gold reads on navy: 7.0:1 on --card, 8.6:1 on --background */
+  --logo-plate: #ffffff;
+  /* **The BACKGROUND is right and the FOREGROUND was wrong.** White on `#f0875a` was 2.52:1, and
+     the obvious fix -- darken the orange until white works -- takes `text-destructive` (the
+     required-field asterisk, alert.tsx, five dashboards) from 4.52:1 to 2.47:1 against `--card`,
+     because in DARK this token is mostly a TEXT colour on navy, not a surface. Darkening it trades
+     a passing pair for a failing one. So the orange stays and the label goes navy: 5.54:1 on the
+     button, 4.52:1 as text. Same move `--accent-foreground` made here in reverse, and it only
+     reaches the button because button.tsx stopped hardcoding `text-white`. */
+  --destructive: #f0875a;
+  --destructive-foreground: #1B2C48;
+  --border: #2e4a72;
+  --input: #2e4a72;
+  --input-background: #1f3352;
+  --switch-background: #2E5D9F;
+  --ring: #F4C542;
+  --font-weight-medium: 500;
+  --font-weight-normal: 400;
+  --chart-1: #4a7fc1;
+  --chart-2: #F4C542;
+  --chart-3: #E67E22;
+  --chart-4: #3BAE4A;
+  --chart-5: #a8bcda;
+  --sidebar: #1B2C48;
+  --sidebar-foreground: #ffffff;
+  --sidebar-primary: #4a7fc1;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #2e4a72;
+  --sidebar-accent-foreground: #ffffff;
+  --sidebar-border: #2e4a72;
+  --sidebar-ring: #F4C542;
+  --surface-marketing: var(--background);
+  --surface-deep: #0b1626;
+}
+
+@theme inline {
+  --font-sans: var(--font-plex-sans);
+  --font-display: var(--font-plex-condensed);
+  /* Any number a person reads as DATA -- area, price, block, lot, balance. Plex Mono is
+     tabular, so columns of figures line up the way they do on a subdivision plan. */
+  --font-mono: var(--font-plex-mono);
+
+  /* The survey direction's fourth increment (2026-09-14): rules, not blur.
+     ---------------------------------------------------------------------
+     A plat separates things with lines. Every step of Tailwind's shadow scale is redefined
+     here as a 1px hairline ring in the SAME colour as every other rule in the app, so the
+     51 `shadow-*` sites across 29 files stop casting blur and start drawing an edge --
+     one edit, no components touched, the same lever as the three radius tokens.
+
+     WHY A RING RATHER THAN `none`, AND WHY NOT A PER-SITE SWEEP. Measured before choosing:
+     of the 51 sites, **32 already carry a border and 19 do not**. So `none` would strip the
+     19 borderless ones -- the floating map controls, the chat FAB and card, the badges over
+     photography -- of any edge at all, on exactly the surfaces that need one most, since
+     they sit over satellite imagery rather than over a page. And a 19-site hand sweep would
+     have left the scale itself still producing blur for anything written next week.
+
+     THE DOUBLING ON THE OTHER 32 IS DELIBERATE AND IS WHY THE COLOUR IS `--border`. A ring
+     drawn just outside an existing 1px border in a DIFFERENT colour reads as two lines and
+     looks like a mistake; in the same colour it reads as one 2px frame. That gives a real,
+     drafting-consistent hierarchy with no blur anywhere: bordered + shadowed = a heavier
+     frame (this floats), bordered alone or shadowed alone = a single hairline.
+
+     NOT DONE HERE, AND IT IS THE NEXT INCREMENT, NOT AN OVERSIGHT: the canvas calls for
+     navy rules, and `--border` is still the old system's `#D9D9D9`. Moving `--border`
+     itself to navy restyles every rule in the app including these, which is a change worth
+     seeing on its own -- doing both at once would make it impossible to tell which one
+     caused what. Because these read `var(--border)` rather than a literal, that increment
+     needs no second pass here.
+
+     THE BARE `shadow` UTILITY IS NOT COVERED AND CANNOT BE. It is a deprecated v3 alias that
+     reads no theme key at all -- setting `--shadow` here changes nothing, confirmed by reading
+     the generated stylesheet rather than by assuming. There was exactly one site
+     (`PropertyMapView`'s "no coordinates yet" label, floating over satellite imagery); it was
+     changed to `shadow-sm`, because leaving it would have kept a blur on precisely the kind of
+     element this increment exists for, while every control beside it got a rule.
+
+     Tailwind wraps each value as `var(--tw-shadow-color, <this>)`, so a `shadow-<color>`
+     utility at a call site still tints the ring. There was one -- `hover:shadow-primary/20`
+     on `PropertyCard` -- and it was removed rather than accommodated: a rule whose colour
+     changes per call site is not a rule. */
+  --shadow-2xs: 0 0 0 var(--rule-width) var(--border);
+  --shadow-xs: 0 0 0 var(--rule-width) var(--border);
+  --shadow-sm: 0 0 0 var(--rule-width) var(--border);
+  --shadow-md: 0 0 0 var(--rule-width) var(--border);
+  --shadow-lg: 0 0 0 var(--rule-width) var(--border);
+  --shadow-xl: 0 0 0 var(--rule-width) var(--border);
+  --shadow-2xl: 0 0 0 var(--rule-width) var(--border);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-ink: var(--primary-ink);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-annotation: var(--annotation);
+  --color-annotation-foreground: var(--annotation-foreground);
+  --color-annotation-ink: var(--annotation-ink);
+  --color-logo-plate: var(--logo-plate);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-input-background: var(--input-background);
+  --color-switch-background: var(--switch-background);
+  --color-ring: var(--ring);
+  --color-surface-marketing: var(--surface-marketing);
+  --color-surface-deep: var(--surface-deep);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: var(--radius-control);
+  --radius-md: var(--radius-control);
+  --radius-lg: var(--radius-control);
+  --radius-xl: var(--radius-surface);
+  --radius-2xl: var(--radius-surface);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+@utility rounded-control {
+  border-radius: var(--radius-control);
+}
+
+@utility rounded-surface {
+  border-radius: var(--radius-surface);
+}
+
+@utility rounded-pill {
+  border-radius: var(--radius-pill);
+}
+
+@utility clip-surface {
+  clip-path: inset(0 round var(--radius-surface));
+}
+
+/* Summary strips (team QA 2026-10-22): a hairline between cells ACROSS and DOWN. With vertical
+   dividers only, a 4+3 strip read as columns ("Total Customers" paired with "Available Units").
+   Each cell draws its right and bottom rule and overhangs by 1px, so the strip's own overflow clips
+   the rules on the outer edge -- whatever the column count at each breakpoint. */
+@utility stat-strip {
+  overflow: hidden;
+  & > * {
+    margin: 0 -1px -1px 0;
+    border-right: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+}
+
+/* The survey direction's eighth increment (2026-09-15): the rules are 1.5px, as drawn.
+   ------------------------------------------------------------------------------------
+   WHY THIS IS A HAND-WRITTEN OVERRIDE AND NOT A TOKEN EDIT. Every previous increment in this
+   direction collapsed to changing a variable -- two radius tokens squared ~180 sites, seven
+   shadow steps turned 51 blurs into rules, one `--accent` value pulled gold off ~53 surfaces.
+   This one cannot: **Tailwind v4 has no border-width theme namespace.** `border` emits a literal
+   `border-width: 1px` with no key behind it, so there is nothing to redefine. Overriding the
+   utility is the only route, which is exactly why it was held open as a decision rather than
+   shipped with the colour change in increment 5.
+
+   WHY `@layer utilities` AND NOT `@utility`. These are appended to the same cascade layer
+   Tailwind generates into, at the same (0,1,0) specificity, and later in source order -- so they
+   win on order alone, with no specificity escalation to unwind later. `@utility border` would be
+   redefining a built-in functional utility, a fight with the framework this does not need.
+
+   WHY THIS DOES NOT BREAK THE ZEROING UTILITIES. Checked by listing them rather than assuming:
+   every `border-0` / `border-*-0` in `src/` is variant-scoped -- `last:border-b-0`,
+   `last:border-0`, `file:border-0`, `[&_tr:last-child]:border-0`,
+   `data-[variant=outline]:border-l-0` -- and a variant compiles to a compound selector at
+   (0,2,0) or higher, which outranks a plain `.border` regardless of source order. The one
+   co-occurrence on a single element (`input.tsx`: `border` + `file:border-0`) targets the
+   `::file-selector-button` pseudo-element, a different box entirely.
+
+   EXPLICIT WIDTHS ARE UNTOUCHED. `border-2` (5 sites), `border-4` (1) and `border-b-2` (1) keep
+   their literal values -- they are deliberate emphasis, not the hairline rule this direction is
+   about. Only the 185 bare-width sites move: `border` 138, `border-b` 26, `border-t` 13,
+   `border-l` 4, `border-r` 3, `border-y` 1. All nine logical directions are covered even though
+   three are currently unused, so a `border-x` added next week is not silently 1px.
+
+   THE FRACTIONAL VALUE WAS THE REAL RISK AND IT IS NOW SETTLED BY MEASUREMENT, NOT PREDICTION --
+   see the `--rule-width` comment above. Chrome floors border-width to whole device pixels, so
+   1.5px renders as 1px at DPR 1 while the box-shadow rings do NOT floor and pick up an
+   antialiased half-pixel. The token sits at 1px for that reason. These rules are consequently a
+   no-op today; they are here so the value is changeable in one place if it is ever revisited on a
+   retina-only target. */
+@layer utilities {
+  .border   { border-width: var(--rule-width); }
+  .border-t { border-top-width: var(--rule-width); }
+  .border-r { border-right-width: var(--rule-width); }
+  .border-b { border-bottom-width: var(--rule-width); }
+  .border-l { border-left-width: var(--rule-width); }
+  .border-s { border-inline-start-width: var(--rule-width); }
+  .border-e { border-inline-end-width: var(--rule-width); }
+  .border-x { border-inline-width: var(--rule-width); }
+  .border-y { border-block-width: var(--rule-width); }
+}
+
+/* The survey direction's third increment (2026-09-14): figures are drawn, not typeset.
+   ------------------------------------------------------------------------------------
+   Malolos Heights is sold by block, lot, area and peso rate, and every one of those is a
+   number a buyer compares against another number. `--font-mono` (IBM Plex Mono) was added
+   with the type swap and then had ZERO authored callers for a day -- the type pairing's
+   stated reason rendering nowhere -- which is what this utility exists to end.
+
+   WHY A UTILITY AND NOT `font-mono tabular-nums` AT EACH SITE. Same reason the three
+   radius tokens exist: one lever. Plex Mono sets wider than Plex Sans at the same px, so
+   a figure pass done with raw classes leaves every later size or tracking correction as a
+   hundred-site sweep. `letter-spacing` is already tightened here because a peso total in
+   untracked mono sprawls next to its own label.
+
+   `font-variant-numeric: tabular-nums` is the half that actually lines columns up -- it
+   forces every digit to one advance width, so 1 and 8 occupy the same space and a column
+   of totals aligns without a table layout. Plex Mono is monospaced anyway, so this is
+   belt-and-braces there; it is kept in the utility because it also does real work on the
+   handful of surfaces that inherit a proportional face.
+
+   RIGHT-ALIGNMENT IS DELIBERATELY NOT IN HERE, though the direction calls for it. It is
+   only correct in a genuine column -- a schedule row, a ledger -- and wrong under a
+   label-above-value `<dl>`, where it would push the figure away from the word it belongs
+   to. Compose `text-right` at the call sites that really are columns.
+
+   `--font-plex-mono`, NOT `--font-mono` -- AND THIS IS NOT INTERCHANGEABLE.
+   ------------------------------------------------------------------------
+   `--font-mono` is declared in the `@theme inline` block above as `var(--font-plex-mono)`, and
+   `next/font` defines `--font-plex-mono` on `<body>`, not `<html>`. Tailwind substitutes the
+   value into its own utilities (`font-mono`), which is why those work; where it emits the alias
+   itself (at `:root`, once some CSS references it) the reference is undefined, so the alias is
+   empty on every element. So `var(--font-mono)` written by hand in a rule like this one voids
+   the whole `font-family` declaration and the element quietly inherits Plex Sans from `body`.
+   The same holds for `--font-sans` and `--font-display`, and for inline `style` strings (B93).
+   (This note used to say `inline` means the variable is never emitted; measured 2026-09-30, it
+   is emitted -- the symptom and the fix are the same.)
+
+   That is exactly what shipped for the first pass of this utility, and the way it failed is
+   the point: `font-variant-numeric` and `letter-spacing` both applied, so the rule was plainly
+   matching and the figures were plainly being styled -- they were simply styled in the wrong
+   face. `npm run test`, `tsc --noEmit` and `eslint` were all green, because none of them
+   resolves a CSS variable. Only `getComputedStyle()` in a real browser showed
+   `"IBM Plex Sans"` where mono was intended.
+
+   `--font-plex-mono` is the variable `next/font/google` actually emits (see `layout.tsx`); it
+   lands on `<body>` via the generated class and inherits down. It is the same value
+   `--font-mono` points at -- one is real, the other is a compile-time alias.
+   `figureTypography.test.ts` pins this specific mistake. */
+@utility figure {
+  font-family: var(--font-plex-mono);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
+}
+
+@layer base {
+  /* 44 px touch targets (2026-09-26 UI audit: 19-65 controls under 44 px on every phone view).
+     Only under a coarse pointer, so desktop density is unchanged, and at zero specificity (:where)
+     so an explicit size utility still wins where it is larger. `min-height` does not apply to an
+     inline element, so a link inside running text keeps its line -- WCAG 2.5.8's inline exception
+     falls out of CSS itself. Checkboxes/switches/radios keep their drawn size (their label is the
+     target), and widgets we do not render (maps, the calendar grid, model-viewer) are left alone.
+     `data-touch-exempt` is for a control that is a secondary shortcut to one with a full-size
+     target (the gallery dots beside the gallery arrows). Pinned by tests/e2e/touch-targets.spec.ts.
+     Final review: `label[for]` is in (FileInput's visible target is its label, a3); a button
+     inside a paragraph is out (it is running text, and min-height broke the line spacing, a2);
+     only the calendar GRID is the library's -- its toolbar is ours and gets the floor (a6). */
+  @media (pointer: coarse) {
+    :where(a[href], button, [role="button"], [role="tab"], select, [role="combobox"], label[for],
+      input:not([type="checkbox"], [type="radio"], [type="hidden"], [type="range"])):where(:not(
+        [role="checkbox"], [role="switch"], [role="radio"], .sr-only, [data-touch-exempt],
+        p *, .gm-style *, .rbc-month-view *, .rbc-time-view *, .rbc-agenda-view *)) {
+      min-height: 44px;
+    }
+    /* a[href] since Q90 made navigation real links: "FAQs" was a 44 px button and became a 33 px link.
+       An inline link in running text is unaffected (min-width does not apply to inline boxes). */
+    :where(a[href], button, [role="button"]):where(:not([role="checkbox"], [role="switch"], [role="radio"], .sr-only, [data-touch-exempt], p *, .gm-style *, .rbc-month-view *, .rbc-time-view *, .rbc-agenda-view *)) {
+      min-width: 44px;
+    }
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  body {
+    /* `font-sans` is not decoration here -- without it `body` inherits Tailwind's default
+       `ui-sans-serif, system-ui` stack, and every piece of body copy on the site renders in the
+       OS UI font. That was the case from the first commit (the token was `--font-geist-sans`
+       then, the create-next-app default), through Space Grotesk, and nobody noticed: the webfont
+       loaded, and it applied only where a component happened to write `font-sans` -- four places
+       in the whole app. So the brand face was paid for on every page load and shown almost
+       nowhere. Fixed 2026-09-14. */
+    @apply bg-background text-foreground font-sans overflow-x-clip;
+  }
+}
+
+/**
+ * Base typography. This is not applied to elements which have an ancestor with a Tailwind text class.
+ */
+@layer base {
+  :where(:not(:has([class*=" text-"]), :not(:has([class^="text-"])))) {
+    h1 {
+      font-size: var(--text-2xl);
+      font-weight: var(--font-weight-medium);
+      line-height: 1.5;
+    }
+
+    h2 {
+      font-size: var(--text-xl);
+      font-weight: var(--font-weight-medium);
+      line-height: 1.5;
+    }
+
+    h3 {
+      font-size: var(--text-lg);
+      font-weight: var(--font-weight-medium);
+      line-height: 1.5;
+    }
+
+    h4 {
+      font-size: var(--text-base);
+      font-weight: var(--font-weight-medium);
+      line-height: 1.5;
+    }
+
+    p {
+      font-size: var(--text-base);
+      font-weight: var(--font-weight-normal);
+      line-height: 1.5;
+    }
+
+    label {
+      font-size: var(--text-base);
+      font-weight: var(--font-weight-medium);
+      line-height: 1.5;
+    }
+
+    button {
+      font-size: var(--text-base);
+      font-weight: var(--font-weight-medium);
+      line-height: 1.5;
+    }
+
+    input {
+      font-size: var(--text-base);
+      font-weight: var(--font-weight-normal);
+      line-height: 1.5;
+    }
+  }
+}
+
+html {
+  font-size: var(--font-size);
+  overflow-x: hidden;
+  scrollbar-gutter: stable;
+}
+
+/* A full-screen 3D view (FullscreenFrame) fills the viewport, which the gutter above narrows: it
+   showed as a dark strip down the right edge. Released only while something is full screen. */
+html:has(:fullscreen) {
+  scrollbar-gutter: auto;
+  overflow: hidden;
+}
+
+/* Q87 M1 + L14: `clip`, not `hidden`, and no gutter of its own. With `overflow-x: hidden` on BOTH
+   html and body, body's is not handed to the viewport: body becomes a scroll container in its own
+   right. Two things followed. `position: sticky` on the header stuck to that container, which never
+   scrolls (the window does), so the header scrolled away on every page; and body reserved a SECOND
+   scrollbar gutter, so every full-width bar stopped 15px short of the window with a visible edge.
+   `clip` cuts horizontal overflow without creating a scroll container. html keeps the one gutter. */
+body {
+  overflow-x: clip;
+}
+
+/* react-remove-scroll-bar (used by Radix UI) injects margin-right on body[data-scroll-locked]
+   to compensate for the scrollbar width when a modal/dropdown locks scroll.
+   scrollbar-gutter:stable already reserves that space, so the injected margin
+   is redundant and causes content to shift left. Higher specificity beats their !important. */
+/* A customer can type one long word anywhere: a name, a note, a reply. It breaks inside its own box
+   instead of pushing the row past the card (team QA 2026-11-01). Tables keep whole words: their
+   columns size from the content, and they scroll rather than breaking a status letter by letter. */
+main { overflow-wrap: anywhere; }
+main table { overflow-wrap: normal; }
+
+html body[data-scroll-locked] {
+  margin-right: 0 !important;
+  padding-right: 0 !important;
+}
+
+/* Q87 L15: the closed "Ask Philip" button floats over the bottom-right corner and covered the
+   footer's last link ("Cookie settings") on every page. While the button is on the page, the
+   footer keeps clear of it: 5rem is the button's height plus its offset from the edge. */
+body:has([data-philip-fab]) footer {
+  padding-bottom: 5rem;
+}
+
+/* Hides Google's floating reCAPTCHA v3 badge. Per Google's ToS, hiding the badge
+   requires showing the "protected by reCAPTCHA" disclosure text inline instead —
+   see RecaptchaDisclosure in src/components/RecaptchaDisclosure.tsx. */
+.grecaptcha-badge {
+  visibility: hidden;
+}
+
+/* Leaflet Map Styles */
+.leaflet-container {
+  font-family: inherit;
+}
+
+.leaflet-popup-content-wrapper {
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.leaflet-popup-content {
+  margin: 0;
+  min-width: 280px;
+}
+
+.custom-marker {
+  background: none;
+  border: none;
+}
+
+.leaflet-popup-tip {
+  background: var(--background);
+}
+
+/* Adaptive gradient background used on login/loading screens */
+.page-bg {
+  /* Was a blue radial-gradient wash -- the one ground outside the system (2026-09-26 UI audit). */
+  background: var(--surface-marketing);
+}
+
+.dark .page-bg {
+  background: var(--background);
+}
+
+/* Q74 -- src/lib/sessionHint.ts. While auth is resolving on a public route, AppShell renders the real
+   page (so the server HTML carries it) plus the loading card as `.session-restore-overlay`. The card
+   stays hidden unless the inline <head> script marked <html data-session-hint>, i.e. unless a signed-in
+   session probably exists; then the card covers the viewport and the page underneath is hidden, so a
+   signed-in visitor never sees a frame of the signed-out page. `visibility` rather than `display` keeps
+   the page laid out underneath, so revealing it costs no reflow, and hides it from assistive tech too.
+   Both rules need `[data-auth-pending]`, which AppShell drops the moment auth resolves -- the hint
+   attribute alone never hides anything. No script (a crawler, no-JS) means no hint: the full page. */
+.session-restore-overlay {
+  display: none;
+}
+
+html[data-session-hint] [data-auth-pending] > .session-restore-overlay {
+  display: block;
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  overflow-y: auto;
+}
+
+html[data-session-hint] [data-auth-pending] > :not(.session-restore-overlay) {
+  visibility: hidden;
+}
+
+/* Printable quotation (QuotationPrintView): while a quotation print is active,
+   the component tags <body data-printing="quotation"> and portals
+   #quotation-print-root directly under <body>. In print media, hide every other
+   body child (app shell, chat widget, toasts) and show only the quotation. */
+@media print {
+  body[data-printing='quotation'] > *:not(#quotation-print-root) {
+    display: none !important;
+  }
+  body[data-printing='quotation'] #quotation-print-root {
+    display: block !important;
+  }
+  /* The account statement (StatementPrintView, respondent feedback 2026-10-27 item 19), the same way. */
+  body[data-printing='statement'] > *:not(#statement-print-root) {
+    display: none !important;
+  }
+  body[data-printing='statement'] #statement-print-root {
+    display: block !important;
+  }
+  /* The Accountant's Property Report (PropertyReportDialog), the same way. */
+  body[data-printing='property-report'] > *:not(#property-report-print-root) {
+    display: none !important;
+  }
+  body[data-printing='property-report'] #property-report-print-root {
+    display: block !important;
+  }
+}
+
+/* Estate locator pulse (SitePlanOverlay): a halo behind the far-zoom "Malolos Heights" badge,
+   drawn only while zoomed out past ESTATE_DETAIL_MIN_ZOOM, where a ~360 m estate is ~19 px
+   across and the eye slides straight past it.
+
+   It animates a separate absolutely-positioned ring rather than the badge itself, so the label
+   never moves or scales -- a pulsing text box is unreadable, and this has to stay legible while
+   it draws attention. `prefers-reduced-motion` stops the animation and leaves a static ring:
+   the halo still marks the estate, it simply stops moving. */
+.philview-estate-pulse {
+  position: absolute;
+  inset: -6px;
+  border-radius: 12px;
+  border: 2px solid #f4c542;
+  opacity: 0.75;
+  pointer-events: none;
+  animation: philview-estate-pulse 2s ease-out infinite;
+}
+
+@keyframes philview-estate-pulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.75;
+  }
+  70% {
+    transform: scale(1.35);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.35);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .philview-estate-pulse {
+    animation: none;
+    opacity: 0.6;
+  }
+}
+
+/* react-big-calendar inside the survey-drawing system (2026-09-26 UI audit): its stock toolbar was
+   rounded grey buttons, off-range days a grey wash with #999 dates that failed AA contrast. Scoped
+   to `.philview-calendar` so the library's own sheet (imported by the component) is outranked on
+   specificity rather than on load order, and every value is a token so dark mode follows. The
+   library's sheet loads AFTER this one (a dynamic chunk), so every state it styles -- :focus and
+   :active included -- has to be matched here at higher specificity, or a clicked button turns
+   stock grey (final review #5). */
+.philview-calendar .rbc-toolbar button,
+.philview-calendar .rbc-toolbar button:focus,
+.philview-calendar .rbc-toolbar button:active {
+  border-radius: 0;
+  border: var(--rule-width) solid var(--border);
+  background: var(--card);
+  color: var(--foreground);
+  font: inherit;
+  font-size: 0.875rem;
+  padding: 0.375rem 0.75rem;
+  box-shadow: none;
+}
+.philview-calendar .rbc-toolbar button:hover,
+.philview-calendar .rbc-toolbar button:focus-visible {
+  background: var(--accent);
+  color: var(--accent-foreground);
+}
+.philview-calendar .rbc-toolbar button.rbc-active,
+.philview-calendar .rbc-toolbar button.rbc-active:hover,
+.philview-calendar .rbc-toolbar button.rbc-active:focus,
+.philview-calendar .rbc-toolbar button.rbc-active:active {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: var(--primary-foreground);
+  box-shadow: none;
+}
+.philview-calendar .rbc-toolbar-label {
+  font-family: var(--font-plex-condensed);
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+.philview-calendar .rbc-month-view,
+.philview-calendar .rbc-time-view,
+.philview-calendar .rbc-agenda-view table.rbc-agenda-table,
+.philview-calendar .rbc-header,
+.philview-calendar .rbc-header + .rbc-header,
+.philview-calendar .rbc-day-bg + .rbc-day-bg,
+.philview-calendar .rbc-month-row + .rbc-month-row,
+/* The week/day time grid and the agenda rows carried the library's #ddd too (final review #6). */
+.philview-calendar .rbc-timeslot-group,
+.philview-calendar .rbc-day-slot .rbc-time-slot,
+.philview-calendar .rbc-time-content,
+.philview-calendar .rbc-time-content > * + * > *,
+.philview-calendar .rbc-time-header-content,
+.philview-calendar .rbc-time-header.rbc-overflowing,
+.philview-calendar .rbc-time-header > .rbc-row:first-child,
+.philview-calendar .rbc-time-view .rbc-allday-cell + .rbc-allday-cell,
+.philview-calendar .rbc-agenda-view table.rbc-agenda-table tbody > tr > td + td,
+.philview-calendar .rbc-agenda-view table.rbc-agenda-table tbody > tr + tr,
+.philview-calendar .rbc-agenda-view table.rbc-agenda-table thead > tr > th {
+  border-color: var(--border);
+  border-radius: 0;
+}
+.philview-calendar .rbc-off-range-bg {
+  background: transparent;
+}
+.philview-calendar .rbc-off-range {
+  color: var(--muted-foreground);
+  opacity: 0.75;
+}
+/* On the dark card 0.75 took the muted ink to ~4.1:1, under AA; solid muted ink clears it. */
+.dark .philview-calendar .rbc-off-range {
+  opacity: 1;
+}
+.philview-calendar .rbc-today {
+  background: var(--accent);
+}
+.philview-calendar .rbc-date-cell,
+.philview-calendar .rbc-time-slot {
+  font-family: var(--font-plex-mono);
+  font-variant-numeric: tabular-nums;
+}
+.philview-calendar .rbc-event {
+  border-radius: 0;
+  background: var(--primary);
+  color: var(--primary-foreground);
+}
+
+/* Native Material defaults and legacy utility classes must not round app controls.
+   Maps own their third-party chrome; parcel/pin geometry is unaffected. */
+:where(button, [role="button"], input[type="submit"], input[type="button"],
+       [data-slot="avatar"], [data-slot="avatar-fallback"]):not(.gm-style *) {
+  border-radius: var(--radius-control) !important;
+}
+
+/* A floating launcher must not cover a control brought into view by focus or scrolling.
+   This changes the scroll viewport's safe edge without reserving a visible page strip. */
+html:has([data-philip-fab]) {
+  scroll-padding-bottom: calc(5rem + env(safe-area-inset-bottom));
+}

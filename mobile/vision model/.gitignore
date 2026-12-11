@@ -1,0 +1,15 @@
+# Local data/artifacts
+/data/raw/
+/data/processed/
+/models/
+/outputs/
+/hf_space/*.pkl
+/hf_space/.git/
+/hf_space/_git/
+
+# Jupyter
+**/.ipynb_checkpoints/
+
+# OS
+.DS_Store
+Thumbs.db

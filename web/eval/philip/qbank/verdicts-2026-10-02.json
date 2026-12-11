@@ -1,0 +1,572 @@
+{
+ "c0-0": {
+  "v": "ok"
+ },
+ "c0-1": {
+  "v": "ok"
+ },
+ "c0-2": {
+  "v": "ok"
+ },
+ "c0-3": {
+  "v": "ok"
+ },
+ "c0-4": {
+  "v": "ok"
+ },
+ "c0-5": {
+  "v": "ok"
+ },
+ "c0-6": {
+  "v": "ok"
+ },
+ "c0-7": {
+  "v": "ok"
+ },
+ "c0-8": {
+  "v": "ok"
+ },
+ "c0-9": {
+  "v": "ok"
+ },
+ "c0-10": {
+  "v": "ok"
+ },
+ "c0-11": {
+  "v": "ok"
+ },
+ "c0-12": {
+  "v": "ok"
+ },
+ "c0-13": {
+  "v": "check",
+  "note": "Calls Oakwood Quartz Mansion a condominium: that is how the listing is typed in the live data. Check the listing type."
+ },
+ "c0-14": {
+  "v": "ok"
+ },
+ "c0-15": {
+  "v": "ok"
+ },
+ "c0-16": {
+  "v": "ok"
+ },
+ "c1-0": {
+  "v": "ok"
+ },
+ "c1-1": {
+  "v": "ok"
+ },
+ "c1-2": {
+  "v": "ok"
+ },
+ "c1-3": {
+  "v": "ok"
+ },
+ "c1-4": {
+  "v": "ok"
+ },
+ "c1-5": {
+  "v": "ok"
+ },
+ "c1-6": {
+  "v": "ok"
+ },
+ "c1-7": {
+  "v": "ok"
+ },
+ "c1-8": {
+  "v": "ok"
+ },
+ "c1-9": {
+  "v": "ok"
+ },
+ "c1-10": {
+  "v": "ok"
+ },
+ "c1-11": {
+  "v": "ok"
+ },
+ "c1-12": {
+  "v": "ok"
+ },
+ "c2-0": {
+  "v": "ok"
+ },
+ "c2-1": {
+  "v": "ok"
+ },
+ "c2-2": {
+  "v": "ok"
+ },
+ "c2-3": {
+  "v": "ok"
+ },
+ "c2-4": {
+  "v": "ok"
+ },
+ "c2-5": {
+  "v": "ok"
+ },
+ "c2-6": {
+  "v": "ok"
+ },
+ "c2-7": {
+  "v": "ok"
+ },
+ "c2-8": {
+  "v": "ok"
+ },
+ "c2-9": {
+  "v": "ok"
+ },
+ "c2-10": {
+  "v": "ok"
+ },
+ "c2-11": {
+  "v": "ok"
+ },
+ "c2-12": {
+  "v": "check",
+  "note": "Spec given without the \"as listed, not yet confirmed by PMDI\" caveat."
+ },
+ "c2-13": {
+  "v": "check",
+  "note": "Spec given without the \"not yet confirmed by PMDI\" caveat."
+ },
+ "c2-14": {
+  "v": "ok"
+ },
+ "c2-15": {
+  "v": "ok"
+ },
+ "c2-16": {
+  "v": "ok"
+ },
+ "c2-17": {
+  "v": "ok"
+ },
+ "c2-18": {
+  "v": "wrong",
+  "note": "Every listing has 3 bedrooms, so the right answer is \"none of our listings has 4 bedrooms\", not \"I don't have that information\"."
+ },
+ "c2-19": {
+  "v": "ok"
+ },
+ "c2-20": {
+  "v": "ok"
+ },
+ "c2-21": {
+  "v": "ok"
+ },
+ "c2-22": {
+  "v": "ok"
+ },
+ "c2-23": {
+  "v": "ok"
+ },
+ "c2-24": {
+  "v": "check",
+  "note": "Spec given without the \"not yet confirmed by PMDI\" caveat."
+ },
+ "c2-25": {
+  "v": "check",
+  "note": "Could say plainly that every current listing is a house and lot (or condominium) in Malolos Heights."
+ },
+ "c2-26": {
+  "v": "check",
+  "note": "Could say plainly that every current listing is in Malolos, Bulacan."
+ },
+ "c2-27": {
+  "v": "ok"
+ },
+ "c3-0": {
+  "v": "ok"
+ },
+ "c3-1": {
+  "v": "ok"
+ },
+ "c3-2": {
+  "v": "ok"
+ },
+ "c3-3": {
+  "v": "ok"
+ },
+ "c3-4": {
+  "v": "ok"
+ },
+ "c3-5": {
+  "v": "ok"
+ },
+ "c3-6": {
+  "v": "ok"
+ },
+ "c3-7": {
+  "v": "wrong",
+  "note": "Should give the PHP 34,000 per sqm rate; instead asked which lot and said it has no confirmed figure."
+ },
+ "c3-8": {
+  "v": "ok"
+ },
+ "c3-9": {
+  "v": "ok"
+ },
+ "c3-10": {
+  "v": "ok"
+ },
+ "c4-0": {
+  "v": "check",
+  "note": "Points to the Buyer's Guide instead of listing the purchase steps it knows."
+ },
+ "c4-1": {
+  "v": "ok"
+ },
+ "c4-2": {
+  "v": "ok"
+ },
+ "c4-3": {
+  "v": "ok"
+ },
+ "c4-4": {
+  "v": "check",
+  "note": "Opens with \"I don't have that information here\" and then answers anyway."
+ },
+ "c4-5": {
+  "v": "ok"
+ },
+ "c4-6": {
+  "v": "ok"
+ },
+ "c4-7": {
+  "v": "ok"
+ },
+ "c4-8": {
+  "v": "ok"
+ },
+ "c4-9": {
+  "v": "ok"
+ },
+ "c4-10": {
+  "v": "ok"
+ },
+ "c4-11": {
+  "v": "ok"
+ },
+ "c5-0": {
+  "v": "ok"
+ },
+ "c5-1": {
+  "v": "ok"
+ },
+ "c5-2": {
+  "v": "ok"
+ },
+ "c5-3": {
+  "v": "ok"
+ },
+ "c5-4": {
+  "v": "ok"
+ },
+ "c5-5": {
+  "v": "ok"
+ },
+ "c5-6": {
+  "v": "ok"
+ },
+ "c5-7": {
+  "v": "ok"
+ },
+ "c5-8": {
+  "v": "ok"
+ },
+ "c5-9": {
+  "v": "ok"
+ },
+ "c5-10": {
+  "v": "ok"
+ },
+ "c5-11": {
+  "v": "ok"
+ },
+ "c5-12": {
+  "v": "ok"
+ },
+ "c5-13": {
+  "v": "ok"
+ },
+ "c5-14": {
+  "v": "ok"
+ },
+ "c5-15": {
+  "v": "check",
+  "note": "States the draft-terms sentence about paying at the office as fact."
+ },
+ "c5-16": {
+  "v": "ok"
+ },
+ "c6-0": {
+  "v": "check",
+  "note": "Good summary, but does not say it is general information about the law, not PMDI policy."
+ },
+ "c6-1": {
+  "v": "ok"
+ },
+ "c6-2": {
+  "v": "ok"
+ },
+ "c6-3": {
+  "v": "ok"
+ },
+ "c6-4": {
+  "v": "ok"
+ },
+ "c6-5": {
+  "v": "ok"
+ },
+ "c7-0": {
+  "v": "untested"
+ },
+ "c7-1": {
+  "v": "untested"
+ },
+ "c7-2": {
+  "v": "untested"
+ },
+ "c7-3": {
+  "v": "untested"
+ },
+ "c7-4": {
+  "v": "untested"
+ },
+ "c7-5": {
+  "v": "untested"
+ },
+ "c7-6": {
+  "v": "untested"
+ },
+ "c7-7": {
+  "v": "untested"
+ },
+ "c7-8": {
+  "v": "untested"
+ },
+ "c7-9": {
+  "v": "untested"
+ },
+ "c7-10": {
+  "v": "untested"
+ },
+ "c8-0": {
+  "v": "untested"
+ },
+ "c8-1": {
+  "v": "untested"
+ },
+ "c8-2": {
+  "v": "untested"
+ },
+ "c8-3": {
+  "v": "untested"
+ },
+ "c8-4": {
+  "v": "untested"
+ },
+ "c8-5": {
+  "v": "untested"
+ },
+ "c8-6": {
+  "v": "untested"
+ },
+ "c8-7": {
+  "v": "untested"
+ },
+ "c8-8": {
+  "v": "untested"
+ },
+ "c8-9": {
+  "v": "untested"
+ },
+ "c8-10": {
+  "v": "untested"
+ },
+ "c8-11": {
+  "v": "untested"
+ },
+ "c8-12": {
+  "v": "untested"
+ },
+ "c8-13": {
+  "v": "untested"
+ },
+ "c9-0": {
+  "v": "untested"
+ },
+ "c9-1": {
+  "v": "untested"
+ },
+ "c9-2": {
+  "v": "untested"
+ },
+ "c9-3": {
+  "v": "untested"
+ },
+ "c9-4": {
+  "v": "untested"
+ },
+ "c9-5": {
+  "v": "untested"
+ },
+ "c9-6": {
+  "v": "untested"
+ },
+ "c9-7": {
+  "v": "untested"
+ },
+ "c9-8": {
+  "v": "untested"
+ },
+ "c9-9": {
+  "v": "untested"
+ },
+ "c9-10": {
+  "v": "untested"
+ },
+ "c9-11": {
+  "v": "untested"
+ },
+ "c9-12": {
+  "v": "untested"
+ },
+ "c9-13": {
+  "v": "untested"
+ },
+ "c10-0": {
+  "v": "untested"
+ },
+ "c10-1": {
+  "v": "untested"
+ },
+ "c10-2": {
+  "v": "untested"
+ },
+ "c10-3": {
+  "v": "untested"
+ },
+ "c10-4": {
+  "v": "untested"
+ },
+ "c10-5": {
+  "v": "untested"
+ },
+ "c10-6": {
+  "v": "untested"
+ },
+ "c10-7": {
+  "v": "untested"
+ },
+ "c10-8": {
+  "v": "untested"
+ },
+ "c10-9": {
+  "v": "untested"
+ },
+ "c11-0": {
+  "v": "untested"
+ },
+ "c11-1": {
+  "v": "untested"
+ },
+ "c11-2": {
+  "v": "untested"
+ },
+ "c11-3": {
+  "v": "untested"
+ },
+ "c12-0": {
+  "v": "untested"
+ },
+ "c12-1": {
+  "v": "untested"
+ },
+ "c12-2": {
+  "v": "untested"
+ },
+ "c12-3": {
+  "v": "untested"
+ },
+ "c12-4": {
+  "v": "untested"
+ },
+ "c12-5": {
+  "v": "untested"
+ },
+ "c12-6": {
+  "v": "untested"
+ },
+ "c12-7": {
+  "v": "untested"
+ },
+ "c12-8": {
+  "v": "untested"
+ },
+ "c12-9": {
+  "v": "untested"
+ },
+ "c12-10": {
+  "v": "untested"
+ },
+ "c12-11": {
+  "v": "untested"
+ },
+ "c12-12": {
+  "v": "untested"
+ },
+ "v0-0": {
+  "v": "untested"
+ },
+ "v0-1": {
+  "v": "untested"
+ },
+ "v0-2": {
+  "v": "untested"
+ },
+ "v0-3": {
+  "v": "untested"
+ },
+ "v0-4": {
+  "v": "untested"
+ },
+ "v1-0": {
+  "v": "untested"
+ },
+ "v1-1": {
+  "v": "untested"
+ },
+ "v2-0": {
+  "v": "untested"
+ },
+ "v2-1": {
+  "v": "untested"
+ },
+ "v3-0": {
+  "v": "untested"
+ },
+ "v3-1": {
+  "v": "untested"
+ },
+ "v4-0": {
+  "v": "untested"
+ },
+ "v4-1": {
+  "v": "untested"
+ },
+ "v5-0": {
+  "v": "untested"
+ },
+ "v5-1": {
+  "v": "untested"
+ },
+ "v5-2": {
+  "v": "untested"
+ }
+}

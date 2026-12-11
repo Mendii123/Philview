@@ -1,0 +1,695 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function demoEmail() {
+      return isSignedIn() && request.auth.token.email != null
+        ? request.auth.token.email
+        : null;
+    }
+
+    function userDocPath() {
+      return /databases/$(database)/documents/users/$(request.auth.uid);
+    }
+
+    function userDocExists() {
+      return isSignedIn() && exists(userDocPath());
+    }
+
+    function userDoc() {
+      return get(userDocPath());
+    }
+
+    function userRole() {
+      return userDocExists() ? userDoc().data.role : null;
+    }
+
+    // Staff 2FA (src/lib/staffSecondFactor.ts): an account whose token carries `sf_required` counts
+    // as its role only for a sign-in that completed the emailed code, i.e. sf_auth_time == auth_time.
+    // INERT until /api/sync-claims sets `sf_required`, which it does only while the switch is on.
+    function secondFactorOk() {
+      return request.auth.token.get("sf_required", false) != true ||
+        request.auth.token.get("sf_auth_time", 0) == request.auth.token.get("auth_time", -1);
+    }
+
+    function isRole(role) {
+      return userRole() == role && secondFactorOk();
+    }
+
+    function isPrivileged() {
+      return isRole("owner") || isRole("director");
+    }
+
+    function isStaff() {
+      return isPrivileged() || isRole("accountant") || isRole("broker") || isRole("marketing");
+    }
+
+    function isAccountant() {
+      return isRole("accountant");
+    }
+
+    function canManageProperties() {
+      return isPrivileged() || isAccountant();
+    }
+
+    function canManageFinancials() {
+      return isPrivileged() || isAccountant();
+    }
+
+    function isSelf(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isArchivedUser() {
+      return userDocExists() && userDoc().data.archived == true;
+    }
+
+    // B104 (2026-10-14): affectedKeys(), not the diff's changedKeys(). That one lists only keys present
+    // on BOTH sides, so every hasOnly() allowlist in this file let a write ADD any field the document
+    // did not have yet (the emulator added `balance` to a customer past the accountant's list), or
+    // remove one. The name is kept so every allowlist below reads unchanged.
+    function changedKeys() {
+      return request.resource.data.diff(resource.data).affectedKeys();
+    }
+
+    // Money fields a sign-in may ADD to the signed-in user's own record, and only at zero: every
+    // installed APK backfills them on a record that lacks them (FirestoreRepository.ensureUserProfile;
+    // 16 of 34 production users lacked them on 2026-10-14), as does the website's staff sign-in
+    // (userProfile.ts ensureUserProfile). Any other value, or changing one that exists, is refused.
+    function zeroMoneyBackfillOnly() {
+      let added = request.resource.data.diff(resource.data).addedKeys();
+      let d = request.resource.data;
+      return (!added.hasAny(["balance"]) || d.balance == 0) &&
+        (!added.hasAny(["credits"]) || d.credits == 0) &&
+        (!added.hasAny(["debits"]) || d.debits == 0) &&
+        (!added.hasAny(["available"]) || d.available == 0) &&
+        (!added.hasAny(["transactions"]) || d.transactions.size() == 0);
+    }
+
+    function selfProfileUpdateAllowed() {
+      let diff = request.resource.data.diff(resource.data);
+      return diff.changedKeys().hasOnly(["name", "email", "phone", "contact", "photoUrl", "avatarUrl"]) &&
+        diff.removedKeys().size() == 0 &&
+        diff.addedKeys().hasOnly(["name", "email", "phone", "contact", "photoUrl", "avatarUrl",
+          "balance", "credits", "debits", "available", "transactions"]) &&
+        zeroMoneyBackfillOnly();
+    }
+
+    // No money fields (QA 2026-10-13, Q89). `balance`, `transactions`, `credits`, `debits` and
+    // `available` were here, so an accountant could set what a customer's balance reads with no
+    // approval and no ledger row. The client sheet no longer writes them, and the only writer left
+    // is /api/approve-pending (Admin SDK, which bypasses these rules). Since B104 changedKeys() also
+    // counts ADDED keys, so leaving them off this list is enough.
+    function accountantProfileUpdateAllowed() {
+      return changedKeys().hasOnly([
+        "name",
+        "email",
+        "phone",
+        "contact",
+        "photoUrl",
+        "avatarUrl",
+        "status",
+        "joinDate",
+        "archived",
+        "archivedAt",
+        "restoredAt"
+      ]);
+    }
+
+    function privilegedArchiveUpdateAllowed() {
+      return changedKeys().hasOnly(["archived", "archivedAt", "restoredAt", "updatedAt"]);
+    }
+
+    // Q68 (2026-09-23): staff updates to the three correspondence collections were an unrestricted
+    // `isStaff()`, so any staff account could rewrite any field of a customer's record -- repoint an
+    // appointment at another customer, change who an inquiry belongs to or where it is routed. These
+    // name EXACTLY what the app writes, and every such write lives in src/lib/appointments.ts,
+    // inquiries.ts and documentRequests.ts. src/__tests__/staffWriteRules.test.ts runs those real
+    // functions against these rules in the emulator. Add a field to one of those writes without
+    // adding it here and the button fails with permission-denied -- the same obligation
+    // accountantProfileUpdateAllowed() carries for users/.
+    function staffAppointmentUpdateAllowed() {
+      // handledBy (2026-10-18): the uid of whoever changed the status, for the Director's §7.2 review.
+      // Required with every status change, so it is never a stale or someone else's name.
+      return changedKeys().hasOnly(["status", "updatedAt", "approvedAt", "cancelledAt", "completedAt", "responseNote", "dismissedByStaff", "handledBy", "nextReplyBy", "lastReplyAt"])
+        && (!changedKeys().hasAny(["status", "response", "handledBy"]) || request.resource.data.handledBy == request.auth.uid)
+        && staffReplyTurnAllowed();
+    }
+
+    // Team QA 2026-10-25: customer <-> staff replies TAKE TURNS. `nextReplyBy` on an inquiry or an
+    // appointment says whose turn it is: "client" or "staff". Absent means staff's turn on an
+    // inquiry (the customer asked) and either side's on an appointment. Staff may hand the turn to
+    // the customer only when it was not already the customer's, stamped with the server clock.
+    function staffReplyTurnAllowed() {
+      return (!changedKeys().hasAny(["nextReplyBy"]) ||
+          (request.resource.data.nextReplyBy == "client" && resource.data.get("nextReplyBy", "") != "client"))
+        && (!changedKeys().hasAny(["lastReplyAt"]) || request.resource.data.lastReplyAt == request.time);
+    }
+
+    // One reply message in `{inquiries|appointments}/{id}/responses/`, written by `author` as itself.
+    function replyMessageValid(author) {
+      let d = request.resource.data;
+      return d.keys().hasOnly(["message", "author", "authorUid", "authorName", "status", "createdAt"])
+        && d.author == author && d.authorUid == request.auth.uid
+        && d.message is string && d.message.size() > 0 && d.message.size() <= 2000
+        && d.createdAt == request.time;
+    }
+
+    // The customer's half of a turn: the parent update that passes the turn back to staff. The
+    // message itself is checked by the responses rules, which also require this update in the SAME
+    // batch (getAfter), so a customer can neither reply out of turn nor skip the turn switch.
+    function ownerReplyTurnUpdate(turnWasOpen) {
+      return isSignedIn() && resource.data.userId == request.auth.uid && turnWasOpen
+        && request.resource.data.nextReplyBy == "staff"
+        && request.resource.data.lastReplyAt == request.time;
+    }
+
+    function appointmentOwnerReply() {
+      return ownerReplyTurnUpdate(resource.data.get("nextReplyBy", "") != "staff")
+        && changedKeys().hasOnly(["nextReplyBy", "lastReplyAt", "updatedAt"]);
+    }
+
+    // A reply to a Resolved inquiry reopens it as In Progress.
+    function inquiryOwnerReply() {
+      return ownerReplyTurnUpdate(resource.data.get("nextReplyBy", "staff") == "client")
+        && changedKeys().hasOnly(["nextReplyBy", "lastReplyAt", "updatedAt", "status"])
+        && (!changedKeys().hasAny(["status"]) || request.resource.data.status == "In Progress");
+    }
+
+    // Inquiry FOLLOW-UP: while an open inquiry waits on staff, its customer may nudge the team once
+    // a day. Only the stamp changes; the notice goes through /api/notify-role.
+    function inquiryOwnerFollowUp() {
+      return isSignedIn() && resource.data.userId == request.auth.uid
+        && resource.data.get("nextReplyBy", "staff") == "staff"
+        && resource.data.get("status", "New") != "Resolved"
+        && changedKeys().hasOnly(["followUpAt", "updatedAt"])
+        && request.resource.data.followUpAt == request.time
+        && (!("followUpAt" in resource.data) || request.time > resource.data.followUpAt + duration.value(24, "h"));
+    }
+
+    function staffInquiryUpdateAllowed() {
+      // respondedAt/resolvedAt (mock defense 2026-10-21, M10): when it was answered and resolved.
+      // Each is the server's own clock (serverTimestamp() == request.time), never a typed date,
+      // and resolvedAt only comes with status Resolved.
+      return changedKeys().hasOnly(["response", "status", "updatedAt", "respondedAt", "resolvedAt", "dismissedByStaff", "handledBy", "nextReplyBy", "lastReplyAt"])
+        && (!changedKeys().hasAny(["status", "response", "handledBy", "respondedAt", "resolvedAt"]) || request.resource.data.handledBy == request.auth.uid)
+        && staffReplyTurnAllowed()
+        && (!changedKeys().hasAny(["respondedAt"]) || request.resource.data.respondedAt == request.time)
+        && (!changedKeys().hasAny(["resolvedAt"]) || (request.resource.data.resolvedAt == request.time && request.resource.data.status == "Resolved"));
+    }
+
+    function documentRequestResponseAllowed() {
+      return changedKeys().hasOnly(["status", "staffNote", "respondedBy", "respondedByName", "respondedAt", "updatedAt", "dismissedByStaff"]);
+    }
+
+    function hasRoleField() {
+      return request.resource.data.keys().hasAny(["role"]);
+    }
+
+    function isAllowedRole(role) {
+      return role == "owner" ||
+        role == "director" ||
+        role == "broker" ||
+        role == "accountant" ||
+        role == "marketing" ||
+        role == "client";
+    }
+
+    function selfCreateAllowed() {
+      return !hasRoleField() || request.resource.data.role == "client";
+    }
+
+    function demoRoleForEmail() {
+      return demoEmail() == "demo+owner@philview.local"
+        ? "owner"
+        : demoEmail() == "demo+director@philview.local"
+          ? "director"
+          : demoEmail() == "demo+broker@philview.local"
+            ? "broker"
+            : demoEmail() == "demo+accountant@philview.local"
+              ? "accountant"
+              : demoEmail() == "demo+marketing@philview.local"
+                ? "marketing"
+                : demoEmail() == "demo+client@philview.local"
+                  ? "client"
+                  : null;
+    }
+
+    function demoSelfCreateAllowed(userId) {
+      return isSelf(userId) &&
+        demoRoleForEmail() != null &&
+        request.resource.data.isDemo == true &&
+        request.resource.data.archived == false &&
+        request.resource.data.email == demoEmail() &&
+        isAllowedRole(request.resource.data.role) &&
+        request.resource.data.role == demoRoleForEmail();
+    }
+
+    function demoSelfBootstrapUpdateAllowed(userId) {
+      return isSelf(userId) &&
+        demoRoleForEmail() != null &&
+        request.resource.data.isDemo == true &&
+        request.resource.data.archived == false &&
+        request.resource.data.email == demoEmail() &&
+        request.resource.data.role == demoRoleForEmail() &&
+        changedKeys().hasOnly(["role", "name", "email", "archived", "isDemo", "joinDate"]);
+    }
+
+    function staffCreateClientAllowed() {
+      return !hasRoleField() || request.resource.data.role == "client";
+    }
+
+    function appointmentOwner() {
+      return isSignedIn() && resource.data.userId == request.auth.uid;
+    }
+
+    // Mock defense 2026-10-21: no booking outside PMDI office hours (Monday to Friday, 08:00-17:00
+    // Manila) or at a time already past -- Philip had booked 2:00 AM. Same check as
+    // appointmentSlotProblem() in src/lib/appointmentTime.ts and Android's appointmentSlotProblem() in util/Appointments.kt.
+    // Manila is UTC+8, so the slot's instant is the date's UTC midnight plus (minutes - 480).
+    function appointmentInOfficeHours(data) {
+      let d = data.date.split('-');
+      let t = data.time.split(':');
+      let day = timestamp.date(int(d[0]), int(d[1]), int(d[2]));
+      let minutes = int(t[0]) * 60 + int(t[1]);
+      return data.date.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$') && data.time.matches('^[0-9]{2}:[0-9]{2}$')
+        && day.dayOfWeek() <= 5 && minutes >= 480 && minutes <= 1020
+        && day + duration.value(minutes - 480, 'm') > request.time;
+    }
+
+    function appointmentOwnerCreate() {
+      // A customer cannot pre-stamp a staff handler onto their own request.
+      return isSignedIn() && request.resource.data.userId == request.auth.uid
+        && !request.resource.data.keys().hasAny(["handledBy"])
+        && appointmentInOfficeHours(request.resource.data)
+        && appointmentPropertyOpen(request.resource.data);
+    }
+
+    // One buyer per house (Bench, 2026-10-25): a customer cannot book a house that is not Available
+    // (src/lib/listingAccess.ts). No property, "n/a" (a lot or a consultation) or an unknown id passes.
+    function appointmentPropertyOpen(data) {
+      let pid = data.get("propertyId", "");
+      return !(pid is string) || !pid.matches("^[A-Za-z0-9_-]{1,64}$")
+        || !exists(/databases/$(database)/documents/properties/$(pid))
+        || get(/databases/$(database)/documents/properties/$(pid)).data.get("status", "Available") == "Available";
+    }
+
+    function appointmentOwnerCancel() {
+      return appointmentOwner() &&
+        request.resource.data.status == "Cancelled" &&
+        changedKeys().hasOnly(["status", "cancelledAt", "updatedAt", "responseNote"]);
+    }
+
+    function appointmentOwnerDismiss() {
+      return appointmentOwner() &&
+        changedKeys().hasOnly(["dismissedByClient", "updatedAt"]);
+    }
+
+    function appointmentOwnerReschedule() {
+      return appointmentOwner() &&
+        request.resource.data.status == "Pending" &&
+        changedKeys().hasOnly(["date", "time", "status", "responseNote", "updatedAt"]) &&
+        appointmentInOfficeHours(request.resource.data);
+    }
+
+    function validLotListingArea(data) {
+      return !(data.get("type", "").lower().matches("^\\s*(lot|lot[\\s_-]*only|residential[\\s_-]*lot|commercial[\\s_-]*lot|industrial[\\s_-]*lot|vacant[\\s_-]*lot)\\s*$"))
+        || (data.get("lotArea", null) is number && data.lotArea > 0 && (data.lotArea - data.lotArea) == 0);
+    }
+
+    match /properties/{docId} {
+      allow read: if true;
+      // New listings must go through pendingApprovals -> /api/approve-pending (SOD maker-checker);
+      // only owner/director may create a properties doc via direct client write.
+      allow create: if isPrivileged() && validLotListingArea(request.resource.data);
+      allow update: if canManageProperties()
+        && (!changedKeys().hasAny(["type", "lotArea"]) || validLotListingArea(request.resource.data));
+      allow delete: if canManageProperties();
+    }
+
+    match /furnitures/{docId} {
+      allow read: if true;
+      allow write: if canManageProperties();
+    }
+
+    // Public FAQ content for the Android app's FaqScreen (B28). Web's own FaqsPage
+    // renders from the static knowledgeBase.ts, so it was never affected — this
+    // collection exists solely for the mobile client, and is seeded from that same
+    // knowledgeBase.ts via `npm run seed:faqs` so the two cannot drift. Before this
+    // rule existed, every read fell through to the deny-all catch-all and the
+    // Android FAQ screen was completely broken in production for every role.
+    match /faqs/{docId} {
+      allow read: if true;
+      allow write: if isPrivileged();
+    }
+
+    // Terms and Privacy Policy for the Android app, seeded from the web repo's
+    // src/lib/legal/legalDocuments.json by `npm run seed:legal`. Public read: a
+    // signed-out person must be able to read the Terms before signing up. No
+    // client writes at all — only the Admin SDK seed writes legal text.
+    match /legalDocuments/{docId} {
+      allow read: if true;
+      allow write: if false;
+    }
+
+    // QA #20: the Android app's version gate, `appConfig/android` (minSupportedVersionCode,
+    // latestVersionCode, latestVersionName, downloadUrl, message, updatedAt). Public read: the
+    // APK checks it at startup BEFORE sign-in. No client writes at all -- only the Admin SDK
+    // (scripts/seed-app-config.js) writes it. It lives in Firestore, not on the web host, because
+    // the gate has to survive exactly the failure that prompted it: a dead web hostname baked into
+    // an installed APK. Holds no personal data.
+    match /appConfig/{docId} {
+      allow read: if true;
+      allow write: if false;
+    }
+
+    match /users/{userId} {
+      allow read: if isSelf(userId) || isStaff();
+      allow create: if demoSelfCreateAllowed(userId) ||
+        (isSelf(userId) && selfCreateAllowed()) ||
+        (isAccountant() && staffCreateClientAllowed()) ||
+        isPrivileged();
+      allow update: if demoSelfBootstrapUpdateAllowed(userId) ||
+        (isSelf(userId) && !isArchivedUser() && selfProfileUpdateAllowed()) ||
+        (isAccountant() && resource.data.get('role', 'client') == 'client' && accountantProfileUpdateAllowed()) ||
+        (isPrivileged() && privilegedArchiveUpdateAllowed());
+      allow delete: if isPrivileged();
+    }
+
+    match /appointments/{docId} {
+      allow create: if appointmentOwnerCreate();
+      allow read: if appointmentOwner() || isStaff();
+      allow update: if appointmentOwnerCancel() || appointmentOwnerDismiss() || appointmentOwnerReschedule() || appointmentOwnerReply() || (isStaff() && staffAppointmentUpdateAllowed());
+      allow delete: if isStaff();
+    }
+
+    match /inquiries/{docId} {
+      allow create: if isSignedIn() && request.resource.data.userId == request.auth.uid
+        && !request.resource.data.keys().hasAny(["handledBy"]);
+      allow read: if isStaff() || (isSignedIn() && resource.data.userId == request.auth.uid);
+      allow update: if inquiryOwnerReply() || inquiryOwnerFollowUp() || (isStaff() && staffInquiryUpdateAllowed());
+      allow delete: if isPrivileged();
+    }
+
+    // Inquiry response HISTORY (§4.1 of the 2026-08-31 team backlog). The parent's own
+    // `response` field is a single string, overwritten by every reply -- so a second staff
+    // member responding erased the first reply with no record it ever existed. This
+    // subcollection is append-only: `respondToInquiry()` writes one entry per response
+    // here in addition to updating the parent's `response` field, so every existing
+    // reader of the flat field (both platforms) keeps working unchanged, and nothing is
+    // ever lost. Same staff/owner split as the parent -- this is the same information,
+    // just historized, not a new access class.
+    match /inquiries/{docId}/responses/{responseId} {
+      allow read: if isStaff() ||
+        (isSignedIn() && get(/databases/$(database)/documents/inquiries/$(docId)).data.userId == request.auth.uid);
+      // Team QA 2026-10-25: the history is now the reply THREAD. Staff entries (older ones carry no
+      // `author`) stay staff-only; a customer adds a reply only on their turn, together with the
+      // parent update that hands the turn back (inquiryOwnerReply).
+      allow create: if (isStaff() && request.resource.data.get("author", "staff") == "staff") || (
+        replyMessageValid("client")
+        && get(/databases/$(database)/documents/inquiries/$(docId)).data.userId == request.auth.uid
+        && get(/databases/$(database)/documents/inquiries/$(docId)).data.get("nextReplyBy", "staff") == "client"
+        && getAfter(/databases/$(database)/documents/inquiries/$(docId)).data.get("nextReplyBy", "") == "staff");
+      allow update, delete: if false;
+    }
+
+    // The same reply thread on an appointment (team QA 2026-10-25), append-only.
+    match /appointments/{docId}/responses/{responseId} {
+      allow read: if isStaff() ||
+        (isSignedIn() && get(/databases/$(database)/documents/appointments/$(docId)).data.userId == request.auth.uid);
+      allow create: if (isStaff() && replyMessageValid("staff")) || (
+        replyMessageValid("client")
+        && get(/databases/$(database)/documents/appointments/$(docId)).data.userId == request.auth.uid
+        && get(/databases/$(database)/documents/appointments/$(docId)).data.get("nextReplyBy", "") != "staff"
+        && getAfter(/databases/$(database)/documents/appointments/$(docId)).data.get("nextReplyBy", "") == "staff");
+      allow update, delete: if false;
+    }
+
+    match /transactions/{transactionId} {
+      allow read: if canManageFinancials() ||
+        (isSignedIn() && resource.data.customerId == request.auth.uid);
+      // Accountant has no legitimate direct-write path here: recordTransaction goes through
+      // pendingApprovals -> /api/approve-pending (Admin SDK, bypasses these rules). Only
+      // owner/director may write a transaction doc directly.
+      allow create, update, delete: if isPrivileged();
+    }
+
+    match /accountBalances/{customerId} {
+      allow read: if canManageFinancials() || isSelf(customerId);
+      // ensureAccountBalanceRecord() legitimately creates a zeroed balance doc directly.
+      allow create, update, delete: if canManageFinancials();
+    }
+
+    match /paymentSchedules/{scheduleId} {
+      allow read: if canManageFinancials() ||
+        (isSignedIn() && resource.data.customerId == request.auth.uid);
+      // createClientSchedule goes through pendingApprovals -> /api/approve-pending; only
+      // owner/director may create a schedule doc directly. recalculatePaymentScheduleRecord()
+      // is a legitimate direct accountant *update*, so update/delete stay unrestricted.
+      allow create: if isPrivileged();
+      allow update, delete: if canManageFinancials();
+    }
+
+    match /quotations/{docId} {
+      allow read: if canManageFinancials() ||
+        (isSignedIn() && resource.data.customerId == request.auth.uid);
+      allow create, update, delete: if canManageFinancials();
+    }
+
+    // After-purchase progress steps (QA #22, src/lib/purchaseProgress.ts): one doc per purchase,
+    // id "{customerId}_{propertyId}", the same key a payment schedule uses. The customer reads their
+    // own and never writes; the accountant (or owner/director) maintains it. The write is a whole
+    // document with exactly these keys and an id that must match the customer and property it names,
+    // so a record cannot be filed under one customer while naming another.
+    match /purchaseProgress/{docId} {
+      allow read: if canManageFinancials() ||
+        (isSignedIn() && resource.data.customerId == request.auth.uid);
+      allow create, update: if canManageFinancials() &&
+        request.resource.data.keys().hasOnly(['customerId', 'propertyId', 'propertyName', 'steps', 'updatedAt', 'updatedBy', 'updatedByName']) &&
+        request.resource.data.steps is map &&
+        request.resource.data.updatedBy == request.auth.uid &&
+        docId == request.resource.data.customerId + '_' + request.resource.data.propertyId;
+      allow delete: if isPrivileged();
+    }
+
+    match /documentRequests/{docId} {
+      allow create: if isSignedIn() && request.resource.data.customerId == request.auth.uid;
+      allow read: if canManageFinancials() ||
+        (isSignedIn() && resource.data.customerId == request.auth.uid);
+      // A customer may cancel their own request while it is still `requested` (Bench, 2026-10-03),
+      // changing nothing else. Pinned by documentRequestCancelRules.test.ts (emulator-executed).
+      allow update: if (canManageFinancials() && documentRequestResponseAllowed())
+        || (isSignedIn()
+            && resource.data.customerId == request.auth.uid
+            && resource.data.status == 'requested'
+            && request.resource.data.status == 'cancelled'
+            && changedKeys().hasOnly(['status', 'cancelledAt', 'updatedAt']));
+      allow delete: if isPrivileged();
+    }
+
+    // Staff note HISTORY (§4.4 of the 2026-08-31 team backlog) -- same shape and same
+    // reason as inquiries/responses above. The parent's `staffNote` is a single string,
+    // and `respondToDocumentRequest()` writes it as `options.staffNote ?? ""` on every
+    // call -- so a later status change with no note supplied (e.g. approved -> delivered)
+    // ERASES whatever the previous note said. Append-only history fixes it without
+    // changing what any existing reader of the flat field sees.
+    match /documentRequests/{docId}/staffNotes/{noteId} {
+      allow read: if canManageFinancials() ||
+        (isSignedIn() && get(/databases/$(database)/documents/documentRequests/$(docId)).data.customerId == request.auth.uid);
+      allow create: if canManageFinancials();
+      allow update, delete: if false;
+    }
+
+    match /interiors/{docId} {
+      allow create: if isSignedIn()
+        && request.resource.data.userId == request.auth.uid
+        && request.resource.data.status == 'Pending'
+        && !('staffNote' in request.resource.data);
+      allow update: if (isSignedIn()
+                         && resource.data.userId == request.auth.uid
+                         && request.resource.data.userId == resource.data.userId
+                         && request.resource.data.status == 'Pending'
+                         && !('staffNote' in request.resource.data))
+                      || isPrivileged();
+      allow read: if isPrivileged() || (isSignedIn() && resource.data.userId == request.auth.uid);
+      allow delete: if isPrivileged();
+    }
+
+    // Malolos Heights Estate parcels for the lot map.
+    //
+    // Public read, like `properties/` and `legalDocuments/`: the site plan is marketing material
+    // and a prospective buyer has to see which parcels are free BEFORE signing up. Nothing here
+    // is personal data -- block, lot, area, status and a polygon.
+    //
+    // Staff write, because availability is business data. Deliberately NOT routed through
+    // `pendingApprovals/` maker-checker: a lot status change is neither a financial transaction
+    // nor an account creation, the same reasoning already applied to `documentRequests/`.
+    match /lots/{lotId} {
+      allow read: if true;
+      allow create, update: if isStaff();
+      // The Accountant may delete a lot nothing depends on (lotDeleteBlock() in lotPricing.ts). A lot
+      // with a house, or one Reserved or Sold, stays with the Director and Owner. get(): a seeded lot
+      // may have no propertyId field at all, and reading a missing field would deny it.
+      allow delete: if isPrivileged()
+        || (isRole("accountant") && resource.data.get("propertyId", null) == null
+            && resource.data.get("status", "") in ["available", "not-available"]);
+    }
+    match /venues/{venueId} {
+      allow read: if isStaff();
+      allow create, update, delete: if isRole("marketing") || isPrivileged();
+    }
+
+    match /marketingEvents/{eventId} {
+      allow read: if isStaff();
+      allow create, update, delete: if isRole("marketing") || isPrivileged();
+    }
+
+    match /notifications/{notificationId} {
+      allow read: if isSignedIn() && resource.data.uid == request.auth.uid;
+      // B40: this was `if isSignedIn()`, with no constraint on the target uid - so any signed-in
+      // user could forge a notification into anyone else's inbox (a fake "Payment received", say),
+      // and neither client checks provenance before rendering it. Every legitimate create now goes
+      // through POST /api/notify-role, which verifies the caller's ID token, reads their role from
+      // Firestore rather than trusting the request, and constrains who may be targeted. That route
+      // uses the Admin SDK, which bypasses these rules entirely, so denying clients here costs
+      // nothing. Do not relax this back to isSignedIn() - write a server route instead.
+      allow create: if false;
+      allow update: if isSignedIn()
+        && resource.data.uid == request.auth.uid
+        && changedKeys().hasOnly(['read']);
+      // B38: a customer may dismiss their own notification. Staff-only delete meant the
+      // Android UI offered a Delete action the customer's role could never perform, and
+      // because the Firestore SDK applies the delete to its local cache first, the row
+      // vanished from the list and came back on relaunch - a failure wearing a success.
+      allow delete: if isStaff()
+        || (isSignedIn() && resource.data.uid == request.auth.uid);
+    }
+
+    match /users/{userId}/chat_sessions/{sessionId} {
+      allow read, write: if isSelf(userId);
+      match /messages/{messageId} {
+        allow read, write: if isSelf(userId);
+      }
+    }
+
+    // Android-only: saved furniture-layout JSON from the Unity/native editor
+    // (PropertyLayoutDocument). Fixes B27 - this was never deployed before,
+    // so self-access to a user's own layouts was silently denied.
+    // C32: read is owner-OR-PRIVILEGED, write stays owner-only, and the split IS the point.
+    //
+    // A Director is asked to approve or decline an interior-design request (`interiors`, whose doc
+    // id is deterministically "{userId}_{propertyId}", so the layout is directly addressable from
+    // the request). Until now they had no way to SEE what they were approving -- the submission was
+    // a notification and nothing else, which makes the approval a rubber stamp.
+    //
+    // Widening this to `read, write: if isSelf(userId) || isPrivileged()` is the obvious one-word
+    // edit and it would be WRONG: it lets a Director silently rewrite a customer's own furniture
+    // layout, which nothing in the product asks for and the customer would never see happen.
+    // Reviewing someone's design is not editing it. Keep the two verbs apart.
+    //
+    // `isPrivileged()` (owner + director) rather than `isStaff()`, matching the grant the
+    // `interiors` collection already gives this same approval flow -- brokers, accountants and
+    // marketing have no part in interior approvals and get no reason to read customers' layouts.
+    //
+    // B82: a create/update must carry the TOP-LEVEL `placementFrame: "floor-file"`. Android v1.9.5
+    // (FirestoreLayoutStore.kt, firestoreLayoutFields()) writes it outside `layoutJson` for this
+    // rule; every older build wrote only layoutJson/propertyId/updatedAtEpochMs, and its decoder
+    // drops the copy inside the JSON too. So a write without it is an old APK, whose placements may
+    // be in B75's shifted frame -- and one re-saving a layout scripts/fix-b82-layout-frame.js
+    // converted would be shifted down 1.2 m a SECOND time by every reader.
+    // - It judges `request.resource.data`, never `resource.data`: stored layouts are unmarked until
+    //   that (optional) script runs, and a v1.9.5 save over one must still succeed.
+    // - Top-level field, not a `.matches()` over layoutJson: an old build strips both, so the
+    //   top-level copy already tells old from new, and a regex would couple every save to the
+    //   exact JSON spelling.
+    // - Delete is NOT gated: removing your own layout carries no frame.
+    // DO NOT DEPLOY until every device that edits layouts runs APK v1.9.5 -- an older build's save
+    // is refused (kept on the device, reported as a sync failure). propertyLayoutRules.test.ts
+    // executes all of this in the emulator.
+    match /users/{userId}/propertyLayouts/{propertyId} {
+      allow read: if isSelf(userId) || isPrivileged();
+      allow create, update: if isSelf(userId) && request.resource.data.get("placementFrame", "") == "floor-file";
+      allow delete: if isSelf(userId);
+    }
+
+    // Android push tokens (C30). A subcollection rather than a field on the user document, on
+    // purpose: selfProfileUpdateAllowed() is a strict hasOnly([...]) allowlist that fences off
+    // balance/transactions, and admitting a token there would widen the very rule protecting the
+    // financial fields. Self-access only. The server reads and prunes these with the Admin SDK,
+    // which bypasses rules entirely, so staff need no grant here.
+    match /users/{userId}/fcmTokens/{tokenId} {
+      allow read, write: if isSelf(userId);
+    }
+
+    // Saved properties / wishlist (C33). A subcollection for the same reason fcmTokens is one, and
+    // the second reason is what settles it rather than merely favouring it:
+    //
+    // 1. An array on the user document grows unbounded toward Firestore's 1MB limit. Web already
+    //    deleted the `users/{uid}.transactions` mirror for exactly that, and a regression test now
+    //    forbids its return -- re-introducing the same shape one field over would repeat a mistake
+    //    this project has already paid for once.
+    // 2. A new field on the user document is PERMISSION_DENIED until selfProfileUpdateAllowed()'s
+    //    strict hasOnly([...]) allowlist is widened, and widening it loosens the very rule that
+    //    fences off balance/transactions. A subcollection needs no change to that allowlist at all.
+    //
+    // The doc id is the propertyId, so saving twice is an overwrite rather than a duplicate -- the
+    // same determinism `interiors` and `fcmTokens` already rely on.
+    //
+    // Self-access only, and deliberately NOT readable by staff. A wishlist is a customer's private
+    // browsing interest, not a business record. If staff ever need aggregate interest signals, that
+    // is a server-side job with its own decision, not a widening of this rule.
+    match /users/{userId}/wishlist/{propertyId} {
+      allow read, write: if isSelf(userId);
+    }
+
+    // Saved parcels (Q87 L12). Its own collection, not `wishlist`: a wishlist id is a property id
+    // on both platforms, and each reports an unknown id as "a saved property is no longer
+    // listed". Doc id = lot id. Self-access only, for the same reason as the wishlist.
+    match /users/{userId}/savedLots/{lotId} {
+      allow read, write: if isSelf(userId);
+    }
+
+    // Private per-staff-member property notes (Broker Properties tab). Same subcollection shape
+    // as wishlist and for the same reasons -- doc id = propertyId so re-saving overwrites, no
+    // widening of selfProfileUpdateAllowed() needed. The one difference: gated to isStaff() as
+    // well as isSelf(), since this collection has no reason to exist for a customer account.
+    match /users/{userId}/propertyNotes/{propertyId} {
+      allow read, write: if isSelf(userId) && isStaff();
+    }
+
+    match /pendingApprovals/{docId} {
+      // `submittedBy` must be the submitter's own uid (QA #14 review). /api/approve-pending sends
+      // its decision notice to that uid on the Admin SDK, with text built from this document's
+      // `data`. Unbound, an accountant could name any customer or the owner there and have their
+      // own words delivered to that inbox as a system notice -- the forgery B40 closed on
+      // /api/notify-role, reopened through the approval route. All four real submits (three in
+      // AccountantDashboard, one in DirectorDashboard) already send `currentUser.id`.
+      allow create: if isSignedIn() && (isAccountant() || isRole("director"))
+        && request.resource.data.submittedBy == request.auth.uid
+        && (request.resource.data.type != "property_listing" || validLotListingArea(request.resource.data.data));
+      allow read: if isSignedIn() && (resource.data.submittedBy == request.auth.uid || isPrivileged());
+      // Since 2026-10-21 an accountant record is carried out by its own save through the route and
+      // nobody decides it, so no client may touch one: a client write could mark a record that never
+      // ran "approved" or kill its Finish saving. Only an older staff account request is still decided
+      // (by the Owner) or withdrawn (by the Director who submitted it).
+      allow update: if resource.data.type == 'staff_account'
+        && (isRole("owner") || (isRole("director") && resource.data.submittedBy == request.auth.uid))
+        && changedKeys().hasOnly(['status', 'reviewedBy', 'reviewedByName', 'reviewedAt', 'rejectionReason']);
+      allow delete: if isRole("owner");
+    }
+
+    // Photo search v2 reference vectors (one doc per listing, 384-d DINOv2 per image). Read only by
+    // /api/image-search and written only by scripts/seed-embeddings-v2.js, both on the Admin SDK. Kept
+    // off properties/ so no anonymous listing read ships them. Pinned by propertyEmbeddingsRules.test.ts.
+    match /propertyEmbeddings/{propertyId} {
+      allow read, write: if false;
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

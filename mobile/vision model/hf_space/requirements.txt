@@ -1,0 +1,15 @@
+# Pinned 2026-11-10 to the versions the photo-search eval ran (old /embed control: cosine 1.0000 against
+# production imageEmbedding). CPU-only torch wheels from the PyTorch index.
+--extra-index-url https://download.pytorch.org/whl/cpu
+fastapi==0.162.2
+uvicorn==0.54.0
+python-multipart==0.0.32
+fastai==2.8.12
+torch==2.14.1+cpu
+torchvision==0.29.2+cpu
+timm==1.0.31
+transformers==4.57.6
+pillow==12.3.0
+numpy==2.2.6
+ipython==8.39.0
+plum-dispatch==2.6.1

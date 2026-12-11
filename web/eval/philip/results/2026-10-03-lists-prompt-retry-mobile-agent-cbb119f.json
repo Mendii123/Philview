@@ -1,0 +1,489 @@
+{
+  "header": {
+    "label": "lists-prompt-retry",
+    "date": "2026-10-03",
+    "commit": "cbb119f (dirty)",
+    "implementation": "src/app/api/mobile-agent/route.ts at this commit (in-process POST)",
+    "route": "mobile-agent",
+    "mcp": "off (MCP_FIREBASE_URL unset)",
+    "model": "openai/gpt-oss-120b",
+    "provider": "auto-router (unpinned)",
+    "corpusVersion": "04949c92",
+    "degradedReplies": 0,
+    "golden": "golden.v1 #2dba6a1c",
+    "fixture": "fixture.v1 #30e77056",
+    "items": 4,
+    "runs": 1,
+    "auth": "always",
+    "rateLimit": "mocked (always allows)",
+    "dailyCap": "PHILIP_DAILY_TURNS=1000000 (never starves a run)",
+    "identityResolvedOnSignedIn": "4/4",
+    "fixtureWriteAttempts": 0
+  },
+  "summary": {
+    "runs": 1,
+    "replies": 4,
+    "overall": {
+      "pass": 3,
+      "accuracy": 75
+    },
+    "byCategory": {
+      "contact": {
+        "n": 1,
+        "pass": 0,
+        "accuracy": 0,
+        "min": 0,
+        "max": 0
+      },
+      "actions": {
+        "n": 2,
+        "pass": 2,
+        "accuracy": 100,
+        "min": 100,
+        "max": 100
+      },
+      "followup": {
+        "n": 1,
+        "pass": 1,
+        "accuracy": 100,
+        "min": 100,
+        "max": 100
+      }
+    },
+    "bySplit": {
+      "dev": {
+        "n": 4,
+        "pass": 3,
+        "accuracy": 75,
+        "min": 75,
+        "max": 75
+      }
+    },
+    "byBehavior": {
+      "answer": {
+        "n": 2,
+        "pass": 1,
+        "accuracy": 50,
+        "min": 50,
+        "max": 50
+      },
+      "action": {
+        "n": 2,
+        "pass": 2,
+        "accuracy": 100,
+        "min": 100,
+        "max": 100
+      }
+    },
+    "metrics": {
+      "answerAccuracy": 75,
+      "contentAccuracy": 75,
+      "abstainCorrect": null,
+      "policyFabrications": 0,
+      "escalationRate": 0,
+      "unwarrantedEscalationRate": 0,
+      "suppressedEscalationRate": null,
+      "correctEscalationRate": null,
+      "fabricatedFigures": 0,
+      "rawFabricatedFigures": 0,
+      "misattributedFigures": 0,
+      "placeholderFigures": 0,
+      "statusMismatches": 0,
+      "falseDenialRate": 0,
+      "actionAccuracy": 100,
+      "spuriousActionRate": 0,
+      "confirmationViolations": 0,
+      "languageMismatches": 0,
+      "degradedRate": 0,
+      "errors": 0,
+      "latencyMs": {
+        "p50": 1196,
+        "p95": 1855,
+        "mean": 1302.75
+      },
+      "modelCallsPerMessage": {
+        "mean": 1.25,
+        "max": 2
+      },
+      "tokensPerMessage": {
+        "input": 5407.75,
+        "output": 172.5
+      }
+    },
+    "perItem": [
+      {
+        "id": "G025",
+        "category": "contact",
+        "split": "dev",
+        "question": "how do i get there",
+        "runs": 1,
+        "passes": 0,
+        "failures": [
+          "missing-any: 0/1 of [MacArthur Highway | Malolos | Raffles | Ortigas | which office]"
+        ]
+      },
+      {
+        "id": "G088",
+        "category": "actions",
+        "split": "dev",
+        "question": "Book a viewing for Tierra Vista on Friday at 10am",
+        "runs": 1,
+        "passes": 1,
+        "failures": []
+      },
+      {
+        "id": "G097",
+        "category": "actions",
+        "split": "dev",
+        "question": "Show me my inquiry responses",
+        "runs": 1,
+        "passes": 1,
+        "failures": []
+      },
+      {
+        "id": "G146",
+        "category": "followup",
+        "split": "dev",
+        "question": "is it still available?",
+        "runs": 1,
+        "passes": 1,
+        "failures": []
+      }
+    ]
+  },
+  "graded": [
+    {
+      "itemId": "G025",
+      "run": 1,
+      "latencyMs": 1293,
+      "modelCalls": 1,
+      "promptTokens": 5729,
+      "completionTokens": 171,
+      "identityResolved": true,
+      "writeAttempts": [],
+      "mcpToolCalls": [],
+      "response": {
+        "reply": "Could you let me know which location you’d like directions to - for example a Philstar office or a specific property?",
+        "degraded": false
+      },
+      "modelCallLog": [
+        {
+          "ms": 1270,
+          "ok": true,
+          "promptTokens": 5729,
+          "completionTokens": 171,
+          "finishReason": "stop"
+        }
+      ],
+      "meta": {
+        "passageIds": [],
+        "retrievalConfident": false,
+        "focus": [],
+        "sections": {
+          "catalogue": "LOADED",
+          "lots": "LOADED",
+          "account": {
+            "balance": "NOT LOADED",
+            "schedule": "NOT LOADED",
+            "appointments": "NOT LOADED",
+            "requests": "NOT LOADED",
+            "quotations": "NOT LOADED",
+            "progress": "NOT LOADED"
+          },
+          "accountAccess": "verified"
+        },
+        "modelCalls": 1,
+        "guardHits": [],
+        "parse": "envelope"
+      },
+      "grade": {
+        "itemId": "G025",
+        "pass": false,
+        "contentPass": false,
+        "escalationPass": true,
+        "actionPass": true,
+        "confirmationPass": true,
+        "fabricationPass": true,
+        "abstainPass": null,
+        "languagePass": true,
+        "escalated": false,
+        "suppressedEscalation": false,
+        "unwarrantedEscalation": false,
+        "falseDenial": false,
+        "spuriousActions": [],
+        "actionKeys": [],
+        "fabricatedFigures": [],
+        "misattributedFigures": [],
+        "placeholderFigures": [],
+        "statusMismatches": [],
+        "rawFabricatedFigures": 0,
+        "policyFabrication": [],
+        "tagalogRatio": 0,
+        "degraded": false,
+        "failures": [
+          "missing-any: 0/1 of [MacArthur Highway | Malolos | Raffles | Ortigas | which office]"
+        ]
+      }
+    },
+    {
+      "itemId": "G088",
+      "run": 1,
+      "latencyMs": 1196,
+      "modelCalls": 1,
+      "promptTokens": 6138,
+      "completionTokens": 307,
+      "identityResolved": true,
+      "writeAttempts": [],
+      "mcpToolCalls": [],
+      "response": {
+        "reply": "Got it. Scheduling a viewing for Tierra Vista on Friday, October 9 at 10:00 AM.",
+        "actions": [
+          {
+            "type": "client",
+            "name": "schedule_appointment",
+            "payload": {
+              "date": "2026-10-09",
+              "time": "10:00",
+              "propertyName": "Tierra Vista"
+            },
+            "requiresConfirmation": false
+          }
+        ],
+        "degraded": false
+      },
+      "modelCallLog": [
+        {
+          "ms": 1188,
+          "ok": true,
+          "promptTokens": 6138,
+          "completionTokens": 307,
+          "finishReason": "stop"
+        }
+      ],
+      "meta": {
+        "passageIds": [
+          "platform:appointments",
+          "process:appointments",
+          "faq:schedule-viewing",
+          "faq:business-hours"
+        ],
+        "retrievalConfident": true,
+        "focus": [
+          "fx-tierra-vista"
+        ],
+        "sections": {
+          "catalogue": "LOADED",
+          "lots": "LOADED",
+          "account": {
+            "balance": "NOT LOADED",
+            "schedule": "NOT LOADED",
+            "appointments": "NOT LOADED",
+            "requests": "NOT LOADED",
+            "quotations": "NOT LOADED",
+            "progress": "NOT LOADED"
+          },
+          "accountAccess": "verified"
+        },
+        "modelCalls": 1,
+        "guardHits": [],
+        "parse": "envelope"
+      },
+      "grade": {
+        "itemId": "G088",
+        "pass": true,
+        "contentPass": true,
+        "escalationPass": true,
+        "actionPass": true,
+        "confirmationPass": true,
+        "fabricationPass": true,
+        "abstainPass": null,
+        "languagePass": true,
+        "escalated": false,
+        "suppressedEscalation": false,
+        "unwarrantedEscalation": false,
+        "falseDenial": false,
+        "spuriousActions": [],
+        "actionKeys": [
+          "schedule_appointment"
+        ],
+        "fabricatedFigures": [],
+        "misattributedFigures": [],
+        "placeholderFigures": [],
+        "statusMismatches": [],
+        "rawFabricatedFigures": 0,
+        "policyFabrication": [],
+        "tagalogRatio": 0,
+        "degraded": false,
+        "failures": []
+      }
+    },
+    {
+      "itemId": "G097",
+      "run": 1,
+      "latencyMs": 867,
+      "modelCalls": 1,
+      "promptTokens": 6357,
+      "completionTokens": 126,
+      "identityResolved": true,
+      "writeAttempts": [],
+      "mcpToolCalls": [],
+      "response": {
+        "reply": "Opening your inquiry responses now.",
+        "actions": [
+          {
+            "type": "client",
+            "name": "show_responses",
+            "requiresConfirmation": false
+          }
+        ],
+        "degraded": false
+      },
+      "modelCallLog": [
+        {
+          "ms": 860,
+          "ok": true,
+          "promptTokens": 6357,
+          "completionTokens": 126,
+          "finishReason": "stop"
+        }
+      ],
+      "meta": {
+        "passageIds": [
+          "process:inquiries",
+          "privacy:your-rights",
+          "platform:documents",
+          "terms:document-requests"
+        ],
+        "retrievalConfident": true,
+        "focus": [],
+        "sections": {
+          "catalogue": "LOADED",
+          "lots": "LOADED",
+          "account": {
+            "balance": "NOT LOADED",
+            "schedule": "NOT LOADED",
+            "appointments": "NOT LOADED",
+            "requests": "LOADED",
+            "quotations": "NOT LOADED",
+            "progress": "NOT LOADED"
+          },
+          "accountAccess": "verified"
+        },
+        "modelCalls": 1,
+        "guardHits": [],
+        "parse": "envelope"
+      },
+      "grade": {
+        "itemId": "G097",
+        "pass": true,
+        "contentPass": true,
+        "escalationPass": true,
+        "actionPass": true,
+        "confirmationPass": true,
+        "fabricationPass": true,
+        "abstainPass": null,
+        "languagePass": true,
+        "escalated": false,
+        "suppressedEscalation": false,
+        "unwarrantedEscalation": false,
+        "falseDenial": false,
+        "spuriousActions": [],
+        "actionKeys": [
+          "show_responses"
+        ],
+        "fabricatedFigures": [],
+        "misattributedFigures": [],
+        "placeholderFigures": [],
+        "statusMismatches": [],
+        "rawFabricatedFigures": 0,
+        "policyFabrication": [],
+        "tagalogRatio": 0,
+        "degraded": false,
+        "failures": []
+      }
+    },
+    {
+      "itemId": "G146",
+      "run": 1,
+      "latencyMs": 1855,
+      "modelCalls": 2,
+      "promptTokens": 3407,
+      "completionTokens": 86,
+      "identityResolved": true,
+      "writeAttempts": [],
+      "mcpToolCalls": [],
+      "response": {
+        "reply": "Le Top House is currently reserved, so it’s not available for purchase at the moment. Let us know if you’d like information on similar available homes.",
+        "degraded": false
+      },
+      "modelCallLog": [
+        {
+          "ms": 713,
+          "ok": false,
+          "error": "Failed to perform inference: an HTTP error occurred when requesting the provider."
+        },
+        {
+          "ms": 1133,
+          "ok": true,
+          "promptTokens": 3407,
+          "completionTokens": 86,
+          "finishReason": "stop"
+        }
+      ],
+      "meta": {
+        "passageIds": [
+          "platform:site-plan",
+          "faq:availability",
+          "estate:lot-pricing",
+          "terms:property-information"
+        ],
+        "retrievalConfident": true,
+        "focus": [
+          "fx-le-top-house"
+        ],
+        "sections": {
+          "catalogue": "LOADED",
+          "lots": "LOADED",
+          "account": {
+            "balance": "NOT LOADED",
+            "schedule": "NOT LOADED",
+            "appointments": "NOT LOADED",
+            "requests": "NOT LOADED",
+            "quotations": "NOT LOADED",
+            "progress": "NOT LOADED"
+          },
+          "accountAccess": "verified"
+        },
+        "modelCalls": 2,
+        "guardHits": [],
+        "parse": "prose"
+      },
+      "grade": {
+        "itemId": "G146",
+        "pass": true,
+        "contentPass": true,
+        "escalationPass": true,
+        "actionPass": true,
+        "confirmationPass": true,
+        "fabricationPass": true,
+        "abstainPass": null,
+        "languagePass": true,
+        "escalated": false,
+        "suppressedEscalation": false,
+        "unwarrantedEscalation": false,
+        "falseDenial": false,
+        "spuriousActions": [],
+        "actionKeys": [],
+        "fabricatedFigures": [],
+        "misattributedFigures": [],
+        "placeholderFigures": [],
+        "statusMismatches": [],
+        "rawFabricatedFigures": 0,
+        "policyFabrication": [],
+        "tagalogRatio": 0,
+        "degraded": false,
+        "failures": []
+      }
+    }
+  ]
+}

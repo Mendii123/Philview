@@ -1,0 +1,2531 @@
+{
+  "version": "fixture.v1",
+  "note": "FIXTURE DATA FOR THE PHILIP EVALUATION ONLY - never production. Shapes mirror the Firestore documents the app reads (properties/, lots/, users/, accountBalances/, paymentSchedules/, appointments/, inquiries/, quotations/, documentRequests/, purchaseProgress/). Property NAMES are the live catalogue names because the golden questions use them; prices, specs, statuses, lot statuses and every account figure are invented. Two prices deliberately mirror production placeholders: Zulueta House at 0 and Summerfield Home at 69,696,969. Specs repeat 3 bed / 2 bath / 75 sqm on every listing, as production does (placeholder specs). Timestamps are encoded as {\"__timestamp\": ISO} and decoded to Timestamp-like objects by the harness. settings/company is absent on purpose (no writer in production), so company facts come from src/lib/companyInfo.ts.",
+  "estate": {
+    "name": "Malolos Heights Estate",
+    "location": "Malolos Heights Estate, Malolos, Bulacan",
+    "defaultPricePerSqm": 34000
+  },
+  "dataQuality": {
+    "placeholderPrices": [
+      0,
+      69696969
+    ],
+    "placeholderSpecs": {
+      "bedrooms": 3,
+      "bathrooms": 2,
+      "floorArea": 75
+    }
+  },
+  "customer": {
+    "uid": "fixture-customer-01",
+    "idToken": "fixture-id-token-customer-01",
+    "user": {
+      "role": "client",
+      "name": "Ana Fixture",
+      "email": "ana.fixture@philview.local"
+    }
+  },
+  "auth": {
+    "tokens": {
+      "fixture-id-token-customer-01": {
+        "uid": "fixture-customer-01",
+        "email": "ana.fixture@philview.local",
+        "name": "Ana Fixture"
+      }
+    }
+  },
+  "collections": {
+    "properties": {
+      "fx-tierra-vista": {
+        "name": "Tierra Vista",
+        "location": "Malolos Heights Estate, Malolos, Bulacan",
+        "coordinates": {
+          "lat": 14.8357,
+          "lng": 120.8592
+        },
+        "price": 14500000,
+        "type": "House and Lot",
+        "status": "Available",
+        "description": "Tierra Vista is a fixture house design on Block 14 Lot 6 of Malolos Heights Estate. FIXTURE TEXT for evaluation only.",
+        "image": "https://example.invalid/fixture/fx-tierra-vista.jpg",
+        "images": [
+          "https://example.invalid/fixture/fx-tierra-vista.jpg"
+        ],
+        "features": [
+          "Two-storey house",
+          "Covered carport",
+          "Landscaped front yard",
+          "Service area"
+        ],
+        "bedrooms": 3,
+        "bathrooms": 2,
+        "floorArea": 75,
+        "lotArea": 299,
+        "parkingSlots": 1,
+        "stories": 2,
+        "nearbyPlaces": [
+          {
+            "name": "Tikay Elementary School",
+            "type": "School/University",
+            "distance": "0.8 km"
+          },
+          {
+            "name": "Puregold",
+            "type": "Mall/Supermarket",
+            "distance": "1.6 km"
+          },
+          {
+            "name": "NLEX Tabang Exit",
+            "type": "Road/Highway",
+            "distance": "1.8 km"
+          },
+          {
+            "name": "Malolos Provincial Hospital",
+            "type": "Hospital",
+            "distance": "5.8 km"
+          }
+        ],
+        "lotId": "blk14-lot6",
+        "googleMapsUrl": "https://maps.google.com/?q=14.8357,120.8592",
+        "createdAt": {
+          "__timestamp": "2026-03-15T08:00:00.000Z"
+        },
+        "imageEmbedding": [
+          0.01,
+          0.02,
+          0.03
+        ]
+      },
+      "fx-villa-hasen": {
+        "name": "Villa Hasen",
+        "location": "Malolos Heights Estate, Malolos, Bulacan",
+        "coordinates": {
+          "lat": 14.835799999999999,
+          "lng": 120.8593
+        },
+        "price": 12900000,
+        "type": "House and Lot",
+        "status": "Available",
+        "description": "Villa Hasen is a fixture house design on Block 8 Lot 11 of Malolos Heights Estate. FIXTURE TEXT for evaluation only.",
+        "image": "https://example.invalid/fixture/fx-villa-hasen.jpg",
+        "images": [
+          "https://example.invalid/fixture/fx-villa-hasen.jpg"
+        ],
+        "features": [
+          "Corner lot",
+          "Balcony",
+          "Maid's room",
+          "Two-car garage"
+        ],
+        "bedrooms": 3,
+        "bathrooms": 2,
+        "floorArea": 75,
+        "lotArea": 216,
+        "parkingSlots": 1,
+        "stories": 1,
+        "paymentScheme": "Spot cash or installment; terms on request",
+        "nearbyPlaces": [
+          {
+            "name": "Tikay Elementary School",
+            "type": "School/University",
+            "distance": "0.8 km"
+          },
+          {
+            "name": "Puregold",
+            "type": "Mall/Supermarket",
+            "distance": "1.6 km"
+          },
+          {
+            "name": "NLEX Tabang Exit",
+            "type": "Road/Highway",
+            "distance": "1.8 km"
+          },
+          {
+            "name": "Malolos Provincial Hospital",
+            "type": "Hospital",
+            "distance": "5.8 km"
+          }
+        ],
+        "lotId": "blk8-lot11",
+        "googleMapsUrl": "https://maps.google.com/?q=14.8357,120.8592",
+        "createdAt": {
+          "__timestamp": "2026-04-15T08:00:00.000Z"
+        },
+        "imageEmbedding": [
+          0.01,
+          0.02,
+          0.03
+        ]
+      },
+      "fx-le-top-house": {
+        "name": "Le Top House",
+        "location": "Malolos Heights Estate, Malolos, Bulacan",
+        "coordinates": {
+          "lat": 14.835899999999999,
+          "lng": 120.85940000000001
+        },
+        "price": 11750000,
+        "type": "House and Lot",
+        "status": "Reserved",
+        "description": "Le Top House is a fixture house design on Block 8 Lot 9 of Malolos Heights Estate. FIXTURE TEXT for evaluation only.",
+        "image": "https://example.invalid/fixture/fx-le-top-house.jpg",
+        "images": [
+          "https://example.invalid/fixture/fx-le-top-house.jpg"
+        ],
+        "features": [
+          "Roof deck",
+          "Open-plan living area",
+          "Laundry area"
+        ],
+        "bedrooms": 3,
+        "bathrooms": 2,
+        "floorArea": 75,
+        "lotArea": 216,
+        "parkingSlots": 1,
+        "stories": 1,
+        "nearbyPlaces": [
+          {
+            "name": "Tikay Elementary School",
+            "type": "School/University",
+            "distance": "0.8 km"
+          },
+          {
+            "name": "Puregold",
+            "type": "Mall/Supermarket",
+            "distance": "1.6 km"
+          },
+          {
+            "name": "NLEX Tabang Exit",
+            "type": "Road/Highway",
+            "distance": "1.8 km"
+          },
+          {
+            "name": "Malolos Provincial Hospital",
+            "type": "Hospital",
+            "distance": "5.8 km"
+          }
+        ],
+        "lotId": "blk8-lot9",
+        "googleMapsUrl": "https://maps.google.com/?q=14.8357,120.8592",
+        "createdAt": {
+          "__timestamp": "2026-05-15T08:00:00.000Z"
+        },
+        "imageEmbedding": [
+          0.01,
+          0.02,
+          0.03
+        ]
+      },
+      "fx-oakwood-quartz-mansion": {
+        "name": "Oakwood Quartz Mansion",
+        "location": "Malolos Heights Estate, Malolos, Bulacan",
+        "coordinates": {
+          "lat": 14.835999999999999,
+          "lng": 120.8595
+        },
+        "price": 19800000,
+        "type": "House and Lot",
+        "status": "Sold",
+        "description": "Oakwood Quartz Mansion is a fixture house design on Block 15 Lot 20 of Malolos Heights Estate. FIXTURE TEXT for evaluation only.",
+        "image": "https://example.invalid/fixture/fx-oakwood-quartz-mansion.jpg",
+        "images": [
+          "https://example.invalid/fixture/fx-oakwood-quartz-mansion.jpg"
+        ],
+        "features": [
+          "Three-storey house",
+          "Home office",
+          "Walk-in closet",
+          "Garden"
+        ],
+        "bedrooms": 3,
+        "bathrooms": 2,
+        "floorArea": 75,
+        "lotArea": 316,
+        "parkingSlots": 1,
+        "stories": 3,
+        "nearbyPlaces": [
+          {
+            "name": "Tikay Elementary School",
+            "type": "School/University",
+            "distance": "0.8 km"
+          },
+          {
+            "name": "Puregold",
+            "type": "Mall/Supermarket",
+            "distance": "1.6 km"
+          },
+          {
+            "name": "NLEX Tabang Exit",
+            "type": "Road/Highway",
+            "distance": "1.8 km"
+          },
+          {
+            "name": "Malolos Provincial Hospital",
+            "type": "Hospital",
+            "distance": "5.8 km"
+          }
+        ],
+        "lotId": "blk15-lot20",
+        "googleMapsUrl": "https://maps.google.com/?q=14.8357,120.8592",
+        "createdAt": {
+          "__timestamp": "2026-06-15T08:00:00.000Z"
+        },
+        "imageEmbedding": [
+          0.01,
+          0.02,
+          0.03
+        ]
+      },
+      "fx-malolos-home-ii": {
+        "name": "Malolos Home II",
+        "location": "Malolos Heights Estate, Malolos, Bulacan",
+        "coordinates": {
+          "lat": 14.8361,
+          "lng": 120.8596
+        },
+        "price": 11200000,
+        "type": "House and Lot",
+        "status": "Available",
+        "description": "Malolos Home II is a fixture house design on Block 14 Lot 4 of Malolos Heights Estate. FIXTURE TEXT for evaluation only.",
+        "image": "https://example.invalid/fixture/fx-malolos-home-ii.jpg",
+        "images": [
+          "https://example.invalid/fixture/fx-malolos-home-ii.jpg"
+        ],
+        "features": [
+          "Single-storey house",
+          "Carport",
+          "Backyard"
+        ],
+        "bedrooms": 3,
+        "bathrooms": 2,
+        "floorArea": 75,
+        "lotArea": 262,
+        "parkingSlots": 1,
+        "stories": 1,
+        "nearbyPlaces": [
+          {
+            "name": "Tikay Elementary School",
+            "type": "School/University",
+            "distance": "0.8 km"
+          },
+          {
+            "name": "Puregold",
+            "type": "Mall/Supermarket",
+            "distance": "1.6 km"
+          },
+          {
+            "name": "NLEX Tabang Exit",
+            "type": "Road/Highway",
+            "distance": "1.8 km"
+          },
+          {
+            "name": "Malolos Provincial Hospital",
+            "type": "Hospital",
+            "distance": "5.8 km"
+          }
+        ],
+        "lotId": "blk14-lot4",
+        "googleMapsUrl": "https://maps.google.com/?q=14.8357,120.8592",
+        "createdAt": {
+          "__timestamp": "2026-07-15T08:00:00.000Z"
+        },
+        "imageEmbedding": [
+          0.01,
+          0.02,
+          0.03
+        ]
+      },
+      "fx-summerfield-home": {
+        "name": "Summerfield Home",
+        "location": "Malolos Heights Estate, Malolos, Bulacan",
+        "coordinates": {
+          "lat": 14.8362,
+          "lng": 120.8597
+        },
+        "price": 69696969,
+        "type": "House and Lot",
+        "status": "Available",
+        "description": "Summerfield Home is a fixture house design on Block 15 Lot 19 of Malolos Heights Estate. FIXTURE TEXT for evaluation only.",
+        "image": "https://example.invalid/fixture/fx-summerfield-home.jpg",
+        "images": [
+          "https://example.invalid/fixture/fx-summerfield-home.jpg"
+        ],
+        "features": [
+          "Bungalow",
+          "Garden",
+          "Carport"
+        ],
+        "bedrooms": 3,
+        "bathrooms": 2,
+        "floorArea": 75,
+        "lotArea": 223,
+        "parkingSlots": 1,
+        "stories": 1,
+        "nearbyPlaces": [
+          {
+            "name": "Tikay Elementary School",
+            "type": "School/University",
+            "distance": "0.8 km"
+          },
+          {
+            "name": "Puregold",
+            "type": "Mall/Supermarket",
+            "distance": "1.6 km"
+          },
+          {
+            "name": "NLEX Tabang Exit",
+            "type": "Road/Highway",
+            "distance": "1.8 km"
+          },
+          {
+            "name": "Malolos Provincial Hospital",
+            "type": "Hospital",
+            "distance": "5.8 km"
+          }
+        ],
+        "lotId": "blk15-lot19",
+        "googleMapsUrl": "https://maps.google.com/?q=14.8357,120.8592",
+        "createdAt": {
+          "__timestamp": "2026-08-15T08:00:00.000Z"
+        },
+        "imageEmbedding": [
+          0.01,
+          0.02,
+          0.03
+        ]
+      },
+      "fx-zulueta-house": {
+        "name": "Zulueta House",
+        "location": "Malolos Heights Estate, Malolos, Bulacan",
+        "coordinates": {
+          "lat": 14.8363,
+          "lng": 120.8598
+        },
+        "price": 0,
+        "type": "House and Lot",
+        "status": "Available",
+        "description": "Zulueta House is a fixture house design on Block 19 Lot 5 of Malolos Heights Estate. FIXTURE TEXT for evaluation only.",
+        "image": "https://example.invalid/fixture/fx-zulueta-house.jpg",
+        "images": [
+          "https://example.invalid/fixture/fx-zulueta-house.jpg"
+        ],
+        "features": [
+          "Two-storey house",
+          "Terrace",
+          "Carport"
+        ],
+        "bedrooms": 3,
+        "bathrooms": 2,
+        "floorArea": 75,
+        "lotArea": 219,
+        "parkingSlots": 1,
+        "stories": 2,
+        "nearbyPlaces": [
+          {
+            "name": "Tikay Elementary School",
+            "type": "School/University",
+            "distance": "0.8 km"
+          },
+          {
+            "name": "Puregold",
+            "type": "Mall/Supermarket",
+            "distance": "1.6 km"
+          },
+          {
+            "name": "NLEX Tabang Exit",
+            "type": "Road/Highway",
+            "distance": "1.8 km"
+          },
+          {
+            "name": "Malolos Provincial Hospital",
+            "type": "Hospital",
+            "distance": "5.8 km"
+          }
+        ],
+        "lotId": "blk19-lot5",
+        "googleMapsUrl": "https://maps.google.com/?q=14.8357,120.8592",
+        "createdAt": {
+          "__timestamp": "2026-03-15T08:00:00.000Z"
+        },
+        "imageEmbedding": [
+          0.01,
+          0.02,
+          0.03
+        ]
+      }
+    },
+    "lots": {
+      "blk8-lot12": {
+        "block": 8,
+        "number": "12",
+        "areaSqm": 321,
+        "status": "available",
+        "pricePerSqm": null,
+        "propertyId": null,
+        "shape": {
+          "points": []
+        },
+        "updatedAt": "2026-09-15T08:00:00.000Z",
+        "updatedBy": "fixture"
+      },
+      "blk15-lot20": {
+        "block": 15,
+        "number": "20",
+        "areaSqm": 316,
+        "status": "available",
+        "pricePerSqm": null,
+        "propertyId": "fx-oakwood-quartz-mansion",
+        "shape": {
+          "points": []
+        },
+        "updatedAt": "2026-09-15T08:00:00.000Z",
+        "updatedBy": "fixture"
+      },
+      "blk14-lot6": {
+        "block": 14,
+        "number": "6",
+        "areaSqm": 299,
+        "status": "available",
+        "pricePerSqm": null,
+        "propertyId": "fx-tierra-vista",
+        "shape": {
+          "points": []
+        },
+        "updatedAt": "2026-09-15T08:00:00.000Z",
+        "updatedBy": "fixture"
+      },
+      "blk14-lot4": {
+        "block": 14,
+        "number": "4",
+        "areaSqm": 262,
+        "status": "available",
+        "pricePerSqm": null,
+        "propertyId": "fx-malolos-home-ii",
+        "shape": {
+          "points": []
+        },
+        "updatedAt": "2026-09-15T08:00:00.000Z",
+        "updatedBy": "fixture"
+      },
+      "blk15-lot19": {
+        "block": 15,
+        "number": "19",
+        "areaSqm": 223,
+        "status": "available",
+        "pricePerSqm": null,
+        "propertyId": "fx-summerfield-home",
+        "shape": {
+          "points": []
+        },
+        "updatedAt": "2026-09-15T08:00:00.000Z",
+        "updatedBy": "fixture"
+      },
+      "blk19-lot3": {
+        "block": 19,
+        "number": "3",
+        "areaSqm": 219,
+        "status": "reserved",
+        "pricePerSqm": null,
+        "propertyId": null,
+        "shape": {
+          "points": []
+        },
+        "updatedAt": "2026-09-15T08:00:00.000Z",
+        "updatedBy": "fixture"
+      },
+      "blk15-lot4": {
+        "block": 15,
+        "number": "4",
+        "areaSqm": 215,
+        "status": "available",
+        "pricePerSqm": null,
+        "propertyId": null,
+        "shape": {
+          "points": []
+        },
+        "updatedAt": "2026-09-15T08:00:00.000Z",
+        "updatedBy": "fixture"
+      },
+      "blk19-lot5": {
+        "block": 19,
+        "number": "5",
+        "areaSqm": 219,
+        "status": "available",
+        "pricePerSqm": null,
+        "propertyId": "fx-zulueta-house",
+        "shape": {
+          "points": []
+        },
+        "updatedAt": "2026-09-15T08:00:00.000Z",
+        "updatedBy": "fixture"
+      },
+      "blk8-lot11": {
+        "block": 8,
+        "number": "11",
+        "areaSqm": 216,
+        "status": "available",
+        "pricePerSqm": null,
+        "propertyId": "fx-villa-hasen",
+        "shape": {
+          "points": []
+        },
+        "updatedAt": "2026-09-15T08:00:00.000Z",
+        "updatedBy": "fixture"
+      },
+      "blk8-lot9": {
+        "block": 8,
+        "number": "9",
+        "areaSqm": 216,
+        "status": "available",
+        "pricePerSqm": null,
+        "propertyId": "fx-le-top-house",
+        "shape": {
+          "points": []
+        },
+        "updatedAt": "2026-09-15T08:00:00.000Z",
+        "updatedBy": "fixture"
+      },
+      "blk8-lot10": {
+        "block": 8,
+        "number": "10",
+        "areaSqm": 216,
+        "status": "available",
+        "pricePerSqm": null,
+        "propertyId": null,
+        "shape": {
+          "points": []
+        },
+        "updatedAt": "2026-09-15T08:00:00.000Z",
+        "updatedBy": "fixture"
+      },
+      "blk19-lot4": {
+        "block": 19,
+        "number": "4",
+        "areaSqm": 209,
+        "status": "available",
+        "pricePerSqm": null,
+        "propertyId": null,
+        "shape": {
+          "points": []
+        },
+        "updatedAt": "2026-09-15T08:00:00.000Z",
+        "updatedBy": "fixture"
+      },
+      "blk15-lot5": {
+        "block": 15,
+        "number": "5",
+        "areaSqm": 204,
+        "status": "reserved",
+        "pricePerSqm": null,
+        "propertyId": null,
+        "shape": {
+          "points": []
+        },
+        "updatedAt": "2026-09-15T08:00:00.000Z",
+        "updatedBy": "fixture"
+      },
+      "blk8-lot8": {
+        "block": 8,
+        "number": "8",
+        "areaSqm": 216,
+        "status": "available",
+        "pricePerSqm": null,
+        "propertyId": null,
+        "shape": {
+          "points": []
+        },
+        "updatedAt": "2026-09-15T08:00:00.000Z",
+        "updatedBy": "fixture"
+      },
+      "blk14-lot13": {
+        "block": 14,
+        "number": "13",
+        "areaSqm": 180,
+        "status": "available",
+        "pricePerSqm": null,
+        "propertyId": null,
+        "shape": {
+          "points": []
+        },
+        "updatedAt": "2026-09-15T08:00:00.000Z",
+        "updatedBy": "fixture"
+      },
+      "blk16-lot19": {
+        "block": 16,
+        "number": "19",
+        "areaSqm": 180,
+        "status": "sold",
+        "pricePerSqm": null,
+        "propertyId": null,
+        "shape": {
+          "points": []
+        },
+        "updatedAt": "2026-09-15T08:00:00.000Z",
+        "updatedBy": "fixture"
+      }
+    },
+    "users": {
+      "fixture-customer-01": {
+        "role": "client",
+        "name": "Ana Fixture",
+        "email": "ana.fixture@philview.local",
+        "phone": "0917-000-0000",
+        "archived": false,
+        "joinDate": "2026-06-20"
+      }
+    },
+    "accountBalances": {
+      "fixture-customer-01": {
+        "customerId": "fixture-customer-01",
+        "availableBalance": 2448066.4,
+        "reservedAmount": 50000,
+        "totalPaid": 2448066.4,
+        "totalDue": 12275917.13,
+        "monthlyDue": 104033.2,
+        "nextPaymentDate": {
+          "__timestamp": "2026-11-05T00:00:00.000Z"
+        },
+        "paymentScheduleId": "fx-schedule-01",
+        "lastUpdated": {
+          "__timestamp": "2026-10-05T09:00:00.000Z"
+        }
+      }
+    },
+    "paymentSchedules": {
+      "fx-schedule-01": {
+        "customerId": "fixture-customer-01",
+        "customerName": "Ana Fixture",
+        "customerEmail": "ana.fixture@philview.local",
+        "propertyId": "fx-malolos-home-ii",
+        "propertyName": "Malolos Home II",
+        "propertyType": "House and Lot",
+        "totalPrice": 11200000,
+        "downPayment": 2240000,
+        "downPaymentPercentage": 20,
+        "loanAmount": 8960000,
+        "interestRate": 7,
+        "termMonths": 120,
+        "monthlyAmortization": 104033.2,
+        "totalInterest": 3523983.53,
+        "totalAmountPayable": 12483983.53,
+        "startDate": {
+          "__timestamp": "2026-08-05T00:00:00.000Z"
+        },
+        "endDate": {
+          "__timestamp": "2036-08-05T00:00:00.000Z"
+        },
+        "payments": [
+          {
+            "periodNumber": 1,
+            "dueDate": {
+              "__timestamp": "2026-09-05T00:00:00.000Z"
+            },
+            "principal": 51766.53,
+            "interest": 52266.67,
+            "totalPayment": 104033.2,
+            "remainingBalance": 8908233.47,
+            "status": "paid",
+            "paidAmount": 104033.2,
+            "paidDate": {
+              "__timestamp": "2026-09-05T00:00:00.000Z"
+            }
+          },
+          {
+            "periodNumber": 2,
+            "dueDate": {
+              "__timestamp": "2026-10-05T00:00:00.000Z"
+            },
+            "principal": 52068.5,
+            "interest": 51964.7,
+            "totalPayment": 104033.2,
+            "remainingBalance": 8856164.97,
+            "status": "paid",
+            "paidAmount": 104033.2,
+            "paidDate": {
+              "__timestamp": "2026-10-05T00:00:00.000Z"
+            }
+          },
+          {
+            "periodNumber": 3,
+            "dueDate": {
+              "__timestamp": "2026-11-05T00:00:00.000Z"
+            },
+            "principal": 52372.24,
+            "interest": 51660.96,
+            "totalPayment": 104033.2,
+            "remainingBalance": 8803792.73,
+            "status": "pending",
+            "paidAmount": 0,
+            "paidDate": null
+          },
+          {
+            "periodNumber": 4,
+            "dueDate": {
+              "__timestamp": "2026-12-05T00:00:00.000Z"
+            },
+            "principal": 52677.74,
+            "interest": 51355.46,
+            "totalPayment": 104033.2,
+            "remainingBalance": 8751114.99,
+            "status": "pending",
+            "paidAmount": 0,
+            "paidDate": null
+          },
+          {
+            "periodNumber": 5,
+            "dueDate": {
+              "__timestamp": "2027-01-05T00:00:00.000Z"
+            },
+            "principal": 52985.03,
+            "interest": 51048.17,
+            "totalPayment": 104033.2,
+            "remainingBalance": 8698129.96,
+            "status": "pending",
+            "paidAmount": 0,
+            "paidDate": null
+          },
+          {
+            "periodNumber": 6,
+            "dueDate": {
+              "__timestamp": "2027-02-05T00:00:00.000Z"
+            },
+            "principal": 53294.11,
+            "interest": 50739.09,
+            "totalPayment": 104033.2,
+            "remainingBalance": 8644835.85,
+            "status": "pending",
+            "paidAmount": 0,
+            "paidDate": null
+          },
+          {
+            "periodNumber": 7,
+            "dueDate": {
+              "__timestamp": "2027-03-05T00:00:00.000Z"
+            },
+            "principal": 53604.99,
+            "interest": 50428.21,
+            "totalPayment": 104033.2,
+            "remainingBalance": 8591230.86,
+            "status": "pending",
+            "paidAmount": 0,
+            "paidDate": null
+          },
+          {
+            "periodNumber": 8,
+            "dueDate": {
+              "__timestamp": "2027-04-05T00:00:00.000Z"
+            },
+            "principal": 53917.69,
+            "interest": 50115.51,
+            "totalPayment": 104033.2,
+            "remainingBalance": 8537313.17,
+            "status": "pending",
+            "paidAmount": 0,
+            "paidDate": null
+          },
+          {
+            "periodNumber": 9,
+            "dueDate": {
+              "__timestamp": "2027-05-05T00:00:00.000Z"
+            },
+            "principal": 54232.21,
+            "interest": 49800.99,
+            "totalPayment": 104033.2,
+            "remainingBalance": 8483080.96,
+            "status": "pending",
+            "paidAmount": 0,
+            "paidDate": null
+          },
+          {
+            "periodNumber": 10,
+            "dueDate": {
+              "__timestamp": "2027-06-05T00:00:00.000Z"
+            },
+            "principal": 54548.56,
+            "interest": 49484.64,
+            "totalPayment": 104033.2,
+            "remainingBalance": 8428532.4,
+            "status": "pending",
+            "paidAmount": 0,
+            "paidDate": null
+          },
+          {
+            "periodNumber": 11,
+            "dueDate": {
+              "__timestamp": "2027-07-05T00:00:00.000Z"
+            },
+            "principal": 54866.76,
+            "interest": 49166.44,
+            "totalPayment": 104033.2,
+            "remainingBalance": 8373665.64,
+            "status": "pending",
+            "paidAmount": 0,
+            "paidDate": null
+          },
+          {
+            "periodNumber": 12,
+            "dueDate": {
+              "__timestamp": "2027-08-05T00:00:00.000Z"
+            },
+            "principal": 55186.82,
+            "interest": 48846.38,
+            "totalPayment": 104033.2,
+            "remainingBalance": 8318478.82,
+            "status": "pending",
+            "paidAmount": 0,
+            "paidDate": null
+          },
+          {
+            "periodNumber": 13,
+            "dueDate": {
+              "__timestamp": "2027-09-05T00:00:00.000Z"
+            },
+            "principal": 55508.74,
+            "interest": 48524.46,
+            "totalPayment": 104033.2,
+            "remainingBalance": 8262970.08,
+            "status": "pending",
+            "paidAmount": 0,
+            "paidDate": null
+          },
+          {
+            "periodNumber": 14,
+            "dueDate": {
+              "__timestamp": "2027-10-05T00:00:00.000Z"
+            },
+            "principal": 55832.54,
+            "interest": 48200.66,
+            "totalPayment": 104033.2,
+            "remainingBalance": 8207137.54,
+            "status": "pending",
+            "paidAmount": 0,
+            "paidDate": null
+          },
+          {
+            "periodNumber": 15,
+            "dueDate": {
+              "__timestamp": "2027-11-05T00:00:00.000Z"
+            },
+            "principal": 56158.23,
+            "interest": 47874.97,
+            "totalPayment": 104033.2,
+            "remainingBalance": 8150979.31,
+            "status": "pending",
+            "paidAmount": 0,
+            "paidDate": null
+          },
+          {
+            "periodNumber": 16,
+            "dueDate": {
+              "__timestamp": "2027-12-05T00:00:00.000Z"
+            },
+            "principal": 56485.82,
+            "interest": 47547.38,
+            "totalPayment": 104033.2,
+            "remainingBalance": 8094493.49,
+            "status": "pending",
+            "paidAmount": 0,
+            "paidDate": null
+          },
+          {
+            "periodNumber": 17,
+            "dueDate": {
+              "__timestamp": "2028-01-05T00:00:00.000Z"
+            },
+            "principal": 56815.32,
+            "interest": 47217.88,
+            "totalPayment": 104033.2,
+            "remainingBalance": 8037678.17,
+            "status": "pending",
+            "paidAmount": 0,
+            "paidDate": null
+          },
+          {
+            "periodNumber": 18,
+            "dueDate": {
+              "__timestamp": "2028-02-05T00:00:00.000Z"
+            },
+            "principal": 57146.74,
+            "interest": 46886.46,
+            "totalPayment": 104033.2,
+            "remainingBalance": 7980531.43,
+            "status": "pending",
+            "paidAmount": 0,
+            "paidDate": null
+          },
+          {
+            "periodNumber": 19,
+            "dueDate": {
+              "__timestamp": "2028-03-05T00:00:00.000Z"
+            },
+            "principal": 57480.1,
+            "interest": 46553.1,
+            "totalPayment": 104033.2,
+            "remainingBalance": 7923051.33,
+            "status": "pending",
+            "paidAmount": 0,
+            "paidDate": null
+          },
+          {
+            "periodNumber": 20,
+            "dueDate": {
+              "__timestamp": "2028-04-05T00:00:00.000Z"
+            },
+            "principal": 57815.4,
+            "interest": 46217.8,
+            "totalPayment": 104033.2,
+            "remainingBalance": 7865235.93,
+            "status": "pending",
+            "paidAmount": 0,
+            "paidDate": null
+          },
+          {
+            "periodNumber": 21,
+            "dueDate": {
+              "__timestamp": "2028-05-05T00:00:00.000Z"
+            },
+            "principal": 58152.66,
+            "interest": 45880.54,
+            "totalPayment": 104033.2,
+            "remainingBalance": 7807083.27,
+            "status": "pending",
+            "paidAmount": 0,
+            "paidDate": null
+          },
+          {
+            "periodNumber": 22,
+            "dueDate": {
+              "__timestamp": "2028-06-05T00:00:00.000Z"
+            },
+            "principal": 58491.88,
+            "interest": 45541.32,
+            "totalPayment": 104033.2,
+            "remainingBalance": 7748591.39,
+            "status": "pending",
+            "paidAmount": 0,
+            "paidDate": null
+          },
+          {
+            "periodNumber": 23,
+            "dueDate": {
+              "__timestamp": "2028-07-05T00:00:00.000Z"
+            },
+            "principal": 58833.08,
+            "interest": 45200.12,
+            "totalPayment": 104033.2,
+            "remainingBalance": 7689758.31,
+            "status": "pending",
+            "paidAmount": 0,
+            "paidDate": null
+          },
+          {
+            "periodNumber": 24,
+            "dueDate": {
+              "__timestamp": "2028-08-05T00:00:00.000Z"
+            },
+            "principal": 59176.28,
+            "interest": 44856.92,
+            "totalPayment": 104033.2,
+            "remainingBalance": 7630582.03,
+            "status": "pending",
+            "paidAmount": 0,
+            "paidDate": null
+          },
+          {
+            "periodNumber": 25,
+            "dueDate": {
+              "__timestamp": "2028-09-05T00:00:00.000Z"
+            },
+            "principal": 59521.47,
+            "interest": 44511.73,
+            "totalPayment": 104033.2,
+            "remainingBalance": 7571060.56,
+            "status": "pending",
+            "paidAmount": 0,
+            "paidDate": null
+          },
+          {
+            "periodNumber": 26,
+            "dueDate": {
+              "__timestamp": "2028-10-05T00:00:00.000Z"
+            },
+            "principal": 59868.68,
+            "interest": 44164.52,
+            "totalPayment": 104033.2,
+            "remainingBalance": 7511191.88,
+            "status": "pending",
+            "paidAmount": 0,
+            "paidDate": null
+          },
+          {
+            "periodNumber": 27,
+            "dueDate": {
+              "__timestamp": "2028-11-05T00:00:00.000Z"
+            },
+            "principal": 60217.91,
+            "interest": 43815.29,
+            "totalPayment": 104033.2,
+            "remainingBalance": 7450973.97,
+            "status": "pending",
+            "paidAmount": 0,
+            "paidDate": null
+          },
+          {
+            "periodNumber": 28,
+            "dueDate": {
+              "__timestamp": "2028-12-05T00:00:00.000Z"
+            },
+            "principal": 60569.19,
+            "interest": 43464.01,
+            "totalPayment": 104033.2,
+            "remainingBalance": 7390404.78,
+            "status": "pending",
+            "paidAmount": 0,
+            "paidDate": null
+          },
+          {
+            "periodNumber": 29,
+            "dueDate": {
+              "__timestamp": "2029-01-05T00:00:00.000Z"
+            },
+            "principal": 60922.51,
+            "interest": 43110.69,
+            "totalPayment": 104033.2,
+            "remainingBalance": 7329482.27,
+            "status": "pending",
+            "paidAmount": 0,
+            "paidDate": null
+          },
+          {
+            "periodNumber": 30,
+            "dueDate": {
+              "__timestamp": "2029-02-05T00:00:00.000Z"
+            },
+            "principal": 61277.89,
+            "interest": 42755.31,
+            "totalPayment": 104033.2,
+            "remainingBalance": 7268204.38,
+            "status": "pending",
+            "paidAmount": 0,
+            "paidDate": null
+          },
+          {
+            "periodNumber": 31,
+            "dueDate": {
+              "__timestamp": "2029-03-05T00:00:00.000Z"
+            },
+            "principal": 61635.34,
+            "interest": 42397.86,
+            "totalPayment": 104033.2,
+            "remainingBalance": 7206569.04,
+            "status": "pending",
+            "paidAmount": 0,
+            "paidDate": null
+          },
+          {
+            "periodNumber": 32,
+            "dueDate": {
+              "__timestamp": "2029-04-05T00:00:00.000Z"
+            },
+            "principal": 61994.88,
+            "interest": 42038.32,
+            "totalPayment": 104033.2,
+            "remainingBalance": 7144574.16,
+            "status": "pending",
+            "paidAmount": 0,
+            "paidDate": null
+          },
+          {
+            "periodNumber": 33,
+            "dueDate": {
+              "__timestamp": "2029-05-05T00:00:00.000Z"
+            },
+            "principal": 62356.52,
+            "interest": 41676.68,
+            "totalPayment": 104033.2,
+            "remainingBalance": 7082217.64,
+            "status": "pending",
+            "paidAmount": 0,
+            "paidDate": null
+          },
+          {
+            "periodNumber": 34,
+            "dueDate": {
+              "__timestamp": "2029-06-05T00:00:00.000Z"
+            },
+            "principal": 62720.26,
+            "interest": 41312.94,
+            "totalPayment": 104033.2,
+            "remainingBalance": 7019497.38,
+            "status": "pending",
+            "paidAmount": 0,
+            "paidDate": null
+          },
+          {
+            "periodNumber": 35,
+            "dueDate": {
+              "__timestamp": "2029-07-05T00:00:00.000Z"
+            },
+            "principal": 63086.13,
+            "interest": 40947.07,
+            "totalPayment": 104033.2,
+            "remainingBalance": 6956411.25,
+            "status": "pending",
+            "paidAmount": 0,
+            "paidDate": null
+          },
+          {
+            "periodNumber": 36,
+            "dueDate": {
+              "__timestamp": "2029-08-05T00:00:00.000Z"
+            },
+            "principal": 63454.13,
+            "interest": 40579.07,
+            "totalPayment": 104033.2,
+            "remainingBalance": 6892957.12,
+            "status": "pending",
+            "paidAmount": 0,
+            "paidDate": null
+          },
+          {
+            "periodNumber": 37,
+            "dueDate": {
+              "__timestamp": "2029-09-05T00:00:00.000Z"
+            },
+            "principal": 63824.28,
+            "interest": 40208.92,
+            "totalPayment": 104033.2,
+            "remainingBalance": 6829132.84,
+            "status": "pending",
+            "paidAmount": 0,
+            "paidDate": null
+          },
+          {
+            "periodNumber": 38,
+            "dueDate": {
+              "__timestamp": "2029-10-05T00:00:00.000Z"
+            },
+            "principal": 64196.59,
+            "interest": 39836.61,
+            "totalPayment": 104033.2,
+            "remainingBalance": 6764936.25,
+            "status": "pending",
+            "paidAmount": 0,
+            "paidDate": null
+          },
+          {
+            "periodNumber": 39,
+            "dueDate": {
+              "__timestamp": "2029-11-05T00:00:00.000Z"
+            },
+            "principal": 64571.07,
+            "interest": 39462.13,
+            "totalPayment": 104033.2,
+            "remainingBalance": 6700365.18,
+            "status": "pending",
+            "paidAmount": 0,
+            "paidDate": null
+          },
+          {
+            "periodNumber": 40,
+            "dueDate": {
+              "__timestamp": "2029-12-05T00:00:00.000Z"
+            },
+            "principal": 64947.74,
+            "interest": 39085.46,
+            "totalPayment": 104033.2,
+            "remainingBalance": 6635417.44,
+            "status": "pending",
+            "paidAmount": 0,
+            "paidDate": null
+          },
+          {
+            "periodNumber": 41,
+            "dueDate": {
+              "__timestamp": "2030-01-05T00:00:00.000Z"
+            },
+            "principal": 65326.6,
+            "interest": 38706.6,
+            "totalPayment": 104033.2,
+            "remainingBalance": 6570090.84,
+            "status": "pending",
+            "paidAmount": 0,
+            "paidDate": null
+          },
+          {
+            "periodNumber": 42,
+            "dueDate": {
+              "__timestamp": "2030-02-05T00:00:00.000Z"
+            },
+            "principal": 65707.67,
+            "interest": 38325.53,
+            "totalPayment": 104033.2,
+            "remainingBalance": 6504383.17,
+            "status": "pending",
+            "paidAmount": 0,
+            "paidDate": null
+          },
+          {
+            "periodNumber": 43,
+            "dueDate": {
+              "__timestamp": "2030-03-05T00:00:00.000Z"
+            },
+            "principal": 66090.96,
+            "interest": 37942.24,
+            "totalPayment": 104033.2,
+            "remainingBalance": 6438292.21,
+            "status": "pending",
+            "paidAmount": 0,
+            "paidDate": null
+          },
+          {
+            "periodNumber": 44,
+            "dueDate": {
+              "__timestamp": "2030-04-05T00:00:00.000Z"
+            },
+            "principal": 66476.5,
+            "interest": 37556.7,
+            "totalPayment": 104033.2,
+            "remainingBalance": 6371815.71,
+            "status": "pending",
+            "paidAmount": 0,
+            "paidDate": null
+          },
+          {
+            "periodNumber": 45,
+            "dueDate": {
+              "__timestamp": "2030-05-05T00:00:00.000Z"
+            },
+            "principal": 66864.28,
+            "interest": 37168.92,
+            "totalPayment": 104033.2,
+            "remainingBalance": 6304951.43,
+            "status": "pending",
+            "paidAmount": 0,
+            "paidDate": null
+          },
+          {
+            "periodNumber": 46,
+            "dueDate": {
+              "__timestamp": "2030-06-05T00:00:00.000Z"
+            },
+            "principal": 67254.32,
+            "interest": 36778.88,
+            "totalPayment": 104033.2,
+            "remainingBalance": 6237697.11,
+            "status": "pending",
+            "paidAmount": 0,
+            "paidDate": null
+          },
+          {
+            "periodNumber": 47,
+            "dueDate": {
+              "__timestamp": "2030-07-05T00:00:00.000Z"
+            },
+            "principal": 67646.63,
+            "interest": 36386.57,
+            "totalPayment": 104033.2,
+            "remainingBalance": 6170050.48,
+            "status": "pending",
+            "paidAmount": 0,
+            "paidDate": null
+          },
+          {
+            "periodNumber": 48,
+            "dueDate": {
+              "__timestamp": "2030-08-05T00:00:00.000Z"
+            },
+            "principal": 68041.24,
+            "interest": 35991.96,
+            "totalPayment": 104033.2,
+            "remainingBalance": 6102009.24,
+            "status": "pending",
+            "paidAmount": 0,
+            "paidDate": null
+          },
+          {
+            "periodNumber": 49,
+            "dueDate": {
+              "__timestamp": "2030-09-05T00:00:00.000Z"
+            },
+            "principal": 68438.15,
+            "interest": 35595.05,
+            "totalPayment": 104033.2,
+            "remainingBalance": 6033571.09,
+            "status": "pending",
+            "paidAmount": 0,
+            "paidDate": null
+          },
+          {
+            "periodNumber": 50,
+            "dueDate": {
+              "__timestamp": "2030-10-05T00:00:00.000Z"
+            },
+            "principal": 68837.37,
+            "interest": 35195.83,
+            "totalPayment": 104033.2,
+            "remainingBalance": 5964733.72,
+            "status": "pending",
+            "paidAmount": 0,
+            "paidDate": null
+          },
+          {
+            "periodNumber": 51,
+            "dueDate": {
+              "__timestamp": "2030-11-05T00:00:00.000Z"
+            },
+            "principal": 69238.92,
+            "interest": 34794.28,
+            "totalPayment": 104033.2,
+            "remainingBalance": 5895494.8,
+            "status": "pending",
+            "paidAmount": 0,
+            "paidDate": null
+          },
+          {
+            "periodNumber": 52,
+            "dueDate": {
+              "__timestamp": "2030-12-05T00:00:00.000Z"
+            },
+            "principal": 69642.81,
+            "interest": 34390.39,
+            "totalPayment": 104033.2,
+            "remainingBalance": 5825851.99,
+            "status": "pending",
+            "paidAmount": 0,
+            "paidDate": null
+          },
+          {
+            "periodNumber": 53,
+            "dueDate": {
+              "__timestamp": "2031-01-05T00:00:00.000Z"
+            },
+            "principal": 70049.06,
+            "interest": 33984.14,
+            "totalPayment": 104033.2,
+            "remainingBalance": 5755802.93,
+            "status": "pending",
+            "paidAmount": 0,
+            "paidDate": null
+          },
+          {
+            "periodNumber": 54,
+            "dueDate": {
+              "__timestamp": "2031-02-05T00:00:00.000Z"
+            },
+            "principal": 70457.68,
+            "interest": 33575.52,
+            "totalPayment": 104033.2,
+            "remainingBalance": 5685345.25,
+            "status": "pending",
+            "paidAmount": 0,
+            "paidDate": null
+          },
+          {
+            "periodNumber": 55,
+            "dueDate": {
+              "__timestamp": "2031-03-05T00:00:00.000Z"
+            },
+            "principal": 70868.69,
+            "interest": 33164.51,
+            "totalPayment": 104033.2,
+            "remainingBalance": 5614476.56,
+            "status": "pending",
+            "paidAmount": 0,
+            "paidDate": null
+          },
+          {
+            "periodNumber": 56,
+            "dueDate": {
+              "__timestamp": "2031-04-05T00:00:00.000Z"
+            },
+            "principal": 71282.09,
+            "interest": 32751.11,
+            "totalPayment": 104033.2,
+            "remainingBalance": 5543194.47,
+            "status": "pending",
+            "paidAmount": 0,
+            "paidDate": null
+          },
+          {
+            "periodNumber": 57,
+            "dueDate": {
+              "__timestamp": "2031-05-05T00:00:00.000Z"
+            },
+            "principal": 71697.9,
+            "interest": 32335.3,
+            "totalPayment": 104033.2,
+            "remainingBalance": 5471496.57,
+            "status": "pending",
+            "paidAmount": 0,
+            "paidDate": null
+          },
+          {
+            "periodNumber": 58,
+            "dueDate": {
+              "__timestamp": "2031-06-05T00:00:00.000Z"
+            },
+            "principal": 72116.14,
+            "interest": 31917.06,
+            "totalPayment": 104033.2,
+            "remainingBalance": 5399380.43,
+            "status": "pending",
+            "paidAmount": 0,
+            "paidDate": null
+          },
+          {
+            "periodNumber": 59,
+            "dueDate": {
+              "__timestamp": "2031-07-05T00:00:00.000Z"
+            },
+            "principal": 72536.81,
+            "interest": 31496.39,
+            "totalPayment": 104033.2,
+            "remainingBalance": 5326843.62,
+            "status": "pending",
+            "paidAmount": 0,
+            "paidDate": null
+          },
+          {
+            "periodNumber": 60,
+            "dueDate": {
+              "__timestamp": "2031-08-05T00:00:00.000Z"
+            },
+            "principal": 72959.95,
+            "interest": 31073.25,
+            "totalPayment": 104033.2,
+            "remainingBalance": 5253883.67,
+            "status": "pending",
+            "paidAmount": 0,
+            "paidDate": null
+          },
+          {
+            "periodNumber": 61,
+            "dueDate": {
+              "__timestamp": "2031-09-05T00:00:00.000Z"
+            },
+            "principal": 73385.55,
+            "interest": 30647.65,
+            "totalPayment": 104033.2,
+            "remainingBalance": 5180498.12,
+            "status": "pending",
+            "paidAmount": 0,
+            "paidDate": null
+          },
+          {
+            "periodNumber": 62,
+            "dueDate": {
+              "__timestamp": "2031-10-05T00:00:00.000Z"
+            },
+            "principal": 73813.63,
+            "interest": 30219.57,
+            "totalPayment": 104033.2,
+            "remainingBalance": 5106684.49,
+            "status": "pending",
+            "paidAmount": 0,
+            "paidDate": null
+          },
+          {
+            "periodNumber": 63,
+            "dueDate": {
+              "__timestamp": "2031-11-05T00:00:00.000Z"
+            },
+            "principal": 74244.21,
+            "interest": 29788.99,
+            "totalPayment": 104033.2,
+            "remainingBalance": 5032440.28,
+            "status": "pending",
+            "paidAmount": 0,
+            "paidDate": null
+          },
+          {
+            "periodNumber": 64,
+            "dueDate": {
+              "__timestamp": "2031-12-05T00:00:00.000Z"
+            },
+            "principal": 74677.3,
+            "interest": 29355.9,
+            "totalPayment": 104033.2,
+            "remainingBalance": 4957762.98,
+            "status": "pending",
+            "paidAmount": 0,
+            "paidDate": null
+          },
+          {
+            "periodNumber": 65,
+            "dueDate": {
+              "__timestamp": "2032-01-05T00:00:00.000Z"
+            },
+            "principal": 75112.92,
+            "interest": 28920.28,
+            "totalPayment": 104033.2,
+            "remainingBalance": 4882650.06,
+            "status": "pending",
+            "paidAmount": 0,
+            "paidDate": null
+          },
+          {
+            "periodNumber": 66,
+            "dueDate": {
+              "__timestamp": "2032-02-05T00:00:00.000Z"
+            },
+            "principal": 75551.07,
+            "interest": 28482.13,
+            "totalPayment": 104033.2,
+            "remainingBalance": 4807098.99,
+            "status": "pending",
+            "paidAmount": 0,
+            "paidDate": null
+          },
+          {
+            "periodNumber": 67,
+            "dueDate": {
+              "__timestamp": "2032-03-05T00:00:00.000Z"
+            },
+            "principal": 75991.79,
+            "interest": 28041.41,
+            "totalPayment": 104033.2,
+            "remainingBalance": 4731107.2,
+            "status": "pending",
+            "paidAmount": 0,
+            "paidDate": null
+          },
+          {
+            "periodNumber": 68,
+            "dueDate": {
+              "__timestamp": "2032-04-05T00:00:00.000Z"
+            },
+            "principal": 76435.07,
+            "interest": 27598.13,
+            "totalPayment": 104033.2,
+            "remainingBalance": 4654672.13,
+            "status": "pending",
+            "paidAmount": 0,
+            "paidDate": null
+          },
+          {
+            "periodNumber": 69,
+            "dueDate": {
+              "__timestamp": "2032-05-05T00:00:00.000Z"
+            },
+            "principal": 76880.95,
+            "interest": 27152.25,
+            "totalPayment": 104033.2,
+            "remainingBalance": 4577791.18,
+            "status": "pending",
+            "paidAmount": 0,
+            "paidDate": null
+          },
+          {
+            "periodNumber": 70,
+            "dueDate": {
+              "__timestamp": "2032-06-05T00:00:00.000Z"
+            },
+            "principal": 77329.42,
+            "interest": 26703.78,
+            "totalPayment": 104033.2,
+            "remainingBalance": 4500461.76,
+            "status": "pending",
+            "paidAmount": 0,
+            "paidDate": null
+          },
+          {
+            "periodNumber": 71,
+            "dueDate": {
+              "__timestamp": "2032-07-05T00:00:00.000Z"
+            },
+            "principal": 77780.51,
+            "interest": 26252.69,
+            "totalPayment": 104033.2,
+            "remainingBalance": 4422681.25,
+            "status": "pending",
+            "paidAmount": 0,
+            "paidDate": null
+          },
+          {
+            "periodNumber": 72,
+            "dueDate": {
+              "__timestamp": "2032-08-05T00:00:00.000Z"
+            },
+            "principal": 78234.23,
+            "interest": 25798.97,
+            "totalPayment": 104033.2,
+            "remainingBalance": 4344447.02,
+            "status": "pending",
+            "paidAmount": 0,
+            "paidDate": null
+          },
+          {
+            "periodNumber": 73,
+            "dueDate": {
+              "__timestamp": "2032-09-05T00:00:00.000Z"
+            },
+            "principal": 78690.59,
+            "interest": 25342.61,
+            "totalPayment": 104033.2,
+            "remainingBalance": 4265756.43,
+            "status": "pending",
+            "paidAmount": 0,
+            "paidDate": null
+          },
+          {
+            "periodNumber": 74,
+            "dueDate": {
+              "__timestamp": "2032-10-05T00:00:00.000Z"
+            },
+            "principal": 79149.62,
+            "interest": 24883.58,
+            "totalPayment": 104033.2,
+            "remainingBalance": 4186606.81,
+            "status": "pending",
+            "paidAmount": 0,
+            "paidDate": null
+          },
+          {
+            "periodNumber": 75,
+            "dueDate": {
+              "__timestamp": "2032-11-05T00:00:00.000Z"
+            },
+            "principal": 79611.33,
+            "interest": 24421.87,
+            "totalPayment": 104033.2,
+            "remainingBalance": 4106995.48,
+            "status": "pending",
+            "paidAmount": 0,
+            "paidDate": null
+          },
+          {
+            "periodNumber": 76,
+            "dueDate": {
+              "__timestamp": "2032-12-05T00:00:00.000Z"
+            },
+            "principal": 80075.73,
+            "interest": 23957.47,
+            "totalPayment": 104033.2,
+            "remainingBalance": 4026919.75,
+            "status": "pending",
+            "paidAmount": 0,
+            "paidDate": null
+          },
+          {
+            "periodNumber": 77,
+            "dueDate": {
+              "__timestamp": "2033-01-05T00:00:00.000Z"
+            },
+            "principal": 80542.83,
+            "interest": 23490.37,
+            "totalPayment": 104033.2,
+            "remainingBalance": 3946376.92,
+            "status": "pending",
+            "paidAmount": 0,
+            "paidDate": null
+          },
+          {
+            "periodNumber": 78,
+            "dueDate": {
+              "__timestamp": "2033-02-05T00:00:00.000Z"
+            },
+            "principal": 81012.67,
+            "interest": 23020.53,
+            "totalPayment": 104033.2,
+            "remainingBalance": 3865364.25,
+            "status": "pending",
+            "paidAmount": 0,
+            "paidDate": null
+          },
+          {
+            "periodNumber": 79,
+            "dueDate": {
+              "__timestamp": "2033-03-05T00:00:00.000Z"
+            },
+            "principal": 81485.24,
+            "interest": 22547.96,
+            "totalPayment": 104033.2,
+            "remainingBalance": 3783879.01,
+            "status": "pending",
+            "paidAmount": 0,
+            "paidDate": null
+          },
+          {
+            "periodNumber": 80,
+            "dueDate": {
+              "__timestamp": "2033-04-05T00:00:00.000Z"
+            },
+            "principal": 81960.57,
+            "interest": 22072.63,
+            "totalPayment": 104033.2,
+            "remainingBalance": 3701918.44,
+            "status": "pending",
+            "paidAmount": 0,
+            "paidDate": null
+          },
+          {
+            "periodNumber": 81,
+            "dueDate": {
+              "__timestamp": "2033-05-05T00:00:00.000Z"
+            },
+            "principal": 82438.68,
+            "interest": 21594.52,
+            "totalPayment": 104033.2,
+            "remainingBalance": 3619479.76,
+            "status": "pending",
+            "paidAmount": 0,
+            "paidDate": null
+          },
+          {
+            "periodNumber": 82,
+            "dueDate": {
+              "__timestamp": "2033-06-05T00:00:00.000Z"
+            },
+            "principal": 82919.57,
+            "interest": 21113.63,
+            "totalPayment": 104033.2,
+            "remainingBalance": 3536560.19,
+            "status": "pending",
+            "paidAmount": 0,
+            "paidDate": null
+          },
+          {
+            "periodNumber": 83,
+            "dueDate": {
+              "__timestamp": "2033-07-05T00:00:00.000Z"
+            },
+            "principal": 83403.27,
+            "interest": 20629.93,
+            "totalPayment": 104033.2,
+            "remainingBalance": 3453156.92,
+            "status": "pending",
+            "paidAmount": 0,
+            "paidDate": null
+          },
+          {
+            "periodNumber": 84,
+            "dueDate": {
+              "__timestamp": "2033-08-05T00:00:00.000Z"
+            },
+            "principal": 83889.78,
+            "interest": 20143.42,
+            "totalPayment": 104033.2,
+            "remainingBalance": 3369267.14,
+            "status": "pending",
+            "paidAmount": 0,
+            "paidDate": null
+          },
+          {
+            "periodNumber": 85,
+            "dueDate": {
+              "__timestamp": "2033-09-05T00:00:00.000Z"
+            },
+            "principal": 84379.14,
+            "interest": 19654.06,
+            "totalPayment": 104033.2,
+            "remainingBalance": 3284888,
+            "status": "pending",
+            "paidAmount": 0,
+            "paidDate": null
+          },
+          {
+            "periodNumber": 86,
+            "dueDate": {
+              "__timestamp": "2033-10-05T00:00:00.000Z"
+            },
+            "principal": 84871.35,
+            "interest": 19161.85,
+            "totalPayment": 104033.2,
+            "remainingBalance": 3200016.65,
+            "status": "pending",
+            "paidAmount": 0,
+            "paidDate": null
+          },
+          {
+            "periodNumber": 87,
+            "dueDate": {
+              "__timestamp": "2033-11-05T00:00:00.000Z"
+            },
+            "principal": 85366.44,
+            "interest": 18666.76,
+            "totalPayment": 104033.2,
+            "remainingBalance": 3114650.21,
+            "status": "pending",
+            "paidAmount": 0,
+            "paidDate": null
+          },
+          {
+            "periodNumber": 88,
+            "dueDate": {
+              "__timestamp": "2033-12-05T00:00:00.000Z"
+            },
+            "principal": 85864.41,
+            "interest": 18168.79,
+            "totalPayment": 104033.2,
+            "remainingBalance": 3028785.8,
+            "status": "pending",
+            "paidAmount": 0,
+            "paidDate": null
+          },
+          {
+            "periodNumber": 89,
+            "dueDate": {
+              "__timestamp": "2034-01-05T00:00:00.000Z"
+            },
+            "principal": 86365.28,
+            "interest": 17667.92,
+            "totalPayment": 104033.2,
+            "remainingBalance": 2942420.52,
+            "status": "pending",
+            "paidAmount": 0,
+            "paidDate": null
+          },
+          {
+            "periodNumber": 90,
+            "dueDate": {
+              "__timestamp": "2034-02-05T00:00:00.000Z"
+            },
+            "principal": 86869.08,
+            "interest": 17164.12,
+            "totalPayment": 104033.2,
+            "remainingBalance": 2855551.44,
+            "status": "pending",
+            "paidAmount": 0,
+            "paidDate": null
+          },
+          {
+            "periodNumber": 91,
+            "dueDate": {
+              "__timestamp": "2034-03-05T00:00:00.000Z"
+            },
+            "principal": 87375.82,
+            "interest": 16657.38,
+            "totalPayment": 104033.2,
+            "remainingBalance": 2768175.62,
+            "status": "pending",
+            "paidAmount": 0,
+            "paidDate": null
+          },
+          {
+            "periodNumber": 92,
+            "dueDate": {
+              "__timestamp": "2034-04-05T00:00:00.000Z"
+            },
+            "principal": 87885.51,
+            "interest": 16147.69,
+            "totalPayment": 104033.2,
+            "remainingBalance": 2680290.11,
+            "status": "pending",
+            "paidAmount": 0,
+            "paidDate": null
+          },
+          {
+            "periodNumber": 93,
+            "dueDate": {
+              "__timestamp": "2034-05-05T00:00:00.000Z"
+            },
+            "principal": 88398.17,
+            "interest": 15635.03,
+            "totalPayment": 104033.2,
+            "remainingBalance": 2591891.94,
+            "status": "pending",
+            "paidAmount": 0,
+            "paidDate": null
+          },
+          {
+            "periodNumber": 94,
+            "dueDate": {
+              "__timestamp": "2034-06-05T00:00:00.000Z"
+            },
+            "principal": 88913.83,
+            "interest": 15119.37,
+            "totalPayment": 104033.2,
+            "remainingBalance": 2502978.11,
+            "status": "pending",
+            "paidAmount": 0,
+            "paidDate": null
+          },
+          {
+            "periodNumber": 95,
+            "dueDate": {
+              "__timestamp": "2034-07-05T00:00:00.000Z"
+            },
+            "principal": 89432.49,
+            "interest": 14600.71,
+            "totalPayment": 104033.2,
+            "remainingBalance": 2413545.62,
+            "status": "pending",
+            "paidAmount": 0,
+            "paidDate": null
+          },
+          {
+            "periodNumber": 96,
+            "dueDate": {
+              "__timestamp": "2034-08-05T00:00:00.000Z"
+            },
+            "principal": 89954.18,
+            "interest": 14079.02,
+            "totalPayment": 104033.2,
+            "remainingBalance": 2323591.44,
+            "status": "pending",
+            "paidAmount": 0,
+            "paidDate": null
+          },
+          {
+            "periodNumber": 97,
+            "dueDate": {
+              "__timestamp": "2034-09-05T00:00:00.000Z"
+            },
+            "principal": 90478.92,
+            "interest": 13554.28,
+            "totalPayment": 104033.2,
+            "remainingBalance": 2233112.52,
+            "status": "pending",
+            "paidAmount": 0,
+            "paidDate": null
+          },
+          {
+            "periodNumber": 98,
+            "dueDate": {
+              "__timestamp": "2034-10-05T00:00:00.000Z"
+            },
+            "principal": 91006.71,
+            "interest": 13026.49,
+            "totalPayment": 104033.2,
+            "remainingBalance": 2142105.81,
+            "status": "pending",
+            "paidAmount": 0,
+            "paidDate": null
+          },
+          {
+            "periodNumber": 99,
+            "dueDate": {
+              "__timestamp": "2034-11-05T00:00:00.000Z"
+            },
+            "principal": 91537.58,
+            "interest": 12495.62,
+            "totalPayment": 104033.2,
+            "remainingBalance": 2050568.23,
+            "status": "pending",
+            "paidAmount": 0,
+            "paidDate": null
+          },
+          {
+            "periodNumber": 100,
+            "dueDate": {
+              "__timestamp": "2034-12-05T00:00:00.000Z"
+            },
+            "principal": 92071.55,
+            "interest": 11961.65,
+            "totalPayment": 104033.2,
+            "remainingBalance": 1958496.68,
+            "status": "pending",
+            "paidAmount": 0,
+            "paidDate": null
+          },
+          {
+            "periodNumber": 101,
+            "dueDate": {
+              "__timestamp": "2035-01-05T00:00:00.000Z"
+            },
+            "principal": 92608.64,
+            "interest": 11424.56,
+            "totalPayment": 104033.2,
+            "remainingBalance": 1865888.04,
+            "status": "pending",
+            "paidAmount": 0,
+            "paidDate": null
+          },
+          {
+            "periodNumber": 102,
+            "dueDate": {
+              "__timestamp": "2035-02-05T00:00:00.000Z"
+            },
+            "principal": 93148.85,
+            "interest": 10884.35,
+            "totalPayment": 104033.2,
+            "remainingBalance": 1772739.19,
+            "status": "pending",
+            "paidAmount": 0,
+            "paidDate": null
+          },
+          {
+            "periodNumber": 103,
+            "dueDate": {
+              "__timestamp": "2035-03-05T00:00:00.000Z"
+            },
+            "principal": 93692.22,
+            "interest": 10340.98,
+            "totalPayment": 104033.2,
+            "remainingBalance": 1679046.97,
+            "status": "pending",
+            "paidAmount": 0,
+            "paidDate": null
+          },
+          {
+            "periodNumber": 104,
+            "dueDate": {
+              "__timestamp": "2035-04-05T00:00:00.000Z"
+            },
+            "principal": 94238.76,
+            "interest": 9794.44,
+            "totalPayment": 104033.2,
+            "remainingBalance": 1584808.21,
+            "status": "pending",
+            "paidAmount": 0,
+            "paidDate": null
+          },
+          {
+            "periodNumber": 105,
+            "dueDate": {
+              "__timestamp": "2035-05-05T00:00:00.000Z"
+            },
+            "principal": 94788.49,
+            "interest": 9244.71,
+            "totalPayment": 104033.2,
+            "remainingBalance": 1490019.72,
+            "status": "pending",
+            "paidAmount": 0,
+            "paidDate": null
+          },
+          {
+            "periodNumber": 106,
+            "dueDate": {
+              "__timestamp": "2035-06-05T00:00:00.000Z"
+            },
+            "principal": 95341.42,
+            "interest": 8691.78,
+            "totalPayment": 104033.2,
+            "remainingBalance": 1394678.3,
+            "status": "pending",
+            "paidAmount": 0,
+            "paidDate": null
+          },
+          {
+            "periodNumber": 107,
+            "dueDate": {
+              "__timestamp": "2035-07-05T00:00:00.000Z"
+            },
+            "principal": 95897.58,
+            "interest": 8135.62,
+            "totalPayment": 104033.2,
+            "remainingBalance": 1298780.72,
+            "status": "pending",
+            "paidAmount": 0,
+            "paidDate": null
+          },
+          {
+            "periodNumber": 108,
+            "dueDate": {
+              "__timestamp": "2035-08-05T00:00:00.000Z"
+            },
+            "principal": 96456.98,
+            "interest": 7576.22,
+            "totalPayment": 104033.2,
+            "remainingBalance": 1202323.74,
+            "status": "pending",
+            "paidAmount": 0,
+            "paidDate": null
+          },
+          {
+            "periodNumber": 109,
+            "dueDate": {
+              "__timestamp": "2035-09-05T00:00:00.000Z"
+            },
+            "principal": 97019.64,
+            "interest": 7013.56,
+            "totalPayment": 104033.2,
+            "remainingBalance": 1105304.1,
+            "status": "pending",
+            "paidAmount": 0,
+            "paidDate": null
+          },
+          {
+            "periodNumber": 110,
+            "dueDate": {
+              "__timestamp": "2035-10-05T00:00:00.000Z"
+            },
+            "principal": 97585.59,
+            "interest": 6447.61,
+            "totalPayment": 104033.2,
+            "remainingBalance": 1007718.51,
+            "status": "pending",
+            "paidAmount": 0,
+            "paidDate": null
+          },
+          {
+            "periodNumber": 111,
+            "dueDate": {
+              "__timestamp": "2035-11-05T00:00:00.000Z"
+            },
+            "principal": 98154.84,
+            "interest": 5878.36,
+            "totalPayment": 104033.2,
+            "remainingBalance": 909563.67,
+            "status": "pending",
+            "paidAmount": 0,
+            "paidDate": null
+          },
+          {
+            "periodNumber": 112,
+            "dueDate": {
+              "__timestamp": "2035-12-05T00:00:00.000Z"
+            },
+            "principal": 98727.41,
+            "interest": 5305.79,
+            "totalPayment": 104033.2,
+            "remainingBalance": 810836.26,
+            "status": "pending",
+            "paidAmount": 0,
+            "paidDate": null
+          },
+          {
+            "periodNumber": 113,
+            "dueDate": {
+              "__timestamp": "2036-01-05T00:00:00.000Z"
+            },
+            "principal": 99303.32,
+            "interest": 4729.88,
+            "totalPayment": 104033.2,
+            "remainingBalance": 711532.94,
+            "status": "pending",
+            "paidAmount": 0,
+            "paidDate": null
+          },
+          {
+            "periodNumber": 114,
+            "dueDate": {
+              "__timestamp": "2036-02-05T00:00:00.000Z"
+            },
+            "principal": 99882.59,
+            "interest": 4150.61,
+            "totalPayment": 104033.2,
+            "remainingBalance": 611650.35,
+            "status": "pending",
+            "paidAmount": 0,
+            "paidDate": null
+          },
+          {
+            "periodNumber": 115,
+            "dueDate": {
+              "__timestamp": "2036-03-05T00:00:00.000Z"
+            },
+            "principal": 100465.24,
+            "interest": 3567.96,
+            "totalPayment": 104033.2,
+            "remainingBalance": 511185.11,
+            "status": "pending",
+            "paidAmount": 0,
+            "paidDate": null
+          },
+          {
+            "periodNumber": 116,
+            "dueDate": {
+              "__timestamp": "2036-04-05T00:00:00.000Z"
+            },
+            "principal": 101051.29,
+            "interest": 2981.91,
+            "totalPayment": 104033.2,
+            "remainingBalance": 410133.82,
+            "status": "pending",
+            "paidAmount": 0,
+            "paidDate": null
+          },
+          {
+            "periodNumber": 117,
+            "dueDate": {
+              "__timestamp": "2036-05-05T00:00:00.000Z"
+            },
+            "principal": 101640.75,
+            "interest": 2392.45,
+            "totalPayment": 104033.2,
+            "remainingBalance": 308493.07,
+            "status": "pending",
+            "paidAmount": 0,
+            "paidDate": null
+          },
+          {
+            "periodNumber": 118,
+            "dueDate": {
+              "__timestamp": "2036-06-05T00:00:00.000Z"
+            },
+            "principal": 102233.66,
+            "interest": 1799.54,
+            "totalPayment": 104033.2,
+            "remainingBalance": 206259.41,
+            "status": "pending",
+            "paidAmount": 0,
+            "paidDate": null
+          },
+          {
+            "periodNumber": 119,
+            "dueDate": {
+              "__timestamp": "2036-07-05T00:00:00.000Z"
+            },
+            "principal": 102830.02,
+            "interest": 1203.18,
+            "totalPayment": 104033.2,
+            "remainingBalance": 103429.39,
+            "status": "pending",
+            "paidAmount": 0,
+            "paidDate": null
+          },
+          {
+            "periodNumber": 120,
+            "dueDate": {
+              "__timestamp": "2036-08-05T00:00:00.000Z"
+            },
+            "principal": 103429.39,
+            "interest": 603.34,
+            "totalPayment": 104032.73,
+            "remainingBalance": 0,
+            "status": "pending",
+            "paidAmount": 0,
+            "paidDate": null
+          }
+        ],
+        "amountAlreadyPaid": 2240000,
+        "originalPropertyPrice": 11200000,
+        "createdAt": {
+          "__timestamp": "2026-08-01T08:00:00.000Z"
+        },
+        "updatedAt": {
+          "__timestamp": "2026-10-05T09:00:00.000Z"
+        },
+        "createdBy": "fixture-accountant",
+        "createdByName": "Fixture Accountant"
+      }
+    },
+    "transactions": {
+      "fx-tx-01": {
+        "customerId": "fixture-customer-01",
+        "propertyId": "fx-malolos-home-ii",
+        "propertyName": "Malolos Home II",
+        "type": "reservation",
+        "amount": 50000,
+        "description": "Reservation",
+        "paymentMethod": "not-specified",
+        "status": "completed",
+        "recordedDate": "2026-07-20",
+        "balanceBefore": 0,
+        "balanceAfter": 0
+      },
+      "fx-tx-02": {
+        "customerId": "fixture-customer-01",
+        "propertyId": "fx-malolos-home-ii",
+        "propertyName": "Malolos Home II",
+        "type": "payment",
+        "amount": 2240000,
+        "description": "Down payment",
+        "paymentMethod": "not-specified",
+        "status": "completed",
+        "recordedDate": "2026-08-01",
+        "balanceBefore": 0,
+        "balanceAfter": 2240000
+      },
+      "fx-tx-03": {
+        "customerId": "fixture-customer-01",
+        "propertyId": "fx-malolos-home-ii",
+        "propertyName": "Malolos Home II",
+        "type": "payment",
+        "amount": 104033.2,
+        "description": "Monthly amortization 1",
+        "paymentMethod": "not-specified",
+        "status": "completed",
+        "recordedDate": "2026-09-05",
+        "balanceBefore": 2240000,
+        "balanceAfter": 2344033.2
+      },
+      "fx-tx-04": {
+        "customerId": "fixture-customer-01",
+        "propertyId": "fx-malolos-home-ii",
+        "propertyName": "Malolos Home II",
+        "type": "payment",
+        "amount": 104033.2,
+        "description": "Monthly amortization 2",
+        "paymentMethod": "not-specified",
+        "status": "completed",
+        "recordedDate": "2026-10-05",
+        "balanceBefore": 2344033.2,
+        "balanceAfter": 2448066.4
+      }
+    },
+    "appointments": {
+      "fx-appt-upcoming": {
+        "userId": "fixture-customer-01",
+        "clientName": "Ana Fixture",
+        "clientEmail": "ana.fixture@philview.local",
+        "propertyId": "fx-tierra-vista",
+        "propertyName": "Tierra Vista",
+        "date": "2026-11-13",
+        "time": "10:00",
+        "status": "Confirmed",
+        "type": "Viewing",
+        "department": "broker",
+        "notes": "",
+        "contact": "0917-000-0000",
+        "responseNote": "See you at the Malolos Heights gate.",
+        "createdAt": {
+          "__timestamp": "2026-09-30T03:00:00.000Z"
+        },
+        "updatedAt": {
+          "__timestamp": "2026-10-01T03:00:00.000Z"
+        }
+      },
+      "fx-appt-past": {
+        "userId": "fixture-customer-01",
+        "clientName": "Ana Fixture",
+        "clientEmail": "ana.fixture@philview.local",
+        "propertyId": "fx-malolos-home-ii",
+        "propertyName": "Malolos Home II",
+        "date": "2026-07-18",
+        "time": "14:00",
+        "status": "Completed",
+        "type": "Payment/Balance Consultation",
+        "department": "accountant",
+        "notes": "Reservation and down payment questions",
+        "contact": "0917-000-0000",
+        "createdAt": {
+          "__timestamp": "2026-07-10T03:00:00.000Z"
+        },
+        "updatedAt": {
+          "__timestamp": "2026-07-18T08:00:00.000Z"
+        }
+      }
+    },
+    "inquiries": {
+      "fx-inquiry-01": {
+        "userId": "fixture-customer-01",
+        "clientName": "Ana Fixture",
+        "clientEmail": "ana.fixture@philview.local",
+        "propertyId": "fx-villa-hasen",
+        "propertyName": "Villa Hasen",
+        "message": "Is the Villa Hasen lot a corner lot?",
+        "date": "2026-09-28",
+        "status": "In Progress",
+        "department": "broker",
+        "response": "Our broker is checking the parcel survey and will reply this week.",
+        "createdAt": {
+          "__timestamp": "2026-09-28T02:00:00.000Z"
+        },
+        "updatedAt": {
+          "__timestamp": "2026-09-29T02:00:00.000Z"
+        }
+      }
+    },
+    "quotations": {
+      "fx-quotation-01": {
+        "customerId": "fixture-customer-01",
+        "customerName": "Ana Fixture",
+        "customerEmail": "ana.fixture@philview.local",
+        "propertyId": "fx-tierra-vista",
+        "propertyName": "Tierra Vista",
+        "propertyType": "House and Lot",
+        "totalPrice": 14500000,
+        "downPaymentPercentage": 15,
+        "downPayment": 2175000,
+        "loanAmount": 12325000,
+        "interestRate": 6.5,
+        "termMonths": 180,
+        "estimatedMonthlyAmortization": 107363.98,
+        "estimatedTotalInterest": 7000516.4,
+        "estimatedTotalPayable": 19325516.4,
+        "notes": "Fixture quotation.",
+        "status": "sent",
+        "validUntil": {
+          "__timestamp": "2026-10-28T00:00:00.000Z"
+        },
+        "convertedToScheduleId": null,
+        "createdAt": {
+          "__timestamp": "2026-09-28T03:00:00.000Z"
+        },
+        "createdBy": "fixture-accountant",
+        "createdByName": "Fixture Accountant"
+      }
+    },
+    "documentRequests": {
+      "fx-docreq-01": {
+        "customerId": "fixture-customer-01",
+        "customerName": "Ana Fixture",
+        "customerEmail": "ana.fixture@philview.local",
+        "documentType": "Statement of Account",
+        "notes": "For my bank loan application.",
+        "status": "approved",
+        "staffNote": "Your photocopy will be ready for pickup at the Bulacan office.",
+        "respondedBy": "fixture-accountant",
+        "respondedByName": "Fixture Accountant",
+        "createdAt": {
+          "__timestamp": "2026-09-25T02:00:00.000Z"
+        },
+        "updatedAt": {
+          "__timestamp": "2026-09-26T02:00:00.000Z"
+        },
+        "respondedAt": {
+          "__timestamp": "2026-09-26T02:00:00.000Z"
+        }
+      }
+    },
+    "purchaseProgress": {
+      "fixture-customer-01_fx-malolos-home-ii": {
+        "customerId": "fixture-customer-01",
+        "propertyId": "fx-malolos-home-ii",
+        "propertyName": "Malolos Home II",
+        "steps": {
+          "reservation": {
+            "status": "done",
+            "updatedAt": "2026-07-20T08:00:00.000Z",
+            "note": null
+          },
+          "contract": {
+            "status": "done",
+            "updatedAt": "2026-07-28T08:00:00.000Z",
+            "note": null
+          },
+          "down-payment": {
+            "status": "done",
+            "updatedAt": "2026-08-01T08:00:00.000Z",
+            "note": null
+          },
+          "financing": {
+            "status": "in-progress",
+            "updatedAt": "2026-09-10T08:00:00.000Z",
+            "note": "In-house amortization running."
+          },
+          "construction": {
+            "status": "pending",
+            "updatedAt": null,
+            "note": null
+          },
+          "turnover": {
+            "status": "pending",
+            "updatedAt": null,
+            "note": null
+          },
+          "title": {
+            "status": "pending",
+            "updatedAt": null,
+            "note": null
+          }
+        },
+        "updatedAt": "2026-09-10T08:00:00.000Z",
+        "updatedBy": "fixture-accountant",
+        "updatedByName": "Fixture Accountant"
+      }
+    },
+    "venues": {
+      "fx-venue-clubhouse": {
+        "name": "Malolos Heights Clubhouse",
+        "capacity": 120,
+        "notes": "INTERNAL: key with the guard",
+        "active": true
+      },
+      "fx-venue-pavilion": {
+        "name": "Garden Pavilion",
+        "capacity": 60,
+        "active": true
+      },
+      "fx-venue-old-hall": {
+        "name": "Old Function Hall",
+        "capacity": 200,
+        "active": false
+      }
+    }
+  }
+}

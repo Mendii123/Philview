@@ -1,0 +1,134 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    // Same staff 2FA gate as firestore.rules' secondFactorOk(); inert without `sf_required`.
+    function secondFactorOk() {
+      return request.auth.token.get("sf_required", false) != true ||
+        request.auth.token.get("sf_auth_time", 0) == request.auth.token.get("auth_time", -1);
+    }
+
+    function isStaff() {
+      return isSignedIn() &&
+        request.auth.token.role in ["owner", "director", "accountant", "broker", "marketing"] &&
+        secondFactorOk();
+    }
+
+    // Size caps, duplicated from src/lib/uploadLimits.ts. There is NO build-time link between that
+    // file and this one -- src/__tests__/storageRules.test.ts parses this file and asserts the
+    // numbers match, and that test is the link. Change one, change the other in the same pass.
+    function maxImageBytes() { return 10 * 1024 * 1024; }
+    function maxModelBytes() { return 50 * 1024 * 1024; }
+
+    // A delete carries no request.resource, so every size or type check must be scoped to
+    // create/update only. Folding delete into the same `allow write` is how a cap accidentally
+    // becomes "staff can no longer remove a file".
+    function isImageWithinCap() {
+      return request.resource.size <= maxImageBytes() &&
+        request.resource.contentType.matches('image/.*');
+    }
+
+    // Models are capped by SIZE but not constrained by content type: browsers report a .glb as
+    // application/octet-stream or as an empty string just as often as model/gltf-binary, so a
+    // content-type allowlist here would reject legitimate uploads. The real check on model CONTENT
+    // is src/lib/glbValidation.ts and Android's util/GlbValidation.kt, which read the actual header
+    // bytes -- content type is caller-supplied metadata and was never evidence of anything.
+    function isModelWithinCap() {
+      return request.resource.size <= maxModelBytes();
+    }
+
+    // B87 -- the full-fidelity AR models were readable by anyone. This was ONE blanket
+    // `match /properties/{propertyId}/{allPaths=**}` carrying `allow read: if true`, which served
+    // `ar/whole.glb` -- between 1.5 MB and 15.3 MB of the client's actual product -- to an
+    // anonymous caller with no session and no download token. Measured 2026-09-21 with a bare
+    // `curl`: 200, 1,572,900 bytes, no credentials of any kind.
+    //
+    // **It is split into explicit siblings rather than given a stricter nested match, and that is
+    // the whole trick.** Storage rules OR together, so a nested `match /ar/{...}` with a tighter
+    // read does NOT claw back the parent's blanket grant -- it merely adds a second, redundant
+    // one, and the model stays public while the rules file reads as though it does not. The
+    // blanket had to be REMOVED, which means every path that should stay public is now named.
+    //
+    // Enumerated against the real bucket rather than from memory (44 objects, 2026-09-21):
+    //
+    //   properties/{id}/image.{png|jpg|...}    7   public      marketing hero
+    //   properties/{id}/gallery/**             2   public      marketing photos
+    //   properties/{id}/preview/**             7   public      the REDUCED model, modelPreview.ts
+    //   properties/{id}/ar/*.glb              27   SIGNED IN   whole.glb + floor_1..3.glb
+    //   properties/models/{uid}/*.glb          1   staff       a Jan 2026 staff upload area
+    //
+    // **An unlisted path now gets no read at all.** That is the point and also the cost: re-run
+    // the enumeration before adding an upload path, because the failure is a silent 403 on a file
+    // that uploaded fine. `properties/models/**` is exactly the shape that would have been missed
+    // -- its `{propertyId}` segment is the literal string `models`.
+    //
+    // **This closes ONE of B87's two doors.** The other is the Firebase download token published
+    // inside the publicly-readable `properties/{id}` document, which bypasses rules entirely; see
+    // the header of src/lib/modelPreview.ts. Closing one alone achieves nothing, and the token
+    // half needs an Android release first, because the app reads those URLs straight out of the
+    // document and fetches Storage directly.
+
+    // Top-level files: the hero image, written as `image${ext}` by AccountantDashboard, so the
+    // extension varies and cannot be hardcoded. Models are excluded by name so that a .glb dropped
+    // at this level -- by hand, or by a future upload path -- cannot inherit the public grant that
+    // the `ar/` split exists to remove.
+    match /properties/{propertyId}/{fileName} {
+      allow read: if !fileName.matches('.*\\.(glb|gltf)');
+      allow create, update: if isStaff() && (isImageWithinCap() || isModelWithinCap());
+      allow delete: if isStaff();
+    }
+
+    match /properties/{propertyId}/gallery/{allPaths=**} {
+      allow read: if true;
+      allow create, update: if isStaff() && isImageWithinCap();
+      allow delete: if isStaff();
+    }
+
+    // The reduced public model. Public on purpose -- it is what an anonymous visitor is served in
+    // place of the real one, so gating it would simply restore the old behaviour by removing the
+    // alternative.
+    match /properties/{propertyId}/preview/{allPaths=**} {
+      allow read: if true;
+      allow create, update: if isStaff() && isModelWithinCap();
+      allow delete: if isStaff();
+    }
+
+    // The real models. Signed in only.
+    match /properties/{propertyId}/ar/{allPaths=**} {
+      allow read: if isSignedIn();
+      allow create, update: if isStaff() && isModelWithinCap();
+      allow delete: if isStaff();
+    }
+
+    // A staff upload area that happens to live under `properties/` with `models` where a property
+    // id belongs. Never customer-facing, so it is staff-read rather than public.
+    match /properties/models/{allPaths=**} {
+      allow read: if isStaff();
+      allow create, update: if isStaff() && (isImageWithinCap() || isModelWithinCap());
+      allow delete: if isStaff();
+    }
+
+    match /furnitures/{furnitureId}/{allPaths=**} {
+      allow read: if true;
+      allow create, update: if isStaff() && (isImageWithinCap() || isModelWithinCap());
+      allow delete: if isStaff();
+    }
+
+    // The customer-writable path, and the one that most needed a cap: this is reachable from the
+    // shipped Android APK by any signed-in customer, and until 2026-08-29 it accepted a file of any
+    // size and any type. Profile photos are the only thing written here, so the constraint is the
+    // image one; a customer has no reason to put a 3D model in their own folder.
+    match /users/{userId}/{allPaths=**} {
+      allow read: if isSignedIn() && request.auth.uid == userId;
+      allow create, update: if isSignedIn() && request.auth.uid == userId && isImageWithinCap();
+      allow delete: if isSignedIn() && request.auth.uid == userId;
+    }
+
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+  }
+}

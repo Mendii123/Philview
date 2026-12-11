@@ -1,0 +1,242 @@
+rules_version = '2';
+// STALE COPY - NOT DEPLOYED (firebase.json no longer points at this file).
+// The real, deployed Firestore rules are authored in and deployed from
+// Philview-Web(scaffold)/firestore.rules. This copy is a drifted-behind
+// reference only - see this repo's DEVELOPER_GUIDE.md "Firestore Data Model" section
+// (confirmed via a live Firebase MCP diff, 2026-07-27).
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function demoEmail() {
+      return isSignedIn() && request.auth.token.email != null
+        ? request.auth.token.email
+        : null;
+    }
+
+    function userDocPath() {
+      return /databases/$(database)/documents/users/$(request.auth.uid);
+    }
+
+    function userDocExists() {
+      return isSignedIn() && exists(userDocPath());
+    }
+
+    function userDoc() {
+      return get(userDocPath());
+    }
+
+    function userRole() {
+      return userDocExists() ? userDoc().data.role : null;
+    }
+
+    function isRole(role) {
+      return userRole() == role;
+    }
+
+    function isPrivileged() {
+      return isRole("owner") || isRole("director");
+    }
+
+    function isStaff() {
+      return isPrivileged() || isRole("accountant") || isRole("broker") || isRole("marketing");
+    }
+
+    function isAccountant() {
+      return isRole("accountant");
+    }
+
+    function canManageProperties() {
+      return isPrivileged() || isAccountant();
+    }
+
+    function canManageFinancials() {
+      return isPrivileged() || isAccountant();
+    }
+
+    function isSelf(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isArchivedUser() {
+      return userDocExists() && userDoc().data.archived == true;
+    }
+
+    function changedKeys() {
+      return request.resource.data.diff(resource.data).changedKeys();
+    }
+
+    function selfProfileUpdateAllowed() {
+      return changedKeys().hasOnly(["name", "email", "phone", "contact", "photoUrl", "avatarUrl"]);
+    }
+
+    function accountantProfileUpdateAllowed() {
+      return changedKeys().hasOnly([
+        "name",
+        "email",
+        "phone",
+        "contact",
+        "photoUrl",
+        "avatarUrl",
+        "balance",
+        "transactions",
+        "credits",
+        "debits",
+        "available",
+        "status",
+        "joinDate"
+      ]);
+    }
+
+    function hasRoleField() {
+      return request.resource.data.keys().hasAny(["role"]);
+    }
+
+    function isAllowedRole(role) {
+      return role == "owner" ||
+        role == "director" ||
+        role == "broker" ||
+        role == "accountant" ||
+        role == "marketing" ||
+        role == "client";
+    }
+
+    function selfCreateAllowed() {
+      return !hasRoleField() || request.resource.data.role == "client";
+    }
+
+    function demoRoleForEmail() {
+      return demoEmail() == "demo+owner@philview.local"
+        ? "owner"
+        : demoEmail() == "demo+director@philview.local"
+          ? "director"
+          : demoEmail() == "demo+broker@philview.local"
+            ? "broker"
+            : demoEmail() == "demo+accountant@philview.local"
+              ? "accountant"
+              : demoEmail() == "demo+marketing@philview.local"
+                ? "marketing"
+                : demoEmail() == "demo+client@philview.local"
+                  ? "client"
+                  : null;
+    }
+
+    function demoSelfCreateAllowed(userId) {
+      return isSelf(userId) &&
+        demoRoleForEmail() != null &&
+        request.resource.data.isDemo == true &&
+        request.resource.data.archived == false &&
+        request.resource.data.email == demoEmail() &&
+        isAllowedRole(request.resource.data.role) &&
+        request.resource.data.role == demoRoleForEmail();
+    }
+
+    function demoSelfBootstrapUpdateAllowed(userId) {
+      return isSelf(userId) &&
+        demoRoleForEmail() != null &&
+        request.resource.data.isDemo == true &&
+        request.resource.data.archived == false &&
+        request.resource.data.email == demoEmail() &&
+        request.resource.data.role == demoRoleForEmail() &&
+        changedKeys().hasOnly(["role", "name", "email", "archived", "isDemo", "joinDate"]);
+    }
+
+    function staffCreateClientAllowed() {
+      return !hasRoleField() || request.resource.data.role == "client";
+    }
+
+    function appointmentOwner() {
+      return isSignedIn() && resource.data.userId == request.auth.uid;
+    }
+
+    function appointmentOwnerCreate() {
+      return isSignedIn() && request.resource.data.userId == request.auth.uid;
+    }
+
+    function appointmentOwnerCancel() {
+      return appointmentOwner() &&
+        request.resource.data.status == "Cancelled" &&
+        changedKeys().hasOnly(["status", "cancelledAt", "updatedAt", "responseNote"]);
+    }
+
+    match /properties/{docId} {
+      allow read: if true;
+      allow write: if canManageProperties();
+    }
+
+    match /furnitures/{docId} {
+      allow read: if true;
+      allow write: if canManageProperties();
+    }
+
+    match /furniture/{docId} {
+      allow read: if true;
+      allow write: if canManageProperties();
+    }
+
+    match /users/{userId} {
+      allow read: if isSelf(userId) || isStaff();
+      allow create: if demoSelfCreateAllowed(userId) ||
+        (isSelf(userId) && selfCreateAllowed()) ||
+        (isAccountant() && staffCreateClientAllowed()) ||
+        isPrivileged();
+      allow update: if demoSelfBootstrapUpdateAllowed(userId) ||
+        (isSelf(userId) && !isArchivedUser() && selfProfileUpdateAllowed()) ||
+        (isAccountant() && accountantProfileUpdateAllowed()) ||
+        isPrivileged();
+      allow delete: if isPrivileged();
+    }
+
+    match /appointments/{docId} {
+      allow create: if appointmentOwnerCreate();
+      allow read: if appointmentOwner() || isStaff();
+      allow update: if appointmentOwnerCancel() || isStaff();
+      allow delete: if isStaff();
+    }
+
+    match /inquiries/{docId} {
+      allow create: if isSignedIn() && request.resource.data.userId == request.auth.uid;
+      allow read: if isStaff() || (isSignedIn() && resource.data.userId == request.auth.uid);
+      allow update: if isStaff();
+      allow delete: if isPrivileged();
+    }
+
+    match /transactions/{transactionId} {
+      allow read: if canManageFinancials() ||
+        (isSignedIn() && resource.data.customerId == request.auth.uid);
+      allow create, update, delete: if canManageFinancials();
+    }
+
+    match /accountBalances/{customerId} {
+      allow read: if canManageFinancials() || isSelf(customerId);
+      allow create, update, delete: if canManageFinancials();
+    }
+
+    match /paymentSchedules/{scheduleId} {
+      allow read: if canManageFinancials() ||
+        (isSignedIn() && resource.data.customerId == request.auth.uid);
+      allow create, update, delete: if canManageFinancials();
+    }
+
+    match /interiors/{docId} {
+      allow read, write: if isPrivileged();
+    }
+
+    match /users/{userId}/chat_sessions/{sessionId} {
+      allow read, write: if isSelf(userId);
+      match /messages/{messageId} {
+        allow read, write: if isSelf(userId);
+      }
+    }
+
+    match /users/{userId}/propertyLayouts/{propertyId} {
+      allow read, write: if isSelf(userId);
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

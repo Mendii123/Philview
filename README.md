@@ -7,8 +7,8 @@ A multi-platform, AR- and AI-assisted real estate system built for **Philstar Ma
 
 - **Web app:** https://philview-web--philview-f38b8.asia-southeast1.hosted.app
   (permanent Firebase address; https://philview.org also works until the domain expires)
-- **Android app (APK):** [download philview-v1.11.42.apk](https://github.com/Mendii123/Philview/releases/latest/download/philview-v1.11.42.apk)
-  from [Releases](https://github.com/Mendii123/Philview/releases). Needs Android 10 or newer; open the file on the
+- **Android app (APK), v1.11.42:** download from [GitHub Releases](https://github.com/Mendii123/Philview/releases/latest/download/philview-v1.11.42.apk)
+  or the [direct mirror](https://pub-853dab01cf734735a2280b5c184df21b.r2.dev/philview-v1.11.42.apk) (the same file the app's update screen uses). Needs Android 10 or newer; open the file on the
   phone and allow installing from this source when asked.
 
 ## Repository layout

@@ -3,7 +3,13 @@
 A multi-platform, AR- and AI-assisted real estate system built for **Philstar Marketing & Development Inc.
 (PMDI)** and its **Malolos Heights Estate** development, as an undergraduate computer science thesis.
 
-Live web app: **https://philview.org**
+## Try it
+
+- **Web app:** https://philview-web--philview-f38b8.asia-southeast1.hosted.app
+  (permanent Firebase address; https://philview.org also works until the domain expires)
+- **Android app (APK):** [download philview-v1.11.42.apk](https://github.com/Mendii123/Philview/releases/latest/download/philview-v1.11.42.apk)
+  from [Releases](https://github.com/Mendii123/Philview/releases). Needs Android 10 or newer; open the file on the
+  phone and allow installing from this source when asked.
 
 ## Repository layout
 
